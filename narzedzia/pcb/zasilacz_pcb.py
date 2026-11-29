@@ -263,6 +263,10 @@ def export(b, schematic, OUT, NAME, HV, readme, vp=(560, 480)):
     import schview2
     schview2.render(os.path.join(k5, NAME + ".sch"), os.path.join(k5, LIB + ".lib"), os.path.join(OUT, NAME + "_schemat.png"), scale=6)
     print("OK", OUT, len(b.comps), "elementow,", len(b.nets()), "sieci")
+    # BOM LCSC (katalog plytki jest czyszczony wyzej) - wspolny generator
+    import subprocess, sys
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bom", "lcsc.py")],
+                   check=False, stdout=subprocess.DEVNULL)
     return b
 
 

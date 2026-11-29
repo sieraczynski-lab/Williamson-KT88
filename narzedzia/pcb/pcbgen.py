@@ -138,9 +138,13 @@ def fuse_dual(name="Fuseholder_5x20_P22.5_or_6.3x32_P30"):
     rects = [(-14.0, -5.0, 14.0, 5.0), (-20.0, -6.0, 20.0, 6.0)]
     return FP(name, pads, rects, note="Oprawka 5x20 (raster 22,5) LUB 6,3x32 (raster 30) - wymiary przyblizone")
 
-def terminal(name, n, pitch, drill, pad, depth, v=False):
-    """PCB screw terminal block, n poles in a row (pin 1 square)."""
-    pads = [_pad(i + 1, (i - (n - 1) / 2) * pitch, 0, pad, drill, "rect" if i == 0 else "circle") for i in range(n)]
+def terminal(name, n, pitch, drill, pad, depth, v=False, ow=None):
+    """PCB screw terminal block, n poles in a row (pin 1 square).
+    ow: szerokosc padu wzdluz rzedu (pad owalny ow x pad) - wiekszy odstep miedzy padami dla 230 V / HT."""
+    if ow:
+        pads = [_pad(i + 1, (i - (n - 1) / 2) * pitch, 0, ow, drill, "rect" if i == 0 else "oval", pad) for i in range(n)]
+    else:
+        pads = [_pad(i + 1, (i - (n - 1) / 2) * pitch, 0, pad, drill, "rect" if i == 0 else "circle") for i in range(n)]
     rects = [(-n * pitch / 2, -depth / 2, n * pitch / 2, depth / 2)]
     pads, rects = _rot(pads, rects, v)
     return FP(name + ("_V" if v else ""), pads, rects, note="Zlacze srubowe; wejscia przewodow w strone krawedzi plytki")
@@ -165,7 +169,8 @@ def g2rl2(name="Relay_DPDT_Omron_G2RL"):
     """Omron G2RL-2 (KiCad Relay_THT:Relay_DPDT_Omron_G2RL, centred). 1/8 coil; 3 COM1, 2 NC1, 4 NO1; 6 COM2, 7 NC2, 5 NO2."""
     ox, oy = 12.1, -3.75
     pos = {"1": (0, 0), "2": (15, 0), "3": (20, 0), "4": (25, 0), "5": (25, -7.5), "6": (20, -7.5), "7": (15, -7.5), "8": (0, -7.5)}
-    pads = [_pad(n, x - ox, y - oy, 2.5, 1.5, "rect" if n == "1" else "circle") for n, (x, y) in sorted(pos.items())]
+    # pady owalne 1,9 x 3,2 (otwor 1,3 jak w bibliotece KiCad): odstep miedzy stykami (raster 5) 3,1 mm - 230 V / HT
+    pads = [_pad(n, x - ox, y - oy, 1.9, 1.3, "rect" if n == "1" else "oval", 3.2) for n, (x, y) in sorted(pos.items())]
     return FP(name, pads, [(-14.4, -6.25, 14.4, 6.25)],
               note="Omron G2RL-2 (29 x 12,7 mm), uklad otworow wg biblioteki KiCad Relay_DPDT_Omron_G2RL")
 
@@ -231,9 +236,9 @@ F = dict(
     MH=reg(mounting_hole()),
     FUSE=reg(box_cap("Fuseholder_5x20_Closed_P22.5", 22.5, 28.0, 10.0, 1.5, 3.0)),
     FUSE2=reg(fuse_dual()),
-    TB2=reg(terminal("TerminalBlock_1x02_P5.08", 2, 5.08, 1.3, 2.4, 8.5)),
-    TB2V=reg(terminal("TerminalBlock_1x02_P5.08", 2, 5.08, 1.3, 2.4, 8.5, v=True)),
-    TB3V=reg(terminal("TerminalBlock_1x03_P5.08", 3, 5.08, 1.3, 2.4, 8.5, v=True)),
+    TB2=reg(terminal("TerminalBlock_1x02_P5.08", 2, 5.08, 1.3, 3.2, 8.5, ow=1.9)),
+    TB2V=reg(terminal("TerminalBlock_1x02_P5.08", 2, 5.08, 1.3, 3.2, 8.5, v=True, ow=1.9)),
+    TB3V=reg(terminal("TerminalBlock_1x03_P5.08", 3, 5.08, 1.3, 3.2, 8.5, v=True, ow=1.9)),
     TB762_2V=reg(terminal("TerminalBlock_1x02_P7.62", 2, 7.62, 1.5, 3.0, 10.0, v=True)),
     SIP3=reg(FP("SIP-3_P2.54_DCDC", [_pad(1, -2.54, 0, 1.8, 1.0, "rect"), _pad(2, 0, 0, 1.8, 1.0), _pad(3, 2.54, 0, 1.8, 1.0)], [(-5.8, -2.0, 5.8, 6.5)], note="R-78E5.0-1.0 / zamiennik 7805: 1 Vin, 2 GND, 3 Vout")),
     IRM=reg(FP("MeanWell_IRM-15_approx", [_pad(1, 20.3, -5.08, 2.6, 1.3, "rect"), _pad(2, 20.3, 5.08, 2.6, 1.3),
