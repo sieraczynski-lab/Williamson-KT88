@@ -37,11 +37,11 @@
   )
 
   (setup
-    (last_trace_width 0.5)
-    (trace_clearance 0.3)
+    (last_trace_width 0.25)
+    (trace_clearance 0.15)
     (zone_clearance 0.6)
     (zone_45_only no)
-    (trace_min 0.25)
+    (trace_min 0.2)
     (segment_width 0.2)
     (edge_width 0.15)
     (via_size 1.2)
@@ -136,8 +136,8 @@
   (net 68 "VB_F")
 
   (net_class Default "Domyslna"
-    (clearance 0.3)
-    (trace_width 0.4)
+    (clearance 0.15)
+    (trace_width 0.25)
     (via_dia 1.2)
     (via_drill 0.6)
     (uvia_dia 0.3)
@@ -209,8 +209,8 @@
   )
 
   (net_class ANALOG "wejscia ADS1115; z dala od ESP32 i DRV/RLY"
-    (clearance 0.3)
-    (trace_width 0.3)
+    (clearance 0.15)
+    (trace_width 0.25)
     (via_dia 1.2)
     (via_drill 0.6)
     (uvia_dia 0.3)
@@ -224,8 +224,8 @@
   )
 
   (net_class KOREKTA "DAC -> LM324 -> filtr RC; krotko, z dala od ESP32 i przetwornicy"
-    (clearance 0.3)
-    (trace_width 0.3)
+    (clearance 0.15)
+    (trace_width 0.25)
     (via_dia 1.2)
     (via_drill 0.6)
     (uvia_dia 0.3)
@@ -265,9 +265,9 @@
     (add_net "S_R2")
   )
 
-  (net_class GND "wylewka obustronna"
-    (clearance 0.3)
-    (trace_width 1.0)
+  (net_class GND "wylewka obustronna; sciezki 0,3 tylko jako dojscia do padow (MSOP raster 0,5)"
+    (clearance 0.15)
+    (trace_width 0.3)
     (via_dia 1.6)
     (via_drill 0.6)
     (uvia_dia 0.3)
