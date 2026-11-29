@@ -670,8 +670,6 @@ Text Label 3300 2000 0    50   ~ 0
 L_SW
 Text Label 3300 2200 0    50   ~ 0
 L_K1
-Text Label 4700 2700 0    50   ~ 0
-L_K1
 Text Label 4700 2900 0    50   ~ 0
 L_TR
 Text Label 4700 5600 0    50   ~ 0

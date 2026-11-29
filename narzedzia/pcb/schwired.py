@@ -193,8 +193,34 @@ class WiredSch:
         return errs
 
     # ---------------- writer ----------------
+    def _dedupe_labels(self):
+        """Jedna etykieta danej sieci na jeden polaczony przewod (EasyEDA: 'Wire has multiple net names')."""
+        par = {}
+        def f(p):
+            par.setdefault(p, p)
+            while par[p] != p:
+                par[p] = par[par[p]]; p = par[p]
+            return p
+        for a, b in self.segs:
+            par[f(a)] = f(b)
+        seen, out = set(), []
+        for (x, y, n, o) in self.labels:
+            grp = f((x, y)) if (x, y) in par else None
+            if grp is None:
+                for a, b in self.segs:
+                    if self._between((x, y), a, b):
+                        grp = f(a); break
+            key = (grp, n) if grp is not None else None
+            if key is not None and key in seen:
+                continue
+            if key is not None:
+                seen.add(key)
+            out.append((x, y, n, o))
+        self.labels = out
+
     def write(self, path, libname, v5=True):
         self._split()
+        self._dedupe_labels()
         L = (["EESchema Schematic File Version 4", "EELAYER 30 0", "EELAYER END"] if v5 else
              ["EESchema Schematic File Version 2", "LIBS:%s" % libname, "EELAYER 25 0", "EELAYER END"])
         L += ["$Descr %s %d %d" % self.sheet, "encoding utf-8", "Sheet 1 1", 'Title "%s"' % self.b.title, 'Date ""', 'Rev "0.4"',
