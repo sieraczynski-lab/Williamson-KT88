@@ -177,7 +177,7 @@
   )
 
   (net_class SIEC_230 "230 V do PS1 (IRM-15-12), ok. 0,1 A; tylko miedzy J1 a PS1; 6,0 do wszystkich innych"
-    (clearance 3.0)
+    (clearance 2.5)
     (trace_width 0.8)
     (via_dia 1.4)
     (via_drill 0.6)
@@ -188,7 +188,7 @@
   )
 
   (net_class WE_BIAS "-78 V wchodzi na plytke; krotko, z dala od 3V3/ESP32"
-    (clearance 1.5)
+    (clearance 0.7)
     (trace_width 0.4)
     (via_dia 1.2)
     (via_drill 0.6)
@@ -249,7 +249,7 @@
   )
 
   (net_class BIAS_KOR "ok. -50 V: przesuwnik R23-R30 i wyjscia R31-R34 do J10; krotko"
-    (clearance 1.5)
+    (clearance 0.7)
     (trace_width 0.3)
     (via_dia 1.2)
     (via_drill 0.6)
