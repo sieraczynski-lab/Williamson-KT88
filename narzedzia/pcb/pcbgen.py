@@ -35,11 +35,22 @@ def _rot(fp_pads, rects, vertical):
     rects = [(-y2, x1, -y1, x2) for (x1, y1, x2, y2) in rects]
     return fp_pads, rects
 
+def _rotl(lines, vertical):
+    return [(-y1, x1, -y2, x2) for (x1, y1, x2, y2) in lines] if vertical else lines
+
+def diode_sym(cx, s, h):
+    """Symbol diody na sitodruku, katoda po lewej (-x, pad 1): trojkat skierowany w lewo + kreska."""
+    return [(cx + s, -h, cx + s, h), (cx + s, -h, cx - s, 0), (cx + s, h, cx - s, 0), (cx - s, -h, cx - s, h)]
+
 def axial(name, pitch, blen, bdia, drill=1.0, pad=2.0, v=False, square1=False):
     pads = [_pad(1, -pitch / 2, 0, pad, drill, "rect" if square1 else "circle"), _pad(2, pitch / 2, 0, pad, drill)]
     rects = [(-blen / 2, -bdia / 2, blen / 2, bdia / 2)]
+    lines = []
+    if square1:   # dioda: pad 1 = katoda -> symbol + pasek katody na obrysie
+        k = -blen / 2 + 0.45
+        lines = diode_sym(0, min(0.8, blen / 5), min(0.7, bdia / 2 - 0.2)) + [(k, -bdia / 2, k, bdia / 2), (k + 0.2, -bdia / 2, k + 0.2, bdia / 2)]
     pads, rects = _rot(pads, rects, v)
-    return FP(name + ("_V" if v else ""), pads, rects)
+    return FP(name + ("_V" if v else ""), pads, rects, lines=_rotl(lines, v))
 
 def box_cap(name, pitch, L, W, drill=1.0, pad=2.0, v=False):
     pads = [_pad(1, -pitch / 2, 0, pad, drill, "circle"), _pad(2, pitch / 2, 0, pad, drill)]
@@ -47,9 +58,13 @@ def box_cap(name, pitch, L, W, drill=1.0, pad=2.0, v=False):
     pads, rects = _rot(pads, rects, v)
     return FP(name + ("_V" if v else ""), pads, rects)
 
-def radial_cp(name, D, pitch, drill=1.0, pad=2.0):
+def radial_cp(name, D, pitch, drill=1.0, pad=2.0, led=False):
     pads = [_pad(1, -pitch / 2, 0, pad, drill, "rect"), _pad(2, pitch / 2, 0, pad, drill)]
-    return FP(name, pads, circles=[(0, 0, D / 2)])
+    lines = []
+    if led:       # LED: pad 1 = katoda (plaska strona) -> scieta krawedz + symbol diody nad obudowa
+        r = D / 2; x = -r * 0.8; y = (r * r - x * x) ** 0.5
+        lines = [(x, -y, x, y)] + [(a, b - r - 1.0, c, d - r - 1.0) for (a, b, c, d) in diode_sym(0, 0.6, 0.5)]
+    return FP(name, pads, circles=[(0, 0, D / 2)], lines=lines)
 
 def snapin(name, D, pitch=10.0):
     pads = [_pad(1, -pitch / 2, 0, 3.6, 2.0, "rect"), _pad(2, pitch / 2, 0, 3.6, 2.0)]
@@ -247,7 +262,7 @@ F = dict(
     DCDC4=reg(FP("DCDC_5V_mini_14.17x8.24", [_pad(1, -7.085, -4.120, 2.0, 1.0, "rect"), _pad(2, -7.085, 4.120, 2.0, 1.0),
                                               _pad(3, 7.085, 4.120, 2.0, 1.0), _pad(4, 7.085, -4.120, 2.0, 1.0)],
                  [(-8.8, -6.1, 8.8, 6.1)], note="mini przetwornica 5 V: 1 -IN, 2 +IN, 3 OUT+, 4 OUT-; raster 557,9 x 324,4 mil (14,17 x 8,24 mm)")),
-    LED3=reg(radial_cp("LED_D3.0_P2.54", 3.2, 2.54, 0.8, 1.6)),
+    LED3=reg(radial_cp("LED_D3.0_P2.54", 3.2, 2.54, 0.8, 1.6, led=True)),
     G2RL=reg(g2rl2()),
     TB762_3V=reg(terminal("TerminalBlock_1x03_P7.62", 3, 7.62, 1.5, 3.0, 10.0, v=True)),
     # --- SMD (geometria z bibliotek KiCad) ---
@@ -680,6 +695,8 @@ class Board:
             for (x1, y1, x2, y2) in f.rects:
                 for (a, bb, cc, d) in ((x1, y1, x2, y1), (x2, y1, x2, y2), (x2, y2, x1, y2), (x1, y2, x1, y1)):
                     o.append("    (fp_line (start %.3f %.3f) (end %.3f %.3f) (layer %s) (width 0.15))" % (m * a, bb, m * cc, d, Ls))
+            for (x1, y1, x2, y2) in f.lines:
+                o.append("    (fp_line (start %.3f %.3f) (end %.3f %.3f) (layer %s) (width 0.15))" % (m * x1, y1, m * x2, y2, Ls))
             for (cx, cy, r) in f.circles:
                 o.append("    (fp_circle (center %.3f %.3f) (end %.3f %.3f) (layer %s) (width 0.15))" % (m * cx, cy, m * cx + r, cy, Ls))
             o.append("    (fp_line (start %.3f %.3f) (end %.3f %.3f) (layer %s) (width 0.05))" % (m * (b[0] - .25), b[1] - .25, m * (b[2] + .25), b[1] - .25, Lc))
@@ -749,6 +766,10 @@ class Board:
                 o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" class="%s"/>' % (x1, y1, x2 - x1, y2 - y1, bc))
             for (cx, cy, r) in circ:
                 o.append('<circle cx="%.2f" cy="%.2f" r="%.2f" class="%s"/>' % (cx, cy, r, bc))
+            m = -1 if c.side == "B" else 1
+            for (x1, y1, x2, y2) in FOOT[c.fp].lines:
+                o.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>'
+                         % (c.x + m * x1, c.y + y1, c.x + m * x2, c.y + y2))
         for c in order:
             pads, rects, circ = c.geom()
             for (num, x, y, w, h, sh, d) in pads:

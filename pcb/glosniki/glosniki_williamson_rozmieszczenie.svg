@@ -3,7 +3,19 @@
 <rect x="15.60" y="21.75" width="28.80" height="12.50" class="body"/>
 <rect x="57.60" y="21.75" width="28.80" height="12.50" class="body"/>
 <rect x="6.00" y="14.05" width="4.00" height="1.90" class="body"/>
+<line x1="8.80" y1="14.30" x2="8.80" y2="15.70" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="8.80" y1="14.30" x2="7.20" y2="15.00" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="8.80" y1="15.70" x2="7.20" y2="15.00" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="7.20" y1="14.30" x2="7.20" y2="15.70" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="6.45" y1="14.05" x2="6.45" y2="15.95" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="6.65" y1="14.05" x2="6.65" y2="15.95" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
 <rect x="91.00" y="14.05" width="4.00" height="1.90" class="body"/>
+<line x1="93.80" y1="14.30" x2="93.80" y2="15.70" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="93.80" y1="14.30" x2="92.20" y2="15.00" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="93.80" y1="15.70" x2="92.20" y2="15.00" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="92.20" y1="14.30" x2="92.20" y2="15.70" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="91.45" y1="14.05" x2="91.45" y2="15.95" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="91.65" y1="14.05" x2="91.65" y2="15.95" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
 <rect x="6.92" y="0.75" width="10.16" height="8.50" class="body"/>
 <rect x="21.92" y="0.75" width="10.16" height="8.50" class="body"/>
 <rect x="36.92" y="0.75" width="10.16" height="8.50" class="body"/>
@@ -15,12 +27,36 @@
 <rect x="27.50" y="38.90" width="9.00" height="3.20" class="body"/>
 <rect x="40.40" y="35.75" width="7.20" height="4.50" class="body"/>
 <rect x="45.05" y="26.00" width="1.90" height="4.00" class="body"/>
+<line x1="46.70" y1="28.80" x2="45.30" y2="28.80" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="46.70" y1="28.80" x2="46.00" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="45.30" y1="28.80" x2="46.00" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="46.70" y1="27.20" x2="45.30" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="46.95" y1="26.45" x2="45.05" y2="26.45" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="46.95" y1="26.65" x2="45.05" y2="26.65" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
 <rect x="48.05" y="26.00" width="1.90" height="4.00" class="body"/>
+<line x1="49.70" y1="28.80" x2="48.30" y2="28.80" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="49.70" y1="28.80" x2="49.00" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="48.30" y1="28.80" x2="49.00" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="49.70" y1="27.20" x2="48.30" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="49.95" y1="26.45" x2="48.05" y2="26.45" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="49.95" y1="26.65" x2="48.05" y2="26.65" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
 <rect x="79.50" y="38.90" width="9.00" height="3.20" class="body"/>
 <rect x="64.50" y="38.90" width="9.00" height="3.20" class="body"/>
 <rect x="53.40" y="35.75" width="7.20" height="4.50" class="body"/>
 <rect x="55.05" y="26.00" width="1.90" height="4.00" class="body"/>
+<line x1="56.70" y1="28.80" x2="55.30" y2="28.80" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="56.70" y1="28.80" x2="56.00" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="55.30" y1="28.80" x2="56.00" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="56.70" y1="27.20" x2="55.30" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="56.95" y1="26.45" x2="55.05" y2="26.45" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="56.95" y1="26.65" x2="55.05" y2="26.65" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
 <rect x="52.05" y="26.00" width="1.90" height="4.00" class="body"/>
+<line x1="53.70" y1="28.80" x2="52.30" y2="28.80" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="53.70" y1="28.80" x2="53.00" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="52.30" y1="28.80" x2="53.00" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="53.70" y1="27.20" x2="52.30" y2="27.20" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="53.95" y1="26.45" x2="52.05" y2="26.45" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="53.95" y1="26.65" x2="52.05" y2="26.65" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
 <rect x="3.40" y="19.50" width="3.20" height="9.00" class="body"/>
 <rect x="7.40" y="19.50" width="3.20" height="9.00" class="body"/>
 <circle cx="90.00" cy="30.00" r="3.15" class="body"/>
