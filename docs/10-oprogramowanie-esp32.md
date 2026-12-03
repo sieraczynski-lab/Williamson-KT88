@@ -87,7 +87,7 @@ Zalety pomiaru na ESP wyświetlaczy: wskazówki bez opóźnienia łącza, sterow
 
 ## 3. Platforma i architektura
 
-- **pioarduino** (PlatformIO, Arduino core 3.x na ESP-IDF 5), płytka `esp32-s3-devkitc-1`, jak w zaleceniach selektora (11.1). Program ESP wyświetlaczy (płytka `lolin_s3_mini` lub odpowiednik) w tym samym środowisku, grafika w **LVGL**, sterownik ekranu `esp_lcd_gc9b72`.
+- **pioarduino** (PlatformIO, Arduino core 3.x na ESP-IDF 5), płytka `esp32-s3-devkitc-1`, jak w zaleceniach selektora (11.1). Program ESP wyświetlaczy (płytka `ESP32 S3 Zero` lub odpowiednik) w tym samym środowisku, grafika w **LVGL**, sterownik ekranu `esp_lcd_gc9b72`.
 - Zadania FreeRTOS:
 
 | Zadanie | Priorytet | Okres | Zakres |
