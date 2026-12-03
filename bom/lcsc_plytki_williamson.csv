@@ -107,20 +107,20 @@ G. Front, tylna ścianka (elektryka);Bezpiecznik sieciowy T2,5 A;"5x20; zwłoczn
 G. Front, tylna ścianka (elektryka);Gniazdo RCA panelowe izolowane;"otwór Ø11; izolowane od obudowy";8;0;8;konieczne;;np. Amphenol / Neutrik izolowane;TME;tył: wejścia;4 pary
 G. Front, tylna ścianka (elektryka);Zacisk głośnikowy izolowany;"otwór Ø9; ≤ 25 mm za ścianką; ≥ 10 A";10;0;10;konieczne;;zacisk gwintowany izolowany;TME;tył: wyjścia i Marantz;GND izolowane od obudowy
 G. Front, tylna ścianka (elektryka);Gniazdo jack 3,5 mm mono panelowe izolowane;otwór Ø6;1;0;1;konieczne;;np. Lumberg / Cliff;TME;tył: TRIGGER;
-H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – wersja A;Listwa żeńska 2x8 pod S3 Mini;2,54 mm, 2x8, wys. 8,5 mm;2;0;2;do decyzji;C30734;;LCSC;U1;Wersja A – zamów tylko, jeśli wybierzesz tę płytkę. 2 szt. na moduł.
-H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – wersja A;Listwa goldpin prosta 1x40;2,54 mm, do cięcia;1;0;1;do decyzji;C2337;;LCSC;J1, J2;Wersja A – zamów tylko, jeśli wybierzesz tę płytkę.
-H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – wersja A;Goldpin kątowy 1x4;2,54 mm;1;0;1;do decyzji;C492412;;LCSC;J3;Wersja A – zamów tylko, jeśli wybierzesz tę płytkę.
-H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – wersja A;Listwa goldpin kątowa 1x40;2,54 mm, do cięcia;1;0;1;do decyzji;C74252;;LCSC;J4, J5;Wersja A – zamów tylko, jeśli wybierzesz tę płytkę.
-H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – wersja A;Rezystor 100 Ω;1 %, 0,25 W, metalizowany;1;0;1;do decyzji;C172966;;LCSC;R1;Wersja A – zamów tylko, jeśli wybierzesz tę płytkę.
-H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – wersja A;Kondensator 100 µF 25 V;elektrolit Ø6,3, raster 2,5;1;0;1;do decyzji;C112509;;LCSC;C1;Wersja A – zamów tylko, jeśli wybierzesz tę płytkę.
-H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – wersja A;Kondensator 10 µF 16 V;elektrolit Ø5–6,3, raster 2–2,5;1;0;1;do decyzji;C216288;;LCSC;C2;Wersja A – zamów tylko, jeśli wybierzesz tę płytkę.
-H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – wersja A;Kondensator 100 nF;X7R 50 V, raster 5,08;1;0;1;do decyzji;C84772;;LCSC;C3;Wersja A – zamów tylko, jeśli wybierzesz tę płytkę.
-I. Płytka frontu (pcb/front) – wersja B;Listwa żeńska 2x8 pod S3 Mini;2,54 mm, 2x8, wys. 8,5 mm;2;0;2;do decyzji;C30734;;LCSC;U1;Wersja B – zamów tylko, jeśli wybierzesz tę płytkę. 2 szt. na moduł.
-I. Płytka frontu (pcb/front) – wersja B;Listwa goldpin kątowa 1x40;2,54 mm, do cięcia;1;0;1;do decyzji;C74252;;LCSC;J1, J2, J4, J5, J7, J9, J10;Wersja B – zamów tylko, jeśli wybierzesz tę płytkę.
-I. Płytka frontu (pcb/front) – wersja B;Goldpin kątowy 1x4;2,54 mm;2;0;2;do decyzji;C492412;;LCSC;J3, J8;Wersja B – zamów tylko, jeśli wybierzesz tę płytkę.
-I. Płytka frontu (pcb/front) – wersja B;Rezystor 100 Ω;1 %, 0,25 W, metalizowany;2;0;2;do decyzji;C172966;;LCSC;R1, R2;Wersja B – zamów tylko, jeśli wybierzesz tę płytkę.
-I. Płytka frontu (pcb/front) – wersja B;Kondensator 100 µF 25 V;elektrolit Ø6,3, raster 2,5;1;0;1;do decyzji;C112509;;LCSC;C1;Wersja B – zamów tylko, jeśli wybierzesz tę płytkę.
-I. Płytka frontu (pcb/front) – wersja B;Kondensator 10 µF 16 V;elektrolit Ø5–6,3, raster 2–2,5;2;0;2;do decyzji;C216288;;LCSC;C2, C4;Wersja B – zamów tylko, jeśli wybierzesz tę płytkę.
-I. Płytka frontu (pcb/front) – wersja B;Kondensator 100 nF;X7R 50 V, raster 5,08;1;0;1;do decyzji;C84772;;LCSC;C3;Wersja B – zamów tylko, jeśli wybierzesz tę płytkę.
-I. Płytka frontu (pcb/front) – wersja B;Enkoder PEC11R z przyciskiem;"24 imp./obr., zgodny z EC11; oś wg frontu";2;0;2;do decyzji;C143790;;LCSC;SW1, SW2;Wersja B – zamów tylko, jeśli wybierzesz tę płytkę. Te same enkodery co w sekcji G (nie dokupywać drugi raz).
-I. Płytka frontu (pcb/front) – wersja B;Goldpin prosty 1x3;2,54 mm;1;0;1;do decyzji;C49257;;LCSC;J11;Wersja B – zamów tylko, jeśli wybierzesz tę płytkę.
+H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – niewybrana;Listwa żeńska 2x8 pod S3 Mini;2,54 mm, 2x8, wys. 8,5 mm;2;0;2;opcjonalne;C30734;;LCSC;U1;Alternatywa dla płytki frontu (sekcja I) – nie zamawiać.
+H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – niewybrana;Listwa goldpin prosta 1x40;2,54 mm, do cięcia;1;0;1;opcjonalne;C2337;;LCSC;J1, J2;Alternatywa dla płytki frontu (sekcja I) – nie zamawiać.
+H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – niewybrana;Goldpin kątowy 1x4;2,54 mm;1;0;1;opcjonalne;C492412;;LCSC;J3;Alternatywa dla płytki frontu (sekcja I) – nie zamawiać.
+H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – niewybrana;Listwa goldpin kątowa 1x40;2,54 mm, do cięcia;1;0;1;opcjonalne;C74252;;LCSC;J4, J5;Alternatywa dla płytki frontu (sekcja I) – nie zamawiać.
+H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – niewybrana;Rezystor 100 Ω;1 %, 0,25 W, metalizowany;1;0;1;opcjonalne;C172966;;LCSC;R1;Alternatywa dla płytki frontu (sekcja I) – nie zamawiać.
+H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – niewybrana;Kondensator 100 µF 25 V;elektrolit Ø6,3, raster 2,5;1;0;1;opcjonalne;C112509;;LCSC;C1;Alternatywa dla płytki frontu (sekcja I) – nie zamawiać.
+H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – niewybrana;Kondensator 10 µF 16 V;elektrolit Ø5–6,3, raster 2–2,5;1;0;1;opcjonalne;C216288;;LCSC;C2;Alternatywa dla płytki frontu (sekcja I) – nie zamawiać.
+H. Płytka ESP wyświetlaczy (pcb/esp_wyswietlaczy) – niewybrana;Kondensator 100 nF;X7R 50 V, raster 5,08;1;0;1;opcjonalne;C84772;;LCSC;C3;Alternatywa dla płytki frontu (sekcja I) – nie zamawiać.
+I. Płytka frontu (pcb/front) – wybrana;Listwa żeńska 2x8 pod S3 Mini;2,54 mm, 2x8, wys. 8,5 mm;2;0;2;konieczne;C30734;;LCSC;U1;
+I. Płytka frontu (pcb/front) – wybrana;Listwa goldpin kątowa 1x40;2,54 mm, do cięcia;1;0;1;konieczne;C74252;;LCSC;J1, J2, J4, J5, J7, J9, J10;
+I. Płytka frontu (pcb/front) – wybrana;Goldpin kątowy 1x4;2,54 mm;2;0;2;konieczne;C492412;;LCSC;J3, J8;
+I. Płytka frontu (pcb/front) – wybrana;Rezystor 100 Ω;1 %, 0,25 W, metalizowany;2;0;2;konieczne;C172966;;LCSC;R1, R2;
+I. Płytka frontu (pcb/front) – wybrana;Kondensator 100 µF 25 V;elektrolit Ø6,3, raster 2,5;1;0;1;konieczne;C112509;;LCSC;C1;
+I. Płytka frontu (pcb/front) – wybrana;Kondensator 10 µF 16 V;elektrolit Ø5–6,3, raster 2–2,5;2;0;2;konieczne;C216288;;LCSC;C2, C4;
+I. Płytka frontu (pcb/front) – wybrana;Kondensator 100 nF;X7R 50 V, raster 5,08;1;0;1;konieczne;C84772;;LCSC;C3;
+I. Płytka frontu (pcb/front) – wybrana;Enkoder PEC11R z przyciskiem;"24 imp./obr., zgodny z EC11; oś wg frontu";2;0;2;masz;C143790;;LCSC;SW1, SW2;Te same enkodery co w sekcji G (już zamówione) – nie dokupywać.
+I. Płytka frontu (pcb/front) – wybrana;Goldpin prosty 1x3;2,54 mm;1;0;1;konieczne;C49257;;LCSC;J11;

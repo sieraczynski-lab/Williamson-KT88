@@ -91,7 +91,7 @@ def pot_sft(A, B, sft):
     return sft
 OB_MH = [ob(x, y) for (x, y) in ((4, 4), (356, 4), (4, 76), (356, 76), (356, 104), (4, 156), (80, 156), (280, 156), (356, 156))]  # (4,104) pomijam: nad puszka selektora
 # plytki Soloista na dnie - w przednim rzedzie, bo pod plytka Onyxa sa wysokie elementy
-BOARDS_DNO = {"sterowanie": (45.0, 8.0), "zasilacz": (150.0, 8.0)}      # X 255-355 wolne (np. dlawiki 10 H)
+BOARDS_DNO = {"sterowanie": (45.0, 26.0), "zasilacz": (150.0, 8.0)}      # X 255-355 wolne (np. dlawiki 10 H)
 MH = {"sterowanie": [(4.5, 4.5), (95.5, 4.5), (4.5, 95.5), (95.5, 95.5)],
       "zasilacz": [(4.5, 4.5), (95.5, 4.5), (4.5, 95.5), (95.5, 95.5)],
       "glosniki": [(4.5, 39.5), (51.0, 17.5), (95.5, 39.5)],
@@ -145,6 +145,11 @@ FEET = [(35.0, 25.0), (365.0, 25.0), (45.0, 440.0), (355.0, 440.0)]
 GL_X0, GL_Y0 = 81.5, 330.0
 # front: (x, z)
 FR_BTN, FR_LED, FR_SEL, FR_VOL, FR_IR = (35.0, 48.0), (35.0, 80.0), (100.0, 53.0), (300.0, 53.0), (365.0, 53.0)
+# plytka frontu (pcb/front, 230 x 40): X 85-315, Z 44-84, rownolegle do sciany przedniej; enkodery przylutowane od strony
+# sciany (osie przez otwory FR_SEL / FR_VOL), tulejki M3 dl. = wysokosc korpusu enkodera (~7 mm), sruby M3 stozkowe od
+# przodu (pod drewniana rama). Otwory plytki (x, y od lewego gornego rogu w widoku od wnetrza) -> X = 315 - x, Z = 84 - y.
+FB_X0, FB_X1, FB_Z0, FB_Z1, FB_GAP = 85.0, 315.0, 44.0, 84.0, 7.0
+FB_MH = [(FB_X1 - x, FB_Z1 - y) for (x, y) in ((4.2, 4.2), (225.8, 4.2), (60.0, 4.2), (170.0, 4.2))]
 FR_DISP = [(165.0, 55.0), (235.0, 55.0)]                             # srodki okraglych LCD 2,1" GC9B72 (X, Z)
 # modul TZT 2,1" GC9B72: plytka fi 59,24 + jezyk z goldpinami (razem 67,47 wys.), szklo LCM fi 55,92 x 2,01 + tasma 0,3,
 # pole aktywne fi 52,92; srodek kola 29,6 mm od gory plytki, jezyk 30 mm szer. do 37,9 mm ponizej srodka
@@ -251,6 +256,7 @@ def front_wall():
     H += [rect(x - 17, z - 39, x + 17, z - 26) for (x, z) in FR_DISP]          # przepust goldpinow / przewodow LCD
     H += [rect(x - 12, z - 6, x + 12, z + 6) for (x, z) in FR_DISP]
     H += [circle(x, z, 4.5) for (x, z) in ((60, 20), (340, 20), (200, 20), (200, 90))]
+    H += [circle(x, z, 3.4) for (x, z) in FB_MH]                              # plytka frontu: M3 stozkowe od przodu
     return prism("AL_przod_wewn", ALU, outer, H, 0, T, "XZ")
 parts.append(front_wall())
 
@@ -685,6 +691,13 @@ for (mx, my) in board_mh("sterowanie"):
         ref.append(cyl("REF_tulejka_M3_ekran", BLACK, x0 + mx, y0 + my, 5.5, 14.6, 47, n=6))
 for (x, y) in FEET:
     ref.append(cyl("REF_noga", BLACK, x, y, 40, -15, 0))
+ref.append(box("REF_plytka_frontu", PCB, FB_X0, T + FB_GAP, FB_Z0, FB_X1, T + FB_GAP + 1.6, FB_Z1))
+ref.append(box("REF_plytka_frontu_S3_Mini_na_listwach", (0.15, 0.15, 0.15), 200 - 12.7, T + FB_GAP + 1.6, FB_Z0 + 0.6,
+               200 + 12.7, T + FB_GAP + 1.6 + 11.5, FB_Z0 + 0.6 + 34.3))
+for (x, z) in (FR_SEL, FR_VOL):
+    ref.append(box("REF_enkoder_PEC11R", (0.3, 0.3, 0.32), x - 6.0, T, z - 6.2, x + 6.0, T + FB_GAP, z + 6.2))
+for (x, z) in FB_MH:
+    ref.append(cyl("REF_tulejka_M3_plytka_frontu", (0.75, 0.75, 0.70), x, z, 5.5, T, T + FB_GAP, axis="Y", n=6))
 for (x, z) in (FR_SEL, FR_VOL):
     ref.append(cyl("REF_galka", (0.6, 0.6, 0.62), x, z, 32, -WOOD - 22, -WOOD, axis="Y"))
 ref.append(cyl("REF_przycisk", (0.6, 0.6, 0.62), FR_BTN[0], FR_BTN[1], 16, -WOOD - 3, -WOOD + 5, axis="Y"))

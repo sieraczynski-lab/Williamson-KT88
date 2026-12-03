@@ -40,9 +40,17 @@ ZMIANY WZGLEDEM SOLOIST 88 v0.4
       wchodza w WCIECIA OTWARTE OD GORY (4 mm gl.), w przodzie obudowy trafo w gniazda. Otwor fi 6
       pod nakretke nitowana M4 (kolnierz nakretki miesci sie w 1 mm pod pokrywa).
       Pokrywa lezy NA sciankach (nie wchodzi miedzy nie). Tuleje 100 mm usuniete.
+  PLYTKA FRONTU (pcb/front, 230 x 40, 03.12.2026)
+    - X 85-315, Z 44-84, rownolegle do sciany przedniej, 7 mm za nia (Y 10-11,6); enkodery PEC11R przylutowane
+      od strony sciany, osie przez otwory fi 7,5 (X 100 selektor, X 300 glosnosc, Z 53), nakretki enkoderow
+      dokrecone do sciany; S3 Mini na listwach na srodku (X 187-213), USB-C w dol;
+    - 4 otwory fi 3,4 w AL_przod_wewn: X 89,2 / 145 / 255 / 310,8, Z 79,8; tulejki M3 7 mm (dlugosc = wysokosc
+      korpusu enkodera, zmierzyc), od przodu sruby M3 stozkowe (pod drewniana rama), od tylu M3 x 6;
+    - plytka nad dlawikiem 1 (gora Z 41) i nad plytka zasilacza; przewody ekranow przez okna Z 16-29.
   DNO (AL_dno_400x460x3)
     - plytki Soloista w PRZEDNIM RZEDZIE (pod plytka Onyxa sa kondensatory do ok. Z 38):
-      sterowanie X 45-145, zasilacz (docs/09) X 150-250, Y 8-108; dlawik 1 (fi 88 x 35) w X 261-349, Y 12-100;
+      sterowanie X 45-145, Y 26-126 (odsunieta 18 mm od frontu: ekran sterowania Z 47-50 nie wchodzi pod
+      plytke frontu i enkoder selektora), zasilacz (docs/09) X 150-250, Y 8-108; dlawik 1 (fi 88 x 35) w X 261-349, Y 12-100;
     - dlawik 2 (fi 88 x 35) pod plytka Onyxa z prawej z tylu (srodek X 330, Y 262); oba na srubie
       srodkowej przez otwor fi 8,5 w dnie (gora Z 41, ponizej kondensatorow plytki);
     - jedna plytka UL (4 przekazniki, 100 x 66) na srodku pod plytka Onyxa (X 150-250, Y 230-296);
