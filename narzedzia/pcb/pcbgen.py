@@ -132,6 +132,35 @@ def esp32_devkit(name="ESP32-S3-DevKitC-1"):
         pads.append(_pad("R%d" % (i + 1), 11.43, y, 1.7, 1.0, "rect" if i == 0 else "circle"))
     return FP(name, pads, [(-12.75, -31.5, 12.75, 31.5)], note="Rozstaw rzędów 22,86 mm: sprawdź na swoim module")
 
+# LOLIN S3 Mini v1.0.0 (Wemos, sch/dim_s3_mini_v1.0.0.pdf): widok z gory, antena u gory, USB-C na dole.
+# Kolumny od lewej: zewn. lewa, wewn. lewa, wewn. prawa, zewn. prawa (x -11.43 / -8.89 / 8.89 / 11.43);
+# 8 rzedow co 2,54, pierwszy 7,7 mm od gornej krawedzi plytki 34,3 mm. Pady 1-8, 9-16, 17-24, 25-32 kolumnami od gory.
+S3MINI_PINS = [["EN", "IO2", "IO4", "IO12", "IO13", "IO11", "IO10", "3V3"],
+               ["IO1", "IO3", "IO5", "IO6", "IO7", "IO8", "IO9", "IO14"],
+               ["IO33", "IO37", "IO38", "IO34", "IO21", "IO17", "GND", "IO15"],
+               ["IO43", "IO44", "IO36", "IO35", "IO18", "IO16", "GND", "VBUS"]]
+
+def lolin_s3_mini(name="LOLIN_S3_Mini_Socket"):
+    pads = []
+    for c, x in enumerate((-11.43, -8.89, 8.89, 11.43)):
+        for r in range(8):
+            n = c * 8 + r + 1
+            pads.append(_pad(n, x, -9.45 + 2.54 * r, 1.7, 1.0, "rect" if n == 1 else "circle"))
+    lines = [(-3.5, 17.15, -3.5, 15.0), (-3.5, 15.0, 3.5, 15.0), (3.5, 15.0, 3.5, 17.15)]   # USB-C na dole
+    return FP(name, pads, [(-12.7, -17.15, 12.7, 17.15)], lines=lines,
+              note="LOLIN S3 Mini v1.0.0 na listwach zenskich 2x8 (2 szt.); USB-C przy dolnej krawedzi; GPIO0 tylko na przycisku '0' modulu")
+
+def ec11(name="RotaryEncoder_EC11_PEC11R_Switch_Vertical"):
+    """Alps EC11E / Bourns PEC11R z przyciskiem (KiCad RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm), os w (0,0).
+    A, C, B co 2,5 mm (x -7,5); przycisk S1, S2 (x +7); uchwyty MP (szczeliny 2,8 x 1,5) bez sieci."""
+    pads = [_pad("A", -7.5, -2.5, 2.0, 1.0, "rect"), _pad("C", -7.5, 0, 2.0, 1.0), _pad("B", -7.5, 2.5, 2.0, 1.0),
+            _pad("S1", 7.0, 2.5, 2.0, 1.0), _pad("S2", 7.0, -2.5, 2.0, 1.0),
+            _pad("MP", 0, 5.6, 2.0, 1.5, "oval", 3.2, dw=2.8), _pad("MP", 0, -5.6, 2.0, 1.5, "oval", 3.2, dw=2.8)]
+    for p in pads[-2:]:
+        p["w"], p["h"] = 3.2, 2.0
+    return FP(name, pads, [(-6.0, -5.8, 6.0, 5.8)], circles=[(0, 0, 3.0)],
+              note="EC11 / PEC11R: korpus 12 x 11,6 mm, os przez otwor w scianie przedniej; uchwyty MP NIE do masy")
+
 def ads1115_mod(name="ADS1115_Module"):
     pads = [_pad(i + 1, (i - 4.5) * 2.54, 0, 1.7, 1.0, "rect" if i == 0 else "circle") for i in range(10)]
     return FP(name, pads, [(-14, -1.5, 14, 16.0)])
@@ -249,6 +278,8 @@ F = dict(
     DIP18=reg(dip("DIP-18_W7.62", 18)),
     DIP4=reg(dip("DIP-4_W7.62", 4)),
     MH=reg(mounting_hole()),
+    S3MINI=reg(lolin_s3_mini()),
+    EC11=reg(ec11()),
     FUSE=reg(box_cap("Fuseholder_5x20_Closed_P22.5", 22.5, 28.0, 10.0, 1.5, 3.0)),
     FUSE2=reg(fuse_dual()),
     TB2=reg(terminal("TerminalBlock_1x02_P5.08", 2, 5.08, 1.3, 3.2, 8.5, ow=1.9)),
@@ -278,7 +309,7 @@ F = dict(
     SOD123=reg(smd2("D_SOD-123", 1.65, 0.9, 1.2, (-2.35, -1.15, 2.35, 1.15))),
     SOD123V=reg(smd2("D_SOD-123", 1.65, 0.9, 1.2, (-2.35, -1.15, 2.35, 1.15), v=True)),
 )
-for n in (2, 3, 4, 5, 6):
+for n in (2, 3, 4, 5, 6, 8):
     F["H%d" % n] = reg(header("PinHeader_1x%02d_P2.54" % n, n))
     F["H%dH" % n] = reg(header("PinHeader_1x%02d_P2.54_H" % n, n, v=False))
 
@@ -389,11 +420,21 @@ sym(Sym("ESP32S3_DEVKITC", "U",
         [(n, "L%d" % (i + 1), -600, 1050 - i * 100, 150, "R", "P") for i, n in enumerate(ESP_L)] +
         [(n, "R%d" % (i + 1), 600, 1050 - i * 100, 150, "L", "P") for i, n in enumerate(ESP_R)],
         ["S -450 -1150 450 1150 0 1 10 f"], show_names=True, value_pos=(-450, 1180), ref_pos=(-450, 1260)))
+sym(Sym("LOLIN_S3_MINI", "U",
+        [(nm, str(r + 1), -600, 750 - r * 100, 150, "R", "P") for r, nm in enumerate(S3MINI_PINS[0])] +
+        [(nm, str(9 + r), -600, -150 - r * 100, 150, "R", "P") for r, nm in enumerate(S3MINI_PINS[1])] +
+        [(nm, str(17 + r), 600, 750 - r * 100, 150, "L", "P") for r, nm in enumerate(S3MINI_PINS[2])] +
+        [(nm, str(25 + r), 600, -150 - r * 100, 150, "L", "P") for r, nm in enumerate(S3MINI_PINS[3])],
+        ["S -450 -950 450 850 0 1 10 f"], show_names=True, value_pos=(-450, 880), ref_pos=(-450, 960)))
+sym(Sym("ENCODER_SW", "SW", [("A", "A", -400, 100, 150, "R", "P"), ("C", "C", -400, 0, 150, "R", "P"), ("B", "B", -400, -100, 150, "R", "P"),
+                             ("S1", "S1", 400, 50, 150, "L", "P"), ("S2", "S2", 400, -50, 150, "L", "P"),
+                             ("MP", "MP", 0, -350, 150, "U", "N")],
+        ["S -250 -200 250 200 0 1 10 f", "C 0 0 80 0 1 10 N"], show_names=True, value_pos=(-250, 230), ref_pos=(-250, 310)))
 for n in (2, 3):
     sym(Sym("CONNR_%d" % n, "J", [("P%d" % (i + 1), str(i + 1), 300, (n - 1) * 50 - i * 100, 150, "L", "P") for i in range(n)],
             ["S -100 %d 150 %d 0 1 10 f" % (-(n - 1) * 50 - 80, (n - 1) * 50 + 80)], show_names=False,
             value_pos=(-100, (n - 1) * 50 + 110), ref_pos=(-100, (n - 1) * 50 + 190)))
-for n in (2, 3, 4, 5, 6):
+for n in (2, 3, 4, 5, 6, 8):
     sym(Sym("CONN_%d" % n, "J", [("P%d" % (i + 1), str(i + 1), -300, (n - 1) * 50 - i * 100, 150, "R", "P") for i in range(n)],
             ["S -150 %d 100 %d 0 1 10 f" % (-(n - 1) * 50 - 80, (n - 1) * 50 + 80)], show_names=False,
             value_pos=(-150, (n - 1) * 50 + 110), ref_pos=(-150, (n - 1) * 50 + 190)))
@@ -717,8 +758,9 @@ class Board:
                     o.append("    (pad %s smd rect (at %.3f %.3f) (size %.3f %.3f) (layers %s)%s)" %
                              (p["num"], m * p["x"], p["y"], p["w"], p["h"], lay, ns))
                     continue
-                o.append("    (pad %s thru_hole %s (at %.3f %.3f) (size %.2f %.2f) (drill %.2f) (layers *.Cu *.Mask)%s)" %
-                         (p["num"], shape, m * p["x"], p["y"], p["w"], p["h"], p["drill"], ns))
+                dr = ("oval %.2f %.2f" % (p["dw"], p["drill"])) if p.get("dw") else ("%.2f" % p["drill"])
+                o.append("    (pad %s thru_hole %s (at %.3f %.3f) (size %.2f %.2f) (drill %s) (layers *.Cu *.Mask)%s)" %
+                         (p["num"], shape, m * p["x"], p["y"], p["w"], p["h"], dr, ns))
             o.append("  )")
         # outline
         pts = [(ox, oy), (ox + self.w, oy), (ox + self.w, oy + self.h), (ox, oy + self.h)]

@@ -59,6 +59,8 @@ GPIO2 i GPIO3 zostają wolne (pomiar VU przeniesiony na ESP wyświetlaczy). Nie 
 - Zasilanie: przetwornica 12 V → 5 V (min. 1,5 A) z +12 V płytki sterowania → pin 5V S3 mini; ekrany z 3V3 S3 mini (sprawdzić prąd podświetlenia, łącznie z ESP ok. 300–400 mA; przy niewystarczającym LDO osobny stabilizator 3,3 V dla ekranów). Masa wspólna przez przewód łącza.
 - Przewód sterownik ↔ S3 mini: 5 żył (TX, RX, RESET, BOOT, GND) + osobno 5 V / GND z przetwornicy; skręcony z masą, z dala od anod.
 
+**Płytki frontu (03.12.2026, do wyboru po wycenie):** `pcb/esp_wyswietlaczy` (60 × 44 mm, gniazdo S3 Mini + złącza ekranów, VU, łącza i 5 V) albo `pcb/front` (230 × 40 mm, to samo + oba enkodery PEC11R na płytce i przejścia do sterowania J9 / J7, enkodera selektora, przycisku i TSOP). Rozkład pinów LOLIN S3 Mini wg dokumentacji Wemos (sch/dim_s3_mini_v1.0.0). **GPIO0 nie jest wyprowadzony na listwy S3 Mini** (tylko na przycisk „0”): do programowania przez sterownik krótki przewód z pola BOOT płytki do styku przycisku.
+
 Piny S3 mini (logicznie; dopasować do nadruku konkretnego modułu, nie używać pinu diody RGB):
 
 | Funkcja | Pin S3 mini | Uwagi |

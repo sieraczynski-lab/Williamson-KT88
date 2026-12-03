@@ -1,0 +1,26 @@
+PLYTKI FRONTU - Williamson KT88 (dwie wersje, do wyboru po wycenie w JLCPCB)
+
+esp_wyswietlaczy (60 x 44 mm)
+  Gniazdo LOLIN S3 Mini (ESP wyswietlaczy) + zlacza: 2 ekrany (J1, J2), VU z plytki glosnikow (J3),
+  lacze ze sterowaniem (J4: UART0, EN, BOOT), 5 V z przetwornicy (J5). Enkodery, przycisk i IR
+  zostaja na przewodach do sterowania (jak dotad).
+
+front_williamson (230 x 40 mm, X 85-315 i Z 44-84 w obudowie)
+  To samo + oba enkodery PEC11R przylutowane do plytki (strona DOL, osie przez sciane przednia),
+  przejscie do sterowania J9 (enkoder glosnosci + przycisk) i J7 (IR, z filtrem 100R + 10 uF),
+  zlacze enkodera selektora (J8 -> GPIO21/47/48), przycisku (J9) i odbiornika TSOP (J11).
+
+WAZNE
+  * Strona GORA = widok od wnetrza obudowy. Patrzac od frontu wszystko jest w lustrze:
+    enkoder selektora (X 100) jest na plytce po prawej, glosnosci (X 300) po lewej.
+  * S3 Mini na 2 listwach zenskich 2x8, USB-C w dol (pierwsze wgranie programu z komputera).
+  * GPIO0 (BOOT) NIE jest wyprowadzony na listwy S3 Mini - tylko na przycisku '0' obok USB-C.
+    Do programowania przez sterownik: krotki przewod z pola J6 BOOT do styku przycisku '0'
+    (od strony GPIO0, nie masy - sprawdzic miernikiem: na GPIO0 jest ok. 3,3 V przez podciaganie).
+  * Uchwyty enkoderow (MP) i otwory montazowe bez polaczenia z masa: obudowa jest pod PE,
+    masa elektroniki laczy sie z obudowa tylko w jednym punkcie (gwiazda).
+  * 3V3_STER (ze sterowania, dla TSOP) i 3V3 (z S3 Mini, dla ekranow) to rozne zasilania - nie laczyc.
+  * Kolejnosc pinow ekranu w modulu 10-pinowym sprawdzic na module; J1/J2: GND, VCC, SCK, MOSI, RES, DC, CS, BLK.
+  * Odleglosc plytka - sciana przednia w wersji z enkoderami = wysokosc korpusu enkodera (ok. 6,5-7 mm,
+    zmierzyc), tulejki M3 tej dlugosci; enkodery dokrecone nakretkami do sciany.
+  * Otworow montazowych w scianie przedniej jeszcze nie ma w modelu obudowy - dopisze po wyborze wersji.

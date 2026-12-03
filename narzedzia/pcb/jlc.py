@@ -38,6 +38,13 @@ PARTS = {
     ("T500mA 250V", "Fuseholder_5x20_Closed_P22.5"): ("oprawka 5x20 z pokrywka Littelfuse 64800001009, 250 V, raster 22,7", "C187509"),
     ("T100mA 250V", "Fuseholder_5x20_Closed_P22.5"): ("oprawka 5x20 z pokrywka Littelfuse 64800001009, 250 V, raster 22,7", "C187509"),
     ("T1A 500V", "Fuseholder_5x20_Closed_P22.5"): ("DO DECYZJI: oprawka 5x20 min. 400 V AC z TME (w LCSC tylko 250 V) albo 2 klipsy Littelfuse 520 600 V C142924 (zmiana footprintu)", ""),
+    # --- plytki frontu (esp_wyswietlaczy, front_williamson) ---
+    ("LOLIN S3 Mini", "LOLIN_S3_Mini_Socket"): ("listwa zenska 2x8 2,54 mm (2 szt. na modul); modul S3 Mini masz", "C30734"),
+    ("PEC11R selektor", "RotaryEncoder_EC11_PEC11R_Switch_Vertical"): ("Bourns PEC11R-4215F-S0024 (os 15 mm; dluzsza wg frontu)", "C143790"),
+    ("PEC11R glosnosc", "RotaryEncoder_EC11_PEC11R_Switch_Vertical"): ("Bourns PEC11R-4215F-S0024 (os 15 mm; dluzsza wg frontu)", "C143790"),
+    ("100R", "R_Axial_0.5W_P12.7"): ("100R 1% 0,25 W (MFR-25FTE52-100R)", "C172966"),
+    ("100u 25V", "CP_Radial_D6.3_P2.5"): ("100 uF 25 V 6,3 mm raster 2,5 (ERS1EM101E11OT)", "C112509"),
+    ("100n", "C_Box_P5_7x4"): ("100 nF 50 V X7R raster 5,08 (CT4-0805B104K500F3)", "C84772"),
 }
 
 # zlacza: po footprincie (wartosc to nazwa sygnalu)
@@ -48,6 +55,13 @@ FP_PARTS = {
     "PinHeader_1x02_P2.54": ("goldpin 1x2 prosty", "C492401"),
     "PinHeader_1x03_P2.54": ("goldpin 1x3 prosty", "C49257"),
     "PinHeader_1x04_P2.54_H": ("goldpin 1x4 katowy", "C492412"),
+    "PinHeader_1x05_P2.54_H": ("goldpin katowy z listwy 1x40 (ciac)", "C74252"),
+    "PinHeader_1x03_P2.54_H": ("goldpin katowy z listwy 1x40 (ciac)", "C74252"),
+    "PinHeader_1x08_P2.54_H": ("goldpin katowy z listwy 1x40 (ciac)", "C74252"),
+    "PinHeader_1x02_P2.54_H": ("goldpin katowy z listwy 1x40 (ciac)", "C74252"),
+    "PinHeader_1x05_P2.54": ("goldpin prosty z listwy 1x40 (ciac)", "C2337"),
+    "PinHeader_1x08_P2.54": ("goldpin prosty z listwy 1x40 (ciac)", "C2337"),
+    "PinHeader_1x04_P2.54": ("goldpin prosty z listwy 1x40 (ciac)", "C2337"),
 }
 
 

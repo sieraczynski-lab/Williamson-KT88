@@ -22,8 +22,10 @@ BOARDS = {  # sekcja -> (katalog, nazwa plikow, BOM plytki)
     "D": ("glosniki", "glosniki_williamson"),
     "E": ("sterowanie", "sterowanie"),
     "F": ("selektor", "selektor"),
+    "H": ("esp_wyswietlaczy", "esp_wyswietlaczy"),
+    "I": ("front", "front_williamson"),
 }
-STRIPS = {"C74252", "C2337"}           # listwy 1x40 ciete na kawalki: w BOM plytki liczone per zlacze
+STRIPS = {"C74252", "C2337", "C30734"}           # listwy 1x40 ciete na kawalki: w BOM plytki liczone per zlacze
 ORDER = ("konieczne", "zalecane")      # do koszyka; reszta osobno
 HDR = ["Quantity", "LCSC Part Number", "Manufacturer Part Number", "Description", "Customer Remarks"]
 
@@ -166,6 +168,9 @@ def main():
     for sek, (d, name) in BOARDS.items():
         sub = [r for r in rows if r["sek"] == sek]
         b, o, out = split(sub)
+        if not b:   # plytka alternatywna (cala 'do decyzji'): w pliku plytki wszystko, co trzeba na nia zamowic
+            b = [r for r in sub if r["LCSC"] and r["Razem"] > 0]
+            o = []
         ln = group(b, with_section=False)
         write_csv(os.path.join(ROOT, "pcb", d, name + "_BOM_LCSC.csv"), ln)
         write_xlsx(os.path.join(ROOT, "pcb", d, name + "_BOM_LCSC.xlsx"),

@@ -24,6 +24,20 @@ CLASSES = {
         ("CEWKI", 0.5, 0.3, "", "+12V RLY_SPK", "2 x 33 mA"),
         ("VU", 0.3, 0.3, "1,0 do GLOSNIK", "VU_L VU_R VMID 3V3 GND", "tor pomiaru VU, < 2 mA; GND = masa ESP wyswietlaczy/sterowania, nie laczyc z TUBE_xN"),
     ],
+    "esp_wyswietlaczy": [
+        ("ZASIL", 0.8, 0.3, "", "+5V GND", "do ok. 0,6 A (S3 Mini + 2 ekrany z podswietleniem)"),
+        ("ZASIL_3V3", 0.5, 0.3, "", "3V3", "zasilanie ekranow z LDO S3 Mini"),
+        ("SPI", 0.3, 0.3, "", "SCK MOSI DC CS_L CS_R LCD_RST", "SPI ekranow do 40 MHz: krotko, SCK z dala od VU"),
+        ("VU", 0.3, 0.3, "1,0 do SPI", "VU_L VU_R", "wejscia ADC1 (sygnal VU z plytki glosnikow)"),
+    ],
+    "front_williamson": [
+        ("ZASIL", 0.8, 0.3, "", "+5V GND", "do ok. 0,6 A (S3 Mini + 2 ekrany z podswietleniem)"),
+        ("ZASIL_3V3", 0.5, 0.3, "", "3V3", "zasilanie ekranow z LDO S3 Mini (NIE laczyc z 3V3_STER)"),
+        ("SPI", 0.3, 0.3, "", "SCK MOSI DC CS_L CS_R LCD_RST", "SPI ekranow do 40 MHz: krotko, SCK z dala od VU"),
+        ("VU", 0.3, 0.3, "1,0 do SPI", "VU_L VU_R", "wejscia ADC1 (sygnal VU z plytki glosnikow)"),
+        ("STER", 0.3, 0.3, "", "ENC_A ENC_B ENC_SW ENC2_A ENC2_B ENC2_SW BTN IR 3V3_STER VS_IR",
+         "enkodery, przycisk, IR -> sterownik (3V3_STER = zasilanie ze sterowania J7)"),
+    ],
 }
 DEFAULT = (0.4, 0.3)
 
