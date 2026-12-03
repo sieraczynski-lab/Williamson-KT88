@@ -25,7 +25,7 @@ BOARDS = {  # sekcja -> (katalog, nazwa plikow, BOM plytki)
     "H": ("esp_wyswietlaczy", "esp_wyswietlaczy"),
     "I": ("front", "front_williamson"),
 }
-STRIPS = {"C74252", "C2337", "C30734"}           # listwy 1x40 ciete na kawalki: w BOM plytki liczone per zlacze
+STRIPS = {"C74252", "C2337", "C30734", "C7509520"}           # listwy 1x40 ciete na kawalki: w BOM plytki liczone per zlacze
 ORDER = ("konieczne", "zalecane")      # do koszyka; reszta osobno
 HDR = ["Quantity", "LCSC Part Number", "Manufacturer Part Number", "Description", "Customer Remarks"]
 

@@ -1,14 +1,15 @@
 ﻿Oznaczenie;Wartosc;Footprint;Strona;X [mm];Y [mm];Grupa;LCSC;Uwagi
-U1;LOLIN S3 Mini;LOLIN_S3_Mini_Socket;GORA;115.00;22.25;ESP WYSWIETLACZY;C30734;"na listwach zenskich 2x8 (2 szt.); USB-C w dol (pierwsze wgranie programu); GPIO0 tylko na przycisku '0' modulu -> przewod do J_BOOT"
+U1;ESP32-S3-Zero;Waveshare_ESP32-S3-Zero_Socket;GORA;115.00;27.65;ESP WYSWIETLACZY;C7509520;"Waveshare ESP32-S3-Zero na 2 listwach zenskich 1x9 (rozstaw 15,24); USB-C w dol (pierwsze wgranie programu); GPIO0 i RESET tylko na przyciskach modulu -> przewody do J6 BOOT i J12 EN"
 J1;LCD_L;PinHeader_1x08_P2.54_H;GORA;150.00;34.00;ZLACZA;C74252;"ekran lewy (VU L): 1 GND, 2 VCC 3,3 V, 3 SCL/SCK, 4 SDA/MOSI, 5 RES, 6 DC, 7 CS, 8 BLK; przewod do 10-pinowego modulu wg jego opisu"
 J2;LCD_R;PinHeader_1x08_P2.54_H;GORA;80.00;34.00;ZLACZA;C74252;ekran prawy (VU P), jak J1
 J3;VU;PinHeader_1x04_P2.54_H;GORA;140.00;4.00;ZLACZA;C492412;"z plytki glosnikow J8 (ta sama kolejnosc): 1 3V3, 2 GND, 3 VU_L -> GPIO1, 4 VU_R -> GPIO2; ekran przewodu do GND tylko tutaj"
 J4;LACZE;PinHeader_1x05_P2.54_H;GORA;88.00;4.00;ZLACZA;C74252;do sterowania (ESP32 glowny): 1 GND, 2 RX0 S3 <- TX GPIO41, 3 TX0 S3 -> RX GPIO42, 4 EN <- GPIO39 (otwarty dren), 5 BOOT <- GPIO40 (otwarty dren)
 J5;5V;PinHeader_1x02_P2.54_H;GORA;158.00;4.00;ZLACZA;C74252;z przetwornicy 12 V -> 5 V (min. 1,5 A): 1 +5 V, 2 GND
-J6;BOOT;WirePad_3.5;GORA;130.00;29.00;ESP WYSWIETLACZY;;pole na przewod do GPIO0 modulu (przycisk '0' obok USB-C, strona bez masy)
+J6;BOOT;WirePad_3.5;GORA;130.00;29.00;ESP WYSWIETLACZY;;pole na przewod do GPIO0 modulu (styk przycisku BOOT po stronie GPIO0, nie masy)
+J12;EN;WirePad_3.5;GORA;130.00;22.00;ESP WYSWIETLACZY;;pole na przewod do EN modulu (styk przycisku RESET po stronie EN, nie masy)
 R1;100R;R_Axial_0.5W_P12.7_V;GORA;96.00;20.00;ESP WYSWIETLACZY;C172966;szeregowo w linii podswietlenia (wejscie BLK modulu ekranu)
 C1;100u 25V;CP_Radial_D6.3_P2.5;GORA;135.00;26.00;ESP WYSWIETLACZY;C112509;elektrolit 100 uF przy wejsciu 5 V
-C2;10u 16V;CP_Radial_D6.3_P2.5;GORA;134.00;18.00;ESP WYSWIETLACZY;C216288;zasilanie ekranow 3,3 V
+C2;10u 16V;CP_Radial_D6.3_P2.5;GORA;135.00;18.00;ESP WYSWIETLACZY;C216288;zasilanie ekranow 3,3 V
 C3;100n;C_Box_P5_7x4;GORA;134.00;10.00;ESP WYSWIETLACZY;C84772;ceramiczny 100 nF X7R raster 5 mm
 SW1;PEC11R selektor;RotaryEncoder_EC11_PEC11R_Switch_Vertical;DOL;15.00;31.00;ENKODERY, IR, PRZYCISK;C143790;"enkoder selektora (Bourns PEC11R-42xxF-S0024 z dluga osia); po stronie DOL, os przez sciane; uchwyty bez masy"
 SW2;PEC11R glosnosc;RotaryEncoder_EC11_PEC11R_Switch_Vertical;DOL;215.00;31.00;ENKODERY, IR, PRZYCISK;C143790;"enkoder glosnosci; po stronie DOL"

@@ -1,7 +1,7 @@
 PLYTKI FRONTU - Williamson KT88 (dwie wersje, do wyboru po wycenie w JLCPCB)
 
 esp_wyswietlaczy (60 x 44 mm)
-  Gniazdo LOLIN S3 Mini (ESP wyswietlaczy) + zlacza: 2 ekrany (J1, J2), VU z plytki glosnikow (J3),
+  Gniazdo Waveshare ESP32-S3-Zero (ESP wyswietlaczy) + zlacza: 2 ekrany (J1, J2), VU z plytki glosnikow (J3),
   lacze ze sterowaniem (J4: UART0, EN, BOOT), 5 V z przetwornicy (J5). Enkodery, przycisk i IR
   zostaja na przewodach do sterowania (jak dotad).
 
@@ -16,11 +16,12 @@ WAZNE
     (od wnetrza) odwrotnie - selektor po lewej, glosnosc po prawej. Plytki NIE obracac.
   * Plytka 4 mm za sciana (tulejki M3 4 mm), korpusy enkoderow w oknach 14 x 14 w scianie;
     8 otworow montazowych (4 gora, 4 dol). Wyprowadzenia na stronie DOL przyciac do ok. 1,5 mm.
-  * S3 Mini na 2 listwach zenskich 2x8, USB-C w dol (pierwsze wgranie programu z komputera).
-  * GPIO0 (BOOT) NIE jest wyprowadzony na listwy S3 Mini - tylko na przycisku '0' obok USB-C.
-    Do programowania przez sterownik: krotki przewod z pola J6 BOOT do styku przycisku '0'
-    (od strony GPIO0, nie masy - sprawdzic miernikiem: na GPIO0 jest ok. 3,3 V przez podciaganie).
+  * ESP32-S3-Zero (Waveshare, 4 MB flash / 2 MB PSRAM) na 2 listwach zenskich 1x9 (rozstaw 15,24),
+    USB-C w dol (pierwsze wgranie programu z komputera).
+  * GPIO0 (BOOT) i EN (RESET) NIE sa wyprowadzone na listwy S3-Zero - tylko na przyciskach BOOT i RESET.
+    Do programowania przez sterownik: krotkie przewody z pol J6 BOOT i J12 EN do stykow przyciskow
+    (od strony sygnalu, nie masy - sprawdzic miernikiem: na GPIO0 i EN jest ok. 3,3 V przez podciaganie).
   * Uchwyty enkoderow (MP) i otwory montazowe bez polaczenia z masa: obudowa jest pod PE,
     masa elektroniki laczy sie z obudowa tylko w jednym punkcie (gwiazda).
-  * 3V3_STER (ze sterowania, dla TSOP) i 3V3 (z S3 Mini, dla ekranow) to rozne zasilania - nie laczyc.
+  * 3V3_STER (ze sterowania, dla TSOP) i 3V3 (z S3-Zero, dla ekranow) to rozne zasilania - nie laczyc.
   * Kolejnosc pinow ekranu w modulu 10-pinowym sprawdzic na module; J1/J2: GND, VCC, SCK, MOSI, RES, DC, CS, BLK.

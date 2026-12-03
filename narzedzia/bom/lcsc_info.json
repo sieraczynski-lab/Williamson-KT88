@@ -319,6 +319,10 @@
   "mpn": "IRM-15-12",
   "opis": "Zasilacz Mean Well IRM-15-12 (12 V / 1,25 A)"
  },
+ "C7509520": {
+  "mpn": "DS1023-1x9SF11",
+  "opis": "1x9P 2.54 female 8.5mm"
+ },
  "C21571502": {
   "mpn": "TC0525B9101T5G",
   "opis": "9.10k R_0805_2012Metric"

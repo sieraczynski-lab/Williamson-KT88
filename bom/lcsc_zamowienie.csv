@@ -73,6 +73,6 @@
 3,C143790,PEC11R-4215F-S0024,Enkoder obrotowy z przyciskiem: 24 imp./obrót; zapadki; przycisk; oś 6 mm,"G. Front / tył / wnętrze - front: głośność, selektor"
 2,C376006,DS18B20(UMW),"Czujnik temperatury DS18B20: TO-92; 3–5,5 V",G. Front / tył / wnętrze - wnętrze: sterowanie J6
 6,C142705,021802.5MXP,"Bezpiecznik sieciowy T2,5 A: 5x20; zwłoczny (T); 2,5 A; 250 V",G. Front / tył / wnętrze - tył: F1 (w gnieździe IEC)
-2,C30734,2.54-2*8P母,"Listwa żeńska 2x8 pod S3 Mini: 2,54 mm, 2x8, wys. 8,5 mm",I. Płytka frontu - U1
+2,C7509520,DS1023-1x9SF11,"Listwa żeńska 1x9 pod ESP32-S3-Zero: 2,54 mm, 1x9, wys. 8,5 mm (rozstaw rzędów 15,24)",I. Płytka frontu - U1
 2,C172966,MFR-25FTE52-100R,"Rezystor 100 Ω: 1 %, 0,25 W, metalizowany","I. Płytka frontu - R1, R2"
 1,C84772,CT4-0805B104K500F3,"Kondensator 100 nF: X7R 50 V, raster 5,08",I. Płytka frontu - C3

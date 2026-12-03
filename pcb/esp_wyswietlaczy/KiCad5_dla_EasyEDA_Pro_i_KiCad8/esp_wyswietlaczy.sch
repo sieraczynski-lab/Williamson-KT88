@@ -4,7 +4,7 @@ EELAYER END
 $Descr A4 11693 8268
 encoding utf-8
 Sheet 1 1
-Title "Williamson KT88 - ESP wyswietlaczy (LOLIN S3 Mini) + zlacza ekranow"
+Title "Williamson KT88 - ESP wyswietlaczy (ESP32-S3-Zero) + zlacza ekranow"
 Date ""
 Rev "0.4"
 Comp ""
@@ -14,15 +14,15 @@ Comment3 ""
 Comment4 ""
 $EndDescr
 $Comp
-L williamson:LOLIN_S3_MINI U1
+L williamson:ESP32_S3_ZERO U1
 U 1 1 57CBBBD4
 P 3000 3800
-F 0 "U1" H 2550 2840 50  0000 L CNN
-F 1 "LOLIN S3 Mini" H 2550 2920 50  0000 L CNN
-F 2 "williamson:LOLIN_S3_Mini_Socket" H 3000 3800 50  0001 C CNN
+F 0 "U1" H 2550 3190 50  0000 L CNN
+F 1 "ESP32-S3-Zero" H 2550 3270 50  0000 L CNN
+F 2 "williamson:Waveshare_ESP32-S3-Zero_Socket" H 3000 3800 50  0001 C CNN
 F 3 "~" H 3000 3800 50  0001 C CNN
 F 4 "LCSC" H 3000 3800 50  0001 C CNN "Supplier"
-F 5 "C30734" H 3000 3800 50  0001 C CNN "Supplier Part"
+F 5 "C7509520" H 3000 3800 50  0001 C CNN "Supplier Part"
 	1    3000 3800
 	1    0    0    -1  
 $EndComp
@@ -103,6 +103,17 @@ F 3 "~" H 1200 6900 50  0001 C CNN
 	1    0    0    -1  
 $EndComp
 $Comp
+L williamson:PAD J12
+U 1 1 5CC68736
+P 1200 6500
+F 0 "J12" H 1280 6480 50  0000 L CNN
+F 1 "EN" H 1280 6560 50  0000 L CNN
+F 2 "williamson:WirePad_3.5" H 1200 6500 50  0001 C CNN
+F 3 "~" H 1200 6500 50  0001 C CNN
+	1    1200 6500
+	1    0    0    -1  
+$EndComp
+$Comp
 L williamson:R R1
 U 1 1 588A2D13
 P 1600 2000
@@ -155,37 +166,33 @@ F 5 "C84772" H 3400 7000 50  0001 C CNN "Supplier Part"
 	1    0    0    -1  
 $EndComp
 Wire Wire Line
-	2300 3050 2400 3050
+	2300 3400 2400 3400
 Wire Wire Line
-	2300 3150 2400 3150
+	2300 3500 2400 3500
 Wire Wire Line
-	2300 3350 2400 3350
+	2300 3600 2400 3600
 Wire Wire Line
-	2300 3550 2400 3550
+	2300 3700 2400 3700
 Wire Wire Line
-	2300 3650 2400 3650
+	2300 3800 2400 3800
 Wire Wire Line
-	2300 3750 2400 3750
+	2300 4200 2400 4200
 Wire Wire Line
-	2300 3950 2400 3950
+	3600 3400 3700 3400
 Wire Wire Line
-	2300 4250 2400 4250
+	3600 3500 3700 3500
 Wire Wire Line
-	2300 4350 2400 4350
+	3600 3700 3700 3700
 Wire Wire Line
-	2300 4450 2400 4450
+	3600 3800 3700 3800
 Wire Wire Line
-	2300 4550 2400 4550
+	3600 3900 3700 3900
 Wire Wire Line
-	3600 3650 3700 3650
+	3600 4000 3700 4000
 Wire Wire Line
-	3600 3950 3700 3950
+	3600 4100 3700 4100
 Wire Wire Line
-	3600 4050 3700 4050
-Wire Wire Line
-	3600 4550 3700 4550
-Wire Wire Line
-	3600 4650 3700 4650
+	3600 4200 3700 4200
 Wire Wire Line
 	5800 1450 5900 1450
 Wire Wire Line
@@ -243,6 +250,8 @@ Wire Wire Line
 Wire Wire Line
 	950 6900 1050 6900
 Wire Wire Line
+	950 6500 1050 6500
+Wire Wire Line
 	1600 1750 1600 1850
 Wire Wire Line
 	1600 2150 1600 2250
@@ -258,38 +267,34 @@ Wire Wire Line
 	3400 6750 3400 6850
 Wire Wire Line
 	3400 7150 3400 7250
-Text Label 2300 3050 2    50   ~ 0
-EN
-Text Label 2300 3150 2    50   ~ 0
-VU_R
-Text Label 2300 3350 2    50   ~ 0
-SCK
-Text Label 2300 3550 2    50   ~ 0
-MOSI
-Text Label 2300 3650 2    50   ~ 0
-DC
-Text Label 2300 3750 2    50   ~ 0
-3V3
-Text Label 2300 3950 2    50   ~ 0
-VU_L
-Text Label 2300 4250 2    50   ~ 0
-BL_G
-Text Label 2300 4350 2    50   ~ 0
-LCD_RST
-Text Label 2300 4450 2    50   ~ 0
-CS_R
-Text Label 2300 4550 2    50   ~ 0
-CS_L
-Text Label 3700 3650 0    50   ~ 0
-GND
-Text Label 3700 3950 0    50   ~ 0
-S3_TX
-Text Label 3700 4050 0    50   ~ 0
-S3_RX
-Text Label 3700 4550 0    50   ~ 0
-GND
-Text Label 3700 4650 0    50   ~ 0
+Text Label 2300 3400 2    50   ~ 0
 +5V
+Text Label 2300 3500 2    50   ~ 0
+GND
+Text Label 2300 3600 2    50   ~ 0
+3V3
+Text Label 2300 3700 2    50   ~ 0
+VU_L
+Text Label 2300 3800 2    50   ~ 0
+VU_R
+Text Label 2300 4200 2    50   ~ 0
+BL_G
+Text Label 3700 3400 0    50   ~ 0
+S3_TX
+Text Label 3700 3500 0    50   ~ 0
+S3_RX
+Text Label 3700 3700 0    50   ~ 0
+SCK
+Text Label 3700 3800 0    50   ~ 0
+MOSI
+Text Label 3700 3900 0    50   ~ 0
+DC
+Text Label 3700 4000 0    50   ~ 0
+CS_L
+Text Label 3700 4100 0    50   ~ 0
+CS_R
+Text Label 3700 4200 0    50   ~ 0
+LCD_RST
 Text Label 5800 1450 2    50   ~ 0
 GND
 Text Label 5800 1550 2    50   ~ 0
@@ -346,6 +351,8 @@ Text Label 5800 6650 2    50   ~ 0
 GND
 Text Label 950 6900 2    50   ~ 0
 BOOT
+Text Label 950 6500 2    50   ~ 0
+EN
 Text Label 1600 1750 1    50   ~ 0
 BL_G
 Text Label 1600 2250 3    50   ~ 0
@@ -363,25 +370,13 @@ Text Label 3400 6750 1    50   ~ 0
 Text Label 3400 7250 3    50   ~ 0
 GND
 Text Notes 800 1000 0    60   ~ 16
-Williamson KT88 - ESP wyswietlaczy (LOLIN S3 Mini) + zlacza ekranow
+Williamson KT88 - ESP wyswietlaczy (ESP32-S3-Zero) + zlacza ekranow
 Text Notes 800 1120 0    60   ~ 16
-Piny S3 Mini wg Wemos sch/dim_s3_mini_v1.0.0 (widok z gory, USB-C na dole). GPIO0 nie jest na listwach: przewod z J6 BOOT do przycisku '0'.
+ESP32-S3-Zero wg Waveshare (USB-C na dole). GPIO0 i EN nie sa na listwach: przewody z J6 BOOT i J12 EN do styku przyciskow BOOT / RESET.
 Text Notes 800 1240 0    60   ~ 16
 UART0 GPIO43/44 <-> sterownik GPIO42/41 (921600 b/s, wgrywanie programu przez sterownik, docs/10 12.3).
-NoConn ~ 2400 3250
-NoConn ~ 2400 3450
-NoConn ~ 2400 4050
-NoConn ~ 2400 4150
-NoConn ~ 2400 4650
-NoConn ~ 3600 3050
-NoConn ~ 3600 3150
-NoConn ~ 3600 3250
-NoConn ~ 3600 3350
-NoConn ~ 3600 3450
-NoConn ~ 3600 3550
-NoConn ~ 3600 3750
-NoConn ~ 3600 4150
-NoConn ~ 3600 4250
-NoConn ~ 3600 4350
-NoConn ~ 3600 4450
+NoConn ~ 2400 3900
+NoConn ~ 2400 4000
+NoConn ~ 2400 4100
+NoConn ~ 3600 3600
 $EndSCHEMATC

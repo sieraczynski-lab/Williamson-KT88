@@ -54,19 +54,19 @@ GPIO2 i GPIO3 zostają wolne (pomiar VU przeniesiony na ESP wyświetlaczy). Nie 
 ### 2.3 Wyświetlacze i ESP wyświetlaczy (przyjęte)
 
 - **2× okrągły LCD 2,1" IPS 360 × 360, sterownik GC9B72, SPI** (moduł 10-pinowy, bez dotyku). Komponent ESP-IDF `esp_lcd_gc9b72` (SPI/QSPI, domyślnie 360 × 360 RGB565) jest nowy: **kupić najpierw 1 sztukę na próbę** (inicjalizacja panelu, kierunek, kolory), potem komplet.
-- **ESP wyświetlaczy: ESP32-S3 mini z PSRAM** (np. Lolin/Wemos S3 Mini, ESP32-S3FH4R2: 4 MB flash, 2 MB PSRAM), za frontem, między ekranami. Rysuje oba ekrany przez własne SPI (krótkie przewody, zegar 40 MHz, LVGL z odświeżaniem tylko zmienionych fragmentów) i mierzy poziom VU (2.4). **WiFi w ESP wyświetlaczy wyłączone na stałe**; program wgrywa sterownik przez UART (12.3).
+- **ESP wyświetlaczy: Waveshare ESP32-S3-Zero** (ESP32-S3FH4R2: 4 MB flash, 2 MB PSRAM; 2 × 9 pinów, rozstaw 15,24 mm), na płytce frontu między ekranami (decyzja 03.12.2026; wcześniej rozważany LOLIN S3 Mini, XIAO ESP32S3 odpadł – ma tylko 11 GPIO, bez zapasu). Rysuje oba ekrany przez własne SPI (krótkie przewody, zegar 40 MHz, LVGL z odświeżaniem tylko zmienionych fragmentów) i mierzy poziom VU (2.4). **WiFi w ESP wyświetlaczy wyłączone na stałe**; program wgrywa sterownik przez UART (12.3).
 - ESP32-C3 mini odpada przy dwóch ekranach 360 × 360 (1 rdzeń, brak PSRAM); możliwy tylko jako 1 moduł na 1 ekran.
 - Zasilanie: przetwornica 12 V → 5 V (min. 1,5 A) z +12 V płytki sterowania → pin 5V S3 mini; ekrany z 3V3 S3 mini (sprawdzić prąd podświetlenia, łącznie z ESP ok. 300–400 mA; przy niewystarczającym LDO osobny stabilizator 3,3 V dla ekranów). Masa wspólna przez przewód łącza.
 - Przewód sterownik ↔ S3 mini: 5 żył (TX, RX, RESET, BOOT, GND) + osobno 5 V / GND z przetwornicy; skręcony z masą, z dala od anod.
 
-**Płytki frontu (03.12.2026, do wyboru po wycenie):** `pcb/esp_wyswietlaczy` (60 × 44 mm, gniazdo S3 Mini + złącza ekranów, VU, łącza i 5 V) albo `pcb/front` (230 × 40 mm, to samo + oba enkodery PEC11R na płytce i przejścia do sterowania J9 / J7, enkodera selektora, przycisku i TSOP). Rozkład pinów LOLIN S3 Mini wg dokumentacji Wemos (sch/dim_s3_mini_v1.0.0). **GPIO0 nie jest wyprowadzony na listwy S3 Mini** (tylko na przycisk „0”): do programowania przez sterownik krótki przewód z pola BOOT płytki do styku przycisku.
+**Płytka frontu (`pcb/front`, 230 × 40 mm, wybrana 03.12.2026):** gniazdo ESP32-S3-Zero, złącza ekranów, VU, łącza i 5 V, oba enkodery PEC11R na płytce, przejścia do sterowania J9 / J7, enkoder selektora, przycisk i TSOP (alternatywa `pcb/esp_wyswietlaczy` niewybrana). **GPIO0 i EN nie są wyprowadzone na listwy S3-Zero** (tylko na przyciski BOOT i RESET): do programowania przez sterownik krótkie przewody z pól J6 BOOT i J12 EN płytki do styków przycisków (po stronie sygnału, nie masy).
 
-Piny S3 mini (logicznie; dopasować do nadruku konkretnego modułu, nie używać pinu diody RGB):
+Piny ESP32-S3-Zero (wszystkie na listwach, GPIO21 = dioda RGB – nieużywany):
 
-| Funkcja | Pin S3 mini | Uwagi |
+| Funkcja | Pin S3-Zero | Uwagi |
 |---|---|---|
 | Łącze ze sterownikiem | RX0 GPIO44, TX0 GPIO43 | **musi być UART0**: tylko na nim bootloader w krzemie przyjmuje program (12.3) |
-| RESET / BOOT | EN / GPIO0 | sterowane przez sterownik (otwarty dren) |
+| RESET / BOOT | EN / GPIO0 | sterowane przez sterownik (otwarty dren); na S3-Zero tylko na przyciskach → przewody z J12 / J6 płytki frontu |
 | VU L / VU P | GPIO1 / GPIO2 (ADC1) | z płytki głośników J8 (2.4); nie ADC2 |
 | SPI ekranów | SCK GPIO12, MOSI GPIO11, DC GPIO10, RST GPIO7 | wspólne dla obu ekranów |
 | CS ekran L / P | GPIO9 / GPIO8 | |

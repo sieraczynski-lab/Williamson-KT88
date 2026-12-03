@@ -701,8 +701,8 @@ for (mx, my) in board_mh("sterowanie"):
 for (x, y) in FEET:
     ref.append(cyl("REF_noga", BLACK, x, y, 40, -15, 0))
 ref.append(box("REF_plytka_frontu", PCB, FB_X0, T + FB_GAP, FB_Z0, FB_X1, T + FB_GAP + 1.6, FB_Z1))
-ref.append(box("REF_plytka_frontu_S3_Mini_na_listwach", (0.15, 0.15, 0.15), 200 - 12.7, T + FB_GAP + 1.6, FB_Z0 + 0.6,
-               200 + 12.7, T + FB_GAP + 1.6 + 11.5, FB_Z0 + 0.6 + 34.3))
+ref.append(box("REF_plytka_frontu_ESP32-S3-Zero_na_listwach", (0.15, 0.15, 0.15), 200 - 9.0, T + FB_GAP + 1.6, FB_Z0 + 0.6,
+               200 + 9.0, T + FB_GAP + 1.6 + 11.5, FB_Z0 + 0.6 + 23.5))
 for (x, z) in (FR_SEL, FR_VOL):
     ref.append(box("REF_enkoder_PEC11R", (0.3, 0.3, 0.32), x - 6.0, T + FB_GAP - FB_ENC_H, z - 6.0, x + 6.0, T + FB_GAP, z + 6.0))
 for (x, z) in FB_MH:

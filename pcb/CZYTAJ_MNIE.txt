@@ -109,6 +109,6 @@ PRZED ZAMOWIENIEM
      i J3 (MUTE przedwzmacniacza) w Williamsonie nieuzywane - mozna nie lutowac.
 
 PLYTKI FRONTU (do wyboru po wycenie w JLCPCB, w BOM jako "do decyzji"):
-  esp_wyswietlaczy/  60 x 44 mm  - gniazdo LOLIN S3 Mini + zlacza ekranow, VU, lacza ze sterowaniem, 5 V
+  esp_wyswietlaczy/  60 x 44 mm  - gniazdo ESP32-S3-Zero + zlacza ekranow, VU, lacza ze sterowaniem, 5 V
   front/            230 x 40 mm  - to samo + enkodery PEC11R na plytce, przejscia do sterowania J9 / J7,
                                    enkoder selektora, przycisk, TSOP (generator: narzedzia/pcb/front_pcb.py)

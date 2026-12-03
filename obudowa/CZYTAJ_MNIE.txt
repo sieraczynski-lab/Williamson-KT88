@@ -52,7 +52,7 @@ ZMIANY WZGLEDEM SOLOIST 88 v0.4
       wciskaniu galki); od przodu sruby M3 stozkowe (pod drewniana rama, otwory pogłębic), od plytki M3 x 6;
     - od strony sciany na plytce tylko enkodery: konce wyprowadzen pozostalych elementow przyciac do ok.
       1,5 mm (zostaje ok. 2,5 mm do aluminium = PE); mozna podlozyc folie izolacyjna;
-    - S3 Mini na listwach na srodku (X 187-213), USB-C w dol; plytka nad dlawikiem 1 (gora Z 41)
+    - ESP32-S3-Zero na listwach na srodku (X 191-209), USB-C w dol; plytka nad dlawikiem 1 (gora Z 41)
       i nad plytka zasilacza; przewody ekranow przez okna Z 16-29.
   DNO (AL_dno_400x460x3)
     - plytki Soloista w PRZEDNIM RZEDZIE (pod plytka Onyxa sa kondensatory do ok. Z 38):

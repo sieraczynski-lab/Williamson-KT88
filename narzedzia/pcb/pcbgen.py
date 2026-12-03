@@ -150,6 +150,23 @@ def lolin_s3_mini(name="LOLIN_S3_Mini_Socket"):
     return FP(name, pads, [(-12.7, -17.15, 12.7, 17.15)], lines=lines,
               note="LOLIN S3 Mini v1.0.0 na listwach zenskich 2x8 (2 szt.); USB-C przy dolnej krawedzi; GPIO0 tylko na przycisku '0' modulu")
 
+# Waveshare ESP32-S3-Zero (ESP32-S3FH4R2, 4 MB flash / 2 MB PSRAM): 2 x 9 pinow 2,54, rozstaw rzedow 15,24 (DIP-18),
+# modul 18 x 23,5. Wg Waveshare (USB-C u gory): lewa krawedz 5V, GND, 3V3, GPIO1-6; prawa TX(43), RX(44), GPIO13 -> GPIO7.
+# Numeracja padow jak u Waveshare: 1 = TX (prawy gorny), dalej w dol prawej, 10-18 lewa od dolu (18 = 5V).
+# Na plytce modul lezy USB-C w DOL (obrot 180 st.), wiec w footprincie: kolumna TX..IO7 po lewej, TX na dole.
+S3ZERO_PINS = ["TX", "RX", "IO13", "IO12", "IO11", "IO10", "IO9", "IO8", "IO7",
+               "IO6", "IO5", "IO4", "IO3", "IO2", "IO1", "3V3", "GND", "5V"]
+
+def s3_zero(name="Waveshare_ESP32-S3-Zero_Socket"):
+    pads = []
+    for i in range(9):            # prawa kolumna modulu (TX u gory) -> po obrocie: x -7,62, TX na dole
+        pads.append(_pad(i + 1, -7.62, 10.16 - 2.54 * i, 1.7, 1.0, "rect" if i == 0 else "circle"))
+    for i in range(9):            # lewa kolumna modulu od dolu (IO6 ... 5V) -> po obrocie: x +7,62, od gory
+        pads.append(_pad(10 + i, 7.62, -10.16 + 2.54 * i, 1.7, 1.0))
+    lines = [(-4.5, 11.75, -4.5, 9.5), (-4.5, 9.5, 4.5, 9.5), (4.5, 9.5, 4.5, 11.75)]    # USB-C na dole
+    return FP(name, pads, [(-9.0, -11.75, 9.0, 11.75)], lines=lines,
+              note="Waveshare ESP32-S3-Zero na 2 listwach zenskich 1x9; USB-C w dol; GPIO0 i RESET tylko na przyciskach modulu")
+
 def ec11(name="RotaryEncoder_EC11_PEC11R_Switch_Vertical"):
     """Alps EC11E / Bourns PEC11R z przyciskiem (KiCad RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm), os w (0,0).
     A, C, B co 2,5 mm (x -7,5); przycisk S1, S2 (x +7); uchwyty MP (szczeliny 2,8 x 1,5) bez sieci."""
@@ -279,6 +296,7 @@ F = dict(
     DIP4=reg(dip("DIP-4_W7.62", 4)),
     MH=reg(mounting_hole()),
     S3MINI=reg(lolin_s3_mini()),
+    S3ZERO=reg(s3_zero()),
     EC11=reg(ec11()),
     FUSE=reg(box_cap("Fuseholder_5x20_Closed_P22.5", 22.5, 28.0, 10.0, 1.5, 3.0)),
     FUSE2=reg(fuse_dual()),
@@ -426,6 +444,10 @@ sym(Sym("LOLIN_S3_MINI", "U",
         [(nm, str(17 + r), 600, 750 - r * 100, 150, "L", "P") for r, nm in enumerate(S3MINI_PINS[2])] +
         [(nm, str(25 + r), 600, -150 - r * 100, 150, "L", "P") for r, nm in enumerate(S3MINI_PINS[3])],
         ["S -450 -950 450 850 0 1 10 f"], show_names=True, value_pos=(-450, 880), ref_pos=(-450, 960)))
+sym(Sym("ESP32_S3_ZERO", "U",
+        [(nm, str(18 - r), -600, 400 - r * 100, 150, "R", "P") for r, nm in enumerate(["5V", "GND", "3V3", "IO1", "IO2", "IO3", "IO4", "IO5", "IO6"])] +
+        [(nm, str(1 + r), 600, 400 - r * 100, 150, "L", "P") for r, nm in enumerate(["TX", "RX", "IO13", "IO12", "IO11", "IO10", "IO9", "IO8", "IO7"])],
+        ["S -450 -500 450 500 0 1 10 f"], show_names=True, value_pos=(-450, 530), ref_pos=(-450, 610)))
 sym(Sym("ENCODER_SW", "SW", [("A", "A", -400, 100, 150, "R", "P"), ("C", "C", -400, 0, 150, "R", "P"), ("B", "B", -400, -100, 150, "R", "P"),
                              ("S1", "S1", 400, 50, 150, "L", "P"), ("S2", "S2", 400, -50, 150, "L", "P"),
                              ("MP", "MP", 0, -350, 150, "U", "N")],

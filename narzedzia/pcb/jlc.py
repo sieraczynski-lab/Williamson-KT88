@@ -40,6 +40,7 @@ PARTS = {
     ("T1A 500V", "Fuseholder_5x20_Closed_P22.5"): ("DO DECYZJI: oprawka 5x20 min. 400 V AC z TME (w LCSC tylko 250 V) albo 2 klipsy Littelfuse 520 600 V C142924 (zmiana footprintu)", ""),
     # --- plytki frontu (esp_wyswietlaczy, front_williamson) ---
     ("LOLIN S3 Mini", "LOLIN_S3_Mini_Socket"): ("listwa zenska 2x8 2,54 mm (2 szt. na modul); modul S3 Mini masz", "C30734"),
+    ("ESP32-S3-Zero", "Waveshare_ESP32-S3-Zero_Socket"): ("listwa zenska 1x9 2,54 mm (2 szt. na modul, DS1023-1x9SF11); modul masz", "C7509520"),
     ("PEC11R selektor", "RotaryEncoder_EC11_PEC11R_Switch_Vertical"): ("Bourns PEC11R-4215F-S0024 (os 15 mm; dluzsza wg frontu)", "C143790"),
     ("PEC11R glosnosc", "RotaryEncoder_EC11_PEC11R_Switch_Vertical"): ("Bourns PEC11R-4215F-S0024 (os 15 mm; dluzsza wg frontu)", "C143790"),
     ("100R", "R_Axial_0.5W_P12.7"): ("100R 1% 0,25 W (MFR-25FTE52-100R)", "C172966"),
