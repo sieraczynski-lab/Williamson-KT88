@@ -73,9 +73,11 @@ def area2(poly):
 def ccw(poly):
     return poly if area2(poly) > 0 else poly[::-1]
 
-def edge_features(u0, v0, u1, v1, feats):
+def edge_features(u0, v0, u1, v1, feats, ncl=0.0):
     """Rectangle outline with features. feats: dict edge -> list of (a, b, d) where a<b along the edge axis
-    (u for bottom/top, v for left/right), d>0 protrudes outward, d<0 notches inward. Returns CCW polygon."""
+    (u for bottom/top, v for left/right), d>0 protrudes outward, d<0 notches inward. Returns CCW polygon.
+    ncl: luz wciec (d<0) na strone - wciecie szersze o 2*ncl (wpust partnera ma wymiar nominalny)."""
+    feats = {k: [((a - ncl, b + ncl, d) if d < 0 else (a, b, d)) for (a, b, d) in v] for k, v in feats.items()}
     P = [(u0, v0)]
     for (a, b, d) in sorted(feats.get("bottom", [])):
         P += [(a, v0), (a, v0 - d), (b, v0 - d), (b, v0)]

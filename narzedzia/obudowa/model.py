@@ -17,7 +17,10 @@ Y_BOX = 307.0                # przednia scianka obudowy trafo (y 307..310), licu
 Y_STEP = 307.0               # od tego miejsca boczne scianki sa wysokie
 Z_LID = 153.0                # spod dachu obudowy trafo
 TAB = 15.0                   # dlugosc wypustu
-CL = 0.1                     # luz gniazda (na strone)
+CL = 0.2                     # luz gniazd i wciec na wpusty (na strone); 03.12.2026: 0,2 - przed cieciem uzgodnic z firma tnaca
+_edge_features = edge_features
+def edge_features(u0, v0, u1, v1, feats):          # wszystkie wciecia na krawedziach z luzem CL na strone
+    return _edge_features(u0, v0, u1, v1, feats, ncl=CL)
 X_P1, X_P2 = 127.0, 270.0    # przegrody w obudowie trafo
 
 ALU = (0.78, 0.80, 0.83); ALU2 = (0.70, 0.72, 0.76); SS = (0.86, 0.87, 0.88)
@@ -584,7 +587,7 @@ parts.append(prism("ST_kanal_wejsc_profil_20x20x1.5_dl%d" % int(CH_Y1 - CH_Y0), 
 
 def lid():
     f = {"left": tabs([335, 385, 435], -T), "right": tabs([335, 385, 435], -T),
-         "bottom": [(x - TAB / 2 - CL, x + TAB / 2 + CL, -T - CL) for x in (60, 200, 340)]}   # wpusty przodu trafo: wciecia w krawedzi
+         "bottom": [(x - TAB / 2, x + TAB / 2, -T - CL) for x in (60, 200, 340)]}   # wpusty przodu trafo: wciecia w krawedzi (luz z edge_features)
     outer = edge_features(0, Y_STEP, W, D, f)
     H = []
     H += [slot(xp + T / 2, y, T, TAB) for xp in (X_P1, X_P2) for y in (335, 385, 435)]

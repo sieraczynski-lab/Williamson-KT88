@@ -1,6 +1,10 @@
 WILLIAMSON KT88 (PLYTKA ONYXA VA1523) W OBUDOWIE SOLOIST 88 - wariant W4 (26.11.2026)
 =====================================================================================
 
+  PASOWANIA (03.12.2026): luz 0,2 mm NA STRONE we wszystkich gniazdach i wycieciach krawedziowych na wpusty
+    (gniazdo / wciecie = wpust + 0,4 mm; wpusty maja wymiar nominalny). Parametr CL w model.py.
+    PRZED CIECIEM uzgodnic z firma tnaca kompensacje szczeliny i tolerancje grubosci blachy.
+
 Na bazie obudowy Soloist 88 v0.4 (repozytorium Soloist-KT88, hardware/case).
 Generator: narzedzia/obudowa/model.py, eksport: python3 narzedzia/obudowa/export.py
 
