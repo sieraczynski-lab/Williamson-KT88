@@ -1,7 +1,7 @@
 PLYTKI FRONTU - Williamson KT88 (dwie wersje, do wyboru po wycenie w JLCPCB)
 
 esp_wyswietlaczy (60 x 44 mm)
-  Gniazdo LOLIN S3 Mini (ESP wyswietlaczy) + zlacza: 2 ekrany (J1, J2), VU z plytki glosnikow (J3),
+  Gniazdo Waveshare ESP32-S3-Zero (ESP wyswietlaczy) + zlacza: 2 ekrany (J1, J2), VU z plytki glosnikow (J3),
   lacze ze sterowaniem (J4: UART0, EN, BOOT), 5 V z przetwornicy (J5). Enkodery, przycisk i IR
   zostaja na przewodach do sterowania (jak dotad).
 
@@ -16,11 +16,30 @@ WAZNE
     (od wnetrza) odwrotnie - selektor po lewej, glosnosc po prawej. Plytki NIE obracac.
   * Plytka 4 mm za sciana (tulejki M3 4 mm), korpusy enkoderow w oknach 14 x 14 w scianie;
     8 otworow montazowych (4 gora, 4 dol). Wyprowadzenia na stronie DOL przyciac do ok. 1,5 mm.
-  * S3 Mini na 2 listwach zenskich 2x8, USB-C w dol (pierwsze wgranie programu z komputera).
-  * GPIO0 (BOOT) NIE jest wyprowadzony na listwy S3 Mini - tylko na przycisku '0' obok USB-C.
-    Do programowania przez sterownik: krotki przewod z pola J6 BOOT do styku przycisku '0'
-    (od strony GPIO0, nie masy - sprawdzic miernikiem: na GPIO0 jest ok. 3,3 V przez podciaganie).
+  * ESP32-S3-Zero (Waveshare, 4 MB flash / 2 MB PSRAM) na 2 listwach zenskich 1x9 (rozstaw 15,24),
+    USB-C w dol (pierwsze wgranie programu z komputera).
+  * GPIO0 (BOOT) i EN (RESET) NIE sa wyprowadzone na listwy S3-Zero - tylko na przyciskach BOOT i RESET.
+    Do programowania przez sterownik: krotkie przewody z pol J6 BOOT i J12 EN do stykow przyciskow
+    (od strony sygnalu, nie masy - sprawdzic miernikiem: na GPIO0 i EN jest ok. 3,3 V przez podciaganie).
   * Uchwyty enkoderow (MP) i otwory montazowe bez polaczenia z masa: obudowa jest pod PE,
     masa elektroniki laczy sie z obudowa tylko w jednym punkcie (gwiazda).
-  * 3V3_STER (ze sterowania, dla TSOP) i 3V3 (z S3 Mini, dla ekranow) to rozne zasilania - nie laczyc.
+  * 3V3_STER (ze sterowania, dla TSOP) i 3V3 (z S3-Zero, dla ekranow) to rozne zasilania - nie laczyc.
   * Kolejnosc pinow ekranu w modulu 10-pinowym sprawdzic na module; J1/J2: GND, VCC, SCK, MOSI, RES, DC, CS, BLK.
+
+MONTAZ - PRZEWODY BOOT I EN DO ESP32-S3-ZERO (potrzebne tylko do programowania przez sterownik)
+  ESP32-S3-Zero nie ma GPIO0 (BOOT) ani EN (RESET) na listwach - sa tylko na przyciskach modulu.
+  1. Na module znalezc przyciski BOOT i RESET (RST). Kazdy ma styki po dwoch stronach: jedna = masa,
+     druga = sygnal (GPIO0 albo EN).
+  2. Ustalic strone sygnalu: modul zasilony z USB -> na stykach sygnalu ok. 3,3 V wzgledem GND
+     (podciaganie), na stykach masy 0 V. Albo omomierzem: strona polaczona z pinem GND listwy to masa.
+  3. Cienki przewod (kynar AWG30 albo zylka z tasmy):
+       styk sygnalu przycisku BOOT  -> pole J6 (BOOT) na plytce frontu
+       styk sygnalu przycisku RESET -> pole J12 (EN)  na plytce frontu
+     Pola J6 i J12 sa tuz obok gniazda modulu (przy C1 / C2). Modul stoi na listwach ok. 8,5 mm
+     nad plytka, przewody maja kilka cm.
+  4. Lutowac krotko (przyciski sa plastikowe). Przewody poprowadzic przy krawedzi modulu,
+     przykleic kropla kleju na goraco albo lakieru, zeby nie szarpaly pol lutowniczych.
+  5. Kontrola miernikiem przed wlozeniem modulu: wcisniety BOOT zwiera J6 do masy,
+     wcisniety RESET zwiera J12 do masy.
+  Bez tych przewodow wszystko dziala, tylko program wyswietlaczy wgrywa sie przez USB-C modulu
+  (gniazdo w dol, przy dolnej krawedzi plytki), a nie przez sterownik (docs/10, 12.3).

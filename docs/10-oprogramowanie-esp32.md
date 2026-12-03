@@ -245,6 +245,7 @@ ESP wyświetlaczy nie ma WiFi ani USB wyprowadzonego na zewnątrz. Program wgryw
 
 - Bootloader ROM działa zawsze, także gdy program w S3 mini jest uszkodzony (np. przerwana aktualizacja), więc moduł nie może się „zablokować” i nie trzeba otwierać obudowy.
 - Pierwsze wgranie: przez USB S3 mini na stole, przed montażem (albo od razu przez sterownik).
+- ESP32-S3-Zero: GPIO0 i EN tylko na przyciskach modułu – do programowania przez sterownik przewody z pól J6 BOOT i J12 EN płytki frontu do styków sygnałowych przycisków BOOT i RESET (instrukcja: `pcb/front/CZYTAJ_MNIE.txt`, „Montaż – przewody BOOT i EN”).
 - Konsola sterownika: `disp flash`, `disp reset`, `disp version`.
 
 ## 13. Punkt pracy bez dodatkowych przycisków
