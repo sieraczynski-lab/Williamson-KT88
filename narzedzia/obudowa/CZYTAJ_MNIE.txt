@@ -37,16 +37,23 @@ ZMIANY WZGLEDEM SOLOIST 88 v0.4
       (AL_zaczep_pokrywy_*, 4 szt.): blacha 3 mm, przyprostokatne 25 mm, poziomo w rogach komory
       wzmacniacza, Z 99-102 (1 mm pod gorna krawedzia scianek); po 2 wpusty 7 x 3 w bok i 2 w scianke
       przednia (przod) albo w przod obudowy trafo (tyl), klejone. W bokach i scianie przedniej wpusty
-      wchodza w WCIECIA OTWARTE OD GORY (4 mm gl.), w przodzie obudowy trafo w gniazda. Otwor fi 6
+      wchodza w ZAMKNIETE GNIAZDA prostokatne (Z 98,9-102, 1 mm materialu nad nimi; zaczepy wklada sie
+      przed sklejeniem scianek), w przodzie obudowy trafo w gniazda. Otwor fi 6
       pod nakretke nitowana M4 (kolnierz nakretki miesci sie w 1 mm pod pokrywa).
       Pokrywa lezy NA sciankach (nie wchodzi miedzy nie). Tuleje 100 mm usuniete.
-  PLYTKA FRONTU (pcb/front, 230 x 40, 03.12.2026)
-    - X 85-315, Z 44-84, rownolegle do sciany przedniej, 7 mm za nia (Y 10-11,6); enkodery PEC11R przylutowane
-      od strony sciany, osie przez otwory fi 7,5 (X 100 selektor, X 300 glosnosc, Z 53), nakretki enkoderow
-      dokrecone do sciany; S3 Mini na listwach na srodku (X 187-213), USB-C w dol;
-    - 4 otwory fi 3,4 w AL_przod_wewn: X 89,2 / 145 / 255 / 310,8, Z 79,8; tulejki M3 7 mm (dlugosc = wysokosc
-      korpusu enkodera, zmierzyc), od przodu sruby M3 stozkowe (pod drewniana rama), od tylu M3 x 6;
-    - plytka nad dlawikiem 1 (gora Z 41) i nad plytka zasilacza; przewody ekranow przez okna Z 16-29.
+  PLYTKA FRONTU (pcb/front, 230 x 40, v1.1 03.12.2026)
+    - X 85-315, Z 44-84, rownolegle do sciany przedniej, 4 mm za nia (Y 7-8,6), na tulejkach M3 4 mm;
+    - patrzac od przodu: GLOSNOSC z lewej (X 100), SELEKTOR z prawej (X 300), Z 53; enkodery PEC11R
+      przylutowane od strony sciany (strona DOL plytki), korpusy przechodza przez okna 14 x 14 w scianie,
+      tuleje gwintowane i osie wchodza w kieszen fi 30 w drewnianej ramie (enkoder trzyma sie na plytce,
+      nakretki enkodera niepotrzebne); przy korpusie wyzszym niz 7 mm wystaje on w kieszen ramy - tam jest miejsce;
+    - 8 otworow fi 3,4 w AL_przod_wewn: gora Z 79,8 (X 89,2 / 145 / 255 / 310,8), dol Z 48,2
+      (X 113 / 181 / 219 / 285,5 - przy enkoderach i pod srodkiem, zeby plytka nie uginala sie przy
+      wciskaniu galki); od przodu sruby M3 stozkowe (pod drewniana rama, otwory pogłębic), od plytki M3 x 6;
+    - od strony sciany na plytce tylko enkodery: konce wyprowadzen pozostalych elementow przyciac do ok.
+      1,5 mm (zostaje ok. 2,5 mm do aluminium = PE); mozna podlozyc folie izolacyjna;
+    - S3 Mini na listwach na srodku (X 187-213), USB-C w dol; plytka nad dlawikiem 1 (gora Z 41)
+      i nad plytka zasilacza; przewody ekranow przez okna Z 16-29.
   DNO (AL_dno_400x460x3)
     - plytki Soloista w PRZEDNIM RZEDZIE (pod plytka Onyxa sa kondensatory do ok. Z 38):
       sterowanie X 45-145, Y 26-126 (odsunieta 18 mm od frontu: ekran sterowania Z 47-50 nie wchodzi pod

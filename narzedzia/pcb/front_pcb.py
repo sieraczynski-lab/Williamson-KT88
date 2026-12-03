@@ -17,6 +17,8 @@ from schwired import WiredSch
 from zasilacz_pcb import export
 
 HV = set()
+# otwory montazowe dlugiej plytki (x, y w widoku GORA = od wnetrza); te same w obudowie: narzedzia/obudowa/model.py FB_MH_PCB
+MH_LONG = [(4.2, 4.2), (60.0, 4.2), (170.0, 4.2), (225.8, 4.2), (29.5, 35.8), (96.0, 35.8), (134.0, 35.8), (202.0, 35.8)]
 # piny S3 Mini (numer padu wg kolumn) -> siec; wg docs/10, 2.3
 S3_NETS = {"EN": "EN", "IO2": "VU_R", "IO12": "SCK", "IO11": "MOSI", "IO10": "DC", "3V3": "3V3",
            "IO1": "VU_L", "IO6": "BL_G", "IO7": "LCD_RST", "IO8": "CS_R", "IO9": "CS_L",
@@ -93,21 +95,23 @@ def board_long():
         ("R2", "100R", "R", ["3V3_STER", "VS_IR"], g_k, "filtr zasilania odbiornika IR (wg karty TSOP)"),
         ("C4", "10u 16V", "CP", ["VS_IR", "GND"], g_k, "filtr zasilania odbiornika IR"),
     ]
-    comps += [("MH%d" % k, "M3", None, {}, "OTWORY", "") for k in (1, 2, 3, 4)]
-    sel, vol = xy(100, 53), xy(300, 53)
+    comps += [("MH%d" % k, "M3", None, {}, "OTWORY", "") for k in range(1, 9)]
+    sel, vol = xy(300, 53), xy(100, 53)      # patrzac od przodu: glosnosc z lewej (X 100), selektor z prawej (X 300)
     fixed = {"SW1": (sel[0], sel[1], "B", "EC11"), "SW2": (vol[0], vol[1], "B", "EC11"),
              "U1": (xy(200, 0)[0], H - 17.75, "T", "S3MINI"),
-             "MH1": (4.2, 4.2, "", "MH"), "MH2": (225.8, 4.2, "", "MH"), "MH3": (60, 4.2, "", "MH"), "MH4": (170, 4.2, "", "MH")}
+             }
+    for k, (x, y) in enumerate(MH_LONG):
+        fixed["MH%d" % (k + 1)] = (x, y, "", "MH")
     lcdL, lcdR = xy(165, 0)[0], xy(235, 0)[0]
     auto = [("J1", (lcdL, 34, "T", ["H8H", "H8"])), ("J2", (lcdR, 34, "T", ["H8H", "H8"])),
             ("J4", (88, 4, "T", ["H5H", "H5"])), ("J3", (140, 4, "T", ["H4H", "H4"])), ("J5", (158, 4, "T", ["H2H", "H2"])),
-            ("J6", (131, 38, "T", ["PAD"])), ("R1", (96, 20, "T", ["R05V", "R05"])),
+            ("J6", (130, 29, "T", ["PAD"])), ("R1", (96, 20, "T", ["R05V", "R05"])),
             ("C1", (134, 26, "T", ["CP6"])), ("C2", (134, 18, "T", ["CP6"])), ("C3", (134, 10, "T", ["C5"])),
-            ("J7", (40, 4, "T", ["H5H", "H5"])), ("J8", (192, 4, "T", ["H4H", "H4"])), ("J9", (208, 4, "T", ["H2H", "H2"])),
+            ("J7", (192, 4, "T", ["H5H", "H5"])), ("J8", (40, 4, "T", ["H4H", "H4"])), ("J9", (212, 4, "T", ["H2H", "H2"])),
             ("J10", (8, 10, "T", ["H3", "H3H"])), ("J11", (30, 14, "T", ["H3", "H3H"])),
             ("R2", (44, 14, "T", ["R05V", "R05"])), ("C4", (52, 22, "T", ["CP6"]))]
     return build(NAME, "Williamson KT88 - front: ESP wyswietlaczy + enkodery + IR + przycisk", W, H, comps, fixed, auto,
-                 [(60, 37, "WILLIAMSON FRONT v1.0", 0.9)])
+                 [(54, 27, "WILLIAMSON FRONT v1.1", 0.9)])
 
 
 def build(NAME, title, W, H, comps, fixed, auto, texts):

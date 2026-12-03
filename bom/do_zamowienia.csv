@@ -39,8 +39,8 @@
 33c;D. Mechanika;front, boki;Drewno: front 5 + 15 mm, boki 20 mm;MDF + fornir wg obudowa/lista_czesci.csv;1;0;konieczne;stolarz;Front: okna wyświetlaczy frezowane schodkowo (fi 54 / fi 57, ekran cofnięty ok. 2,7 mm) - obudowa/detal_wyswietlacz_przekroj.png
 33d;D. Mechanika;selektor;Ekran selektora (blacha Al 3 mm);"4 ścianki 25 mm z wypustami + pokrywka 119 x 99; DXF: obudowa/DXF/AL_ekran_selektora_*.dxf";1;0;konieczne;usługa CNC (z blachami obudowy);"Ścianki klejone do pokrywki; całość zdejmowana, przykręcona do tulei M3"
 33e;D. Mechanika;ekran selektora;Tuleja dystansowa M3 ż-ż 25 mm;mosiężna/stalowa;4;0;konieczne;TME;"Pokrywka ekranu; od dna śruba M3 x 6"
-33f;D. Mechanika;płytka frontu;Tuleja dystansowa M3 ż-ż 7 mm;mosiężna/stalowa, sześciokątna 5,5 mm;4;1;konieczne;TME;"Długość = wysokość korpusu enkodera PEC11R (zmierzyć przed zakupem, ok. 6,5–7 mm)"
-33g;D. Mechanika;płytka frontu;Śruby M3: stożkowe x 6 (od przodu) + cylindryczne x 6 (od płytki);stal;8;2;konieczne;sklep;"Stożkowe od przodu ściany, pod drewnianą ramą; otwory ⌀3,4 pogłębić"
+33f;D. Mechanika;płytka frontu;Tuleja dystansowa M3 ż-ż 4 mm;mosiężna/stalowa, sześciokątna 5,5 mm;8;2;konieczne;TME;"Płytka 4 mm za ścianą, korpusy enkoderów w oknach 14 x 14 w ścianie; 4 u góry, 4 u dołu"
+33g;D. Mechanika;płytka frontu;Śruby M3: stożkowe x 6 (od przodu) + cylindryczne x 6 (od płytki);stal;16;2;konieczne;sklep;"Stożkowe od przodu ściany, pod drewnianą ramą; otwory ⌀3,4 pogłębić"
 33f;D. Mechanika;ekran selektora;Śruba M3 x 6 (ekran selektora);4 z łbem stożkowym (pokrywka) + 4 zwykłe (od dna);8;2;konieczne;sklep;
 33g;D. Mechanika;dławiki;Śruba centralna dławików;zwykle w komplecie z toroidem (śruba, podkładki, przekładki gumowe);2;0;konieczne;toroidy.pl;"Otwory fi 8,5 w dnie; dławik 1 z przodu z prawej, dławik 2 pod płytką Onyxa z prawej z tyłu"
 33h;D. Mechanika;kanał wejść;Profil stalowy kwadratowy 20 x 20 x 1,5 mm;stal (ekranuje), dł. 180 mm;1;0;konieczne;sklep / market budowlany;ST_kanal_wejsc_*: od gniazd RCA do tyłu ekranu selektora, przyklejony do dna

@@ -138,18 +138,25 @@ BR_HOLE = 6.0                        # otwor pod nakretke nitowana M4
 BR_R = 3.0                           # zaokraglenie wolnych naroznikow
 CORNER_POSTS = [(11.0, 11.0), (W - 11.0, 11.0), (11.0, Y_BOX - 8.0), (W - 11.0, Y_BOX - 8.0)]   # sruby pokrywy w rogach
 GUS = 25.0                             # trojkatne zaczepy pokrywy 25 x 25 x 3, poziomo pod pokrywa
-GUS_Z0 = Z_COV - 4.0                   # Z 99-102 (1 mm pod gorna krawedzia scianek); wpusty w otwarte wciecia od gory
+GUS_Z0 = Z_COV - 4.0                   # Z 99-102 (1 mm pod gorna krawedzia scianek); wpusty w zamkniete gniazda
 GUS_HOLE = 6.0                         # otwor pod nakretke nitowana M4
+GUS_TOP = 1.0                          # gniazda wpustow zaczepow w scianach: zamkniete, 1 mm materialu nad nimi
 GUS_TABS = [(5.0, 12.0), (15.0, 22.0)]  # wpusty 7 x 3 na kazdym boku (od naroza)
 FEET = [(35.0, 25.0), (365.0, 25.0), (45.0, 440.0), (355.0, 440.0)]
 GL_X0, GL_Y0 = 81.5, 330.0
 # front: (x, z)
-FR_BTN, FR_LED, FR_SEL, FR_VOL, FR_IR = (35.0, 48.0), (35.0, 80.0), (100.0, 53.0), (300.0, 53.0), (365.0, 53.0)
+FR_BTN, FR_LED, FR_SEL, FR_VOL, FR_IR = (35.0, 48.0), (35.0, 80.0), (300.0, 53.0), (100.0, 53.0), (365.0, 53.0)   # od przodu: glosnosc z lewej, selektor z prawej
 # plytka frontu (pcb/front, 230 x 40): X 85-315, Z 44-84, rownolegle do sciany przedniej; enkodery przylutowane od strony
 # sciany (osie przez otwory FR_SEL / FR_VOL), tulejki M3 dl. = wysokosc korpusu enkodera (~7 mm), sruby M3 stozkowe od
 # przodu (pod drewniana rama). Otwory plytki (x, y od lewego gornego rogu w widoku od wnetrza) -> X = 315 - x, Z = 84 - y.
-FB_X0, FB_X1, FB_Z0, FB_Z1, FB_GAP = 85.0, 315.0, 44.0, 84.0, 7.0
-FB_MH = [(FB_X1 - x, FB_Z1 - y) for (x, y) in ((4.2, 4.2), (225.8, 4.2), (60.0, 4.2), (170.0, 4.2))]
+# Plytke oglada sie w EasyEDA od strony GORA = od wnetrza obudowy; enkodery sa na stronie DOL (do sciany przedniej).
+FB_X0, FB_X1, FB_Z0, FB_Z1 = 85.0, 315.0, 44.0, 84.0
+FB_GAP = 4.0        # plytka 4 mm za sciana (tulejki M3 4 mm); korpusy enkoderow przechodza przez okna w scianie
+FB_ENC_H = 7.0      # wysokosc korpusu enkodera nad plytka (PEC11R ok. 6,5-7; zmierzyc) -> wystaje 0-0,5 mm przed sciane
+FB_ENC_WIN = 14.0   # okno w scianie na korpus enkodera (korpus 12 x 12)
+FB_MH_PCB = [(4.2, 4.2), (60.0, 4.2), (170.0, 4.2), (225.8, 4.2),            # gora
+             (29.5, 35.8), (96.0, 35.8), (134.0, 35.8), (202.0, 35.8)]       # dol (przy enkoderach i pod srodkiem)
+FB_MH = [(FB_X1 - x, FB_Z1 - y) for (x, y) in FB_MH_PCB]
 FR_DISP = [(165.0, 55.0), (235.0, 55.0)]                             # srodki okraglych LCD 2,1" GC9B72 (X, Z)
 # modul TZT 2,1" GC9B72: plytka fi 59,24 + jezyk z goldpinami (razem 67,47 wys.), szklo LCM fi 55,92 x 2,01 + tasma 0,3,
 # pole aktywne fi 52,92; srodek kola 29,6 mm od gory plytki, jezyk 30 mm szer. do 37,9 mm ponizej srodka
@@ -232,12 +239,12 @@ def side(name, x0):
     for (a, b) in sorted([t for t in BOXFRONT_TABS if t[0] > Z_COV], reverse=True):   # wpust przodu trafo nad pokrywa: wciecie w uskoku
         P += [(Y_STEP, b + CL), (Y_STEP + T + CL, b + CL), (Y_STEP + T + CL, a - CL), (Y_STEP, a - CL)]
     P += [(Y_STEP, Z_COV)]
-    for (a, b) in sorted([(Y_BOX - gb, Y_BOX - ga) for (ga, gb) in GUS_TABS] + [(T + ga, T + gb) for (ga, gb) in GUS_TABS], reverse=True):
-        P += [(b + CL, Z_COV), (b + CL, GUS_Z0 - CL), (a - CL, GUS_Z0 - CL), (a - CL, Z_COV)]   # zaczepy pokrywy (otwarte od gory)
     P += [(T, Z_COV)]
     for (a, b) in sorted(FING_FRONT, reverse=True):
         P += [(T, b), (0, b), (0, a), (T, a)]
     H = [slot(Y_BOX + T / 2, (a + b) / 2, T, b - a) for (a, b) in BOXFRONT_TABS if b < Z_COV]
+    H += [rect(a - CL, GUS_Z0 - CL, b + CL, Z_COV - GUS_TOP) for (a, b) in            # zaczepy pokrywy: gniazda zamkniete,
+          [(Y_BOX - gb, Y_BOX - ga) for (ga, gb) in GUS_TABS] + [(T + ga, T + gb) for (ga, gb) in GUS_TABS]]   # 1 mm pod krawedzia
     H += [circle(y, 53, 4.5) for y in (60, 180, 290, 400)]       # mocowanie bokow drewnianych
     sh = "OT_L" if x0 < W / 2 else "OT_R"
     H += [slot(y, SHELF_Z[sh] + T / 2, TAB, T) for y in SHELF_TABS_Y[sh]]                # polka TG
@@ -248,11 +255,13 @@ parts.append(side("AL_bok_prawy", W - T))
 
 # ---------------- PRZEDNIA SCIANKA ALUMINIOWA (za frontem drewnianym)
 def front_wall():
-    gn = [(T + a - CL, T + b + CL, -(Z_COV - GUS_Z0) - CL) for (a, b) in GUS_TABS] + [(W - T - b - CL, W - T - a + CL, -(Z_COV - GUS_Z0) - CL) for (a, b) in GUS_TABS]
-    f = {"bottom": tabs([60, 200, 340], T), "top": gn,
+    f = {"bottom": tabs([60, 200, 340], T),
          "left": [(a, b, -T) for (a, b) in FING_FRONT], "right": [(a, b, -T) for (a, b) in FING_FRONT]}
     outer = edge_features(0, T, W, Z_COV, f)
-    H = [circle(*FR_BTN, 22), circle(*FR_LED, 10), circle(*FR_SEL, 7.5), circle(*FR_VOL, 7.5), circle(*FR_IR, 12)]
+    H = [circle(*FR_BTN, 22), circle(*FR_LED, 10), circle(*FR_IR, 12)]
+    H += [rect(x - FB_ENC_WIN / 2, z - FB_ENC_WIN / 2, x + FB_ENC_WIN / 2, z + FB_ENC_WIN / 2) for (x, z) in (FR_SEL, FR_VOL)]  # okna na korpusy enkoderow
+    H += [rect(T + a - CL, GUS_Z0 - CL, T + b + CL, Z_COV - GUS_TOP) for (a, b) in GUS_TABS]                # zaczepy pokrywy:
+    H += [rect(W - T - b - CL, GUS_Z0 - CL, W - T - a + CL, Z_COV - GUS_TOP) for (a, b) in GUS_TABS]        # gniazda zamkniete
     H += [rect(x - 17, z - 39, x + 17, z - 26) for (x, z) in FR_DISP]          # przepust goldpinow / przewodow LCD
     H += [rect(x - 12, z - 6, x + 12, z + 6) for (x, z) in FR_DISP]
     H += [circle(x, z, 4.5) for (x, z) in ((60, 20), (340, 20), (200, 20), (200, 90))]
@@ -695,7 +704,7 @@ ref.append(box("REF_plytka_frontu", PCB, FB_X0, T + FB_GAP, FB_Z0, FB_X1, T + FB
 ref.append(box("REF_plytka_frontu_S3_Mini_na_listwach", (0.15, 0.15, 0.15), 200 - 12.7, T + FB_GAP + 1.6, FB_Z0 + 0.6,
                200 + 12.7, T + FB_GAP + 1.6 + 11.5, FB_Z0 + 0.6 + 34.3))
 for (x, z) in (FR_SEL, FR_VOL):
-    ref.append(box("REF_enkoder_PEC11R", (0.3, 0.3, 0.32), x - 6.0, T, z - 6.2, x + 6.0, T + FB_GAP, z + 6.2))
+    ref.append(box("REF_enkoder_PEC11R", (0.3, 0.3, 0.32), x - 6.0, T + FB_GAP - FB_ENC_H, z - 6.0, x + 6.0, T + FB_GAP, z + 6.0))
 for (x, z) in FB_MH:
     ref.append(cyl("REF_tulejka_M3_plytka_frontu", (0.75, 0.75, 0.70), x, z, 5.5, T, T + FB_GAP, axis="Y", n=6))
 for (x, z) in (FR_SEL, FR_VOL):

@@ -11,8 +11,11 @@ front_williamson (230 x 40 mm, X 85-315 i Z 44-84 w obudowie)
   zlacze enkodera selektora (J8 -> GPIO21/47/48), przycisku (J9) i odbiornika TSOP (J11).
 
 WAZNE
-  * Strona GORA = widok od wnetrza obudowy. Patrzac od frontu wszystko jest w lustrze:
-    enkoder selektora (X 100) jest na plytce po prawej, glosnosci (X 300) po lewej.
+  * Strona GORA = widok od wnetrza obudowy (tak pokazuje EasyEDA). Enkodery sa na stronie DOL i patrza
+    na sciane przednia. Patrzac od FRONTU: glosnosc (SW2) z lewej, selektor (SW1) z prawej; w EasyEDA
+    (od wnetrza) odwrotnie - selektor po lewej, glosnosc po prawej. Plytki NIE obracac.
+  * Plytka 4 mm za sciana (tulejki M3 4 mm), korpusy enkoderow w oknach 14 x 14 w scianie;
+    8 otworow montazowych (4 gora, 4 dol). Wyprowadzenia na stronie DOL przyciac do ok. 1,5 mm.
   * S3 Mini na 2 listwach zenskich 2x8, USB-C w dol (pierwsze wgranie programu z komputera).
   * GPIO0 (BOOT) NIE jest wyprowadzony na listwy S3 Mini - tylko na przycisku '0' obok USB-C.
     Do programowania przez sterownik: krotki przewod z pola J6 BOOT do styku przycisku '0'
@@ -21,6 +24,3 @@ WAZNE
     masa elektroniki laczy sie z obudowa tylko w jednym punkcie (gwiazda).
   * 3V3_STER (ze sterowania, dla TSOP) i 3V3 (z S3 Mini, dla ekranow) to rozne zasilania - nie laczyc.
   * Kolejnosc pinow ekranu w modulu 10-pinowym sprawdzic na module; J1/J2: GND, VCC, SCK, MOSI, RES, DC, CS, BLK.
-  * Odleglosc plytka - sciana przednia w wersji z enkoderami = wysokosc korpusu enkodera (ok. 6,5-7 mm,
-    zmierzyc), tulejki M3 tej dlugosci; enkodery dokrecone nakretkami do sciany.
-  * Otworow montazowych w scianie przedniej jeszcze nie ma w modelu obudowy - dopisze po wyborze wersji.

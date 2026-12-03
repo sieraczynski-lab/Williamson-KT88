@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6.0 -6.0 242.0 52.0" width="242.0mm" height="52.0mm" font-family="IBM Plex Mono, monospace"><style>.board{fill:#f4f7f2;stroke:#1d2a1f;stroke-width:.35}.body{fill:rgba(255,255,255,.55);stroke:#3a4a3c;stroke-width:.3}.body.bot{fill:none;stroke:#2f62b8;stroke-width:.3;stroke-dasharray:1.2 .8}.pad{fill:#c9a24a;stroke:#7a5c17;stroke-width:.12}.pad.hv{fill:#d9573f;stroke:#7c2414}.hole{fill:#fff;stroke:#1d2a1f;stroke-width:.25}.ref{font-size:2.2px;fill:#1d2a1f;font-weight:600}.lab{font-size:1.9px;fill:#36503a}.title{font-size:3px;fill:#1d2a1f;font-weight:700}.zone{fill:none}.zl{display:none}</style>
 <rect x="0" y="0" width="230.00" height="40.00" class="board"/>
-<rect x="209.00" y="25.20" width="12.00" height="11.60" class="body bot"/>
-<circle cx="215.00" cy="31.00" r="3.00" class="body bot"/>
 <rect x="9.00" y="25.20" width="12.00" height="11.60" class="body bot"/>
 <circle cx="15.00" cy="31.00" r="3.00" class="body bot"/>
+<rect x="209.00" y="25.20" width="12.00" height="11.60" class="body bot"/>
+<circle cx="215.00" cy="31.00" r="3.00" class="body bot"/>
 <rect x="102.30" y="5.10" width="25.40" height="34.30" class="body"/>
 <line x1="111.50" y1="39.40" x2="111.50" y2="37.25" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="111.50" y1="37.25" x2="118.50" y2="37.25" stroke="#c0392b" stroke-width="0.25" stroke-linecap="round"/>
@@ -13,29 +13,26 @@
 <rect x="134.92" y="2.73" width="10.16" height="2.54" class="body"/>
 <rect x="81.65" y="2.73" width="12.70" height="2.54" class="body"/>
 <rect x="155.46" y="2.73" width="5.08" height="2.54" class="body"/>
-<circle cx="130.50" cy="37.00" r="2.35" class="body"/>
+<circle cx="130.00" cy="29.00" r="2.35" class="body"/>
 <rect x="94.40" y="15.50" width="3.20" height="9.00" class="body"/>
-<circle cx="134.00" cy="26.00" r="3.15" class="body"/>
+<circle cx="135.00" cy="26.00" r="3.15" class="body"/>
 <circle cx="134.00" cy="18.00" r="3.15" class="body"/>
 <rect x="130.40" y="7.75" width="7.20" height="4.50" class="body"/>
-<rect x="33.65" y="2.73" width="12.70" height="2.54" class="body"/>
-<rect x="186.92" y="2.73" width="10.16" height="2.54" class="body"/>
-<rect x="205.46" y="2.73" width="5.08" height="2.54" class="body"/>
+<rect x="185.65" y="2.73" width="12.70" height="2.54" class="body"/>
+<rect x="34.92" y="2.73" width="10.16" height="2.54" class="body"/>
+<rect x="209.46" y="2.73" width="5.08" height="2.54" class="body"/>
 <rect x="4.19" y="8.73" width="7.62" height="2.54" class="body"/>
 <rect x="28.73" y="10.19" width="2.54" height="7.62" class="body"/>
 <rect x="42.40" y="9.50" width="3.20" height="9.00" class="body"/>
 <circle cx="52.00" cy="22.00" r="3.15" class="body"/>
 <circle cx="4.20" cy="4.20" r="3.60" class="body"/>
-<circle cx="225.80" cy="4.20" r="3.60" class="body"/>
 <circle cx="60.00" cy="4.20" r="3.60" class="body"/>
 <circle cx="170.00" cy="4.20" r="3.60" class="body"/>
-<rect x="221.50" y="27.50" width="2.00" height="2.00" class="pad"/>
-<ellipse cx="222.50" cy="31.00" rx="1.00" ry="1.00" class="pad"/>
-<ellipse cx="222.50" cy="33.50" rx="1.00" ry="1.00" class="pad"/>
-<ellipse cx="208.00" cy="33.50" rx="1.00" ry="1.00" class="pad"/>
-<ellipse cx="208.00" cy="28.50" rx="1.00" ry="1.00" class="pad"/>
-<ellipse cx="215.00" cy="36.60" rx="1.60" ry="1.00" class="pad"/>
-<ellipse cx="215.00" cy="25.40" rx="1.60" ry="1.00" class="pad"/>
+<circle cx="225.80" cy="4.20" r="3.60" class="body"/>
+<circle cx="29.50" cy="35.80" r="3.60" class="body"/>
+<circle cx="96.00" cy="35.80" r="3.60" class="body"/>
+<circle cx="134.00" cy="35.80" r="3.60" class="body"/>
+<circle cx="202.00" cy="35.80" r="3.60" class="body"/>
 <rect x="21.50" y="27.50" width="2.00" height="2.00" class="pad"/>
 <ellipse cx="22.50" cy="31.00" rx="1.00" ry="1.00" class="pad"/>
 <ellipse cx="22.50" cy="33.50" rx="1.00" ry="1.00" class="pad"/>
@@ -43,6 +40,13 @@
 <ellipse cx="8.00" cy="28.50" rx="1.00" ry="1.00" class="pad"/>
 <ellipse cx="15.00" cy="36.60" rx="1.60" ry="1.00" class="pad"/>
 <ellipse cx="15.00" cy="25.40" rx="1.60" ry="1.00" class="pad"/>
+<rect x="221.50" y="27.50" width="2.00" height="2.00" class="pad"/>
+<ellipse cx="222.50" cy="31.00" rx="1.00" ry="1.00" class="pad"/>
+<ellipse cx="222.50" cy="33.50" rx="1.00" ry="1.00" class="pad"/>
+<ellipse cx="208.00" cy="33.50" rx="1.00" ry="1.00" class="pad"/>
+<ellipse cx="208.00" cy="28.50" rx="1.00" ry="1.00" class="pad"/>
+<ellipse cx="215.00" cy="36.60" rx="1.60" ry="1.00" class="pad"/>
+<ellipse cx="215.00" cy="25.40" rx="1.60" ry="1.00" class="pad"/>
 <rect x="102.72" y="11.95" width="1.70" height="1.70" class="pad"/>
 <ellipse cx="103.57" cy="15.34" rx="0.85" ry="0.85" class="pad"/>
 <ellipse cx="103.57" cy="17.88" rx="0.85" ry="0.85" class="pad"/>
@@ -102,26 +106,26 @@
 <ellipse cx="93.08" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
 <rect x="155.88" y="3.15" width="1.70" height="1.70" class="pad"/>
 <ellipse cx="159.27" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
-<ellipse cx="130.50" cy="37.00" rx="1.75" ry="1.75" class="pad"/>
+<ellipse cx="130.00" cy="29.00" rx="1.75" ry="1.75" class="pad"/>
 <ellipse cx="96.00" cy="13.65" rx="0.90" ry="0.90" class="pad"/>
 <ellipse cx="96.00" cy="26.35" rx="0.90" ry="0.90" class="pad"/>
-<rect x="131.95" y="25.20" width="1.60" height="1.60" class="pad"/>
-<ellipse cx="135.25" cy="26.00" rx="0.80" ry="0.80" class="pad"/>
+<rect x="132.95" y="25.20" width="1.60" height="1.60" class="pad"/>
+<ellipse cx="136.25" cy="26.00" rx="0.80" ry="0.80" class="pad"/>
 <rect x="131.95" y="17.20" width="1.60" height="1.60" class="pad"/>
 <ellipse cx="135.25" cy="18.00" rx="0.80" ry="0.80" class="pad"/>
 <ellipse cx="131.50" cy="10.00" rx="0.80" ry="0.80" class="pad"/>
 <ellipse cx="136.50" cy="10.00" rx="0.80" ry="0.80" class="pad"/>
-<rect x="34.07" y="3.15" width="1.70" height="1.70" class="pad"/>
-<ellipse cx="37.46" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
-<ellipse cx="40.00" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
-<ellipse cx="42.54" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
-<ellipse cx="45.08" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
-<rect x="187.34" y="3.15" width="1.70" height="1.70" class="pad"/>
-<ellipse cx="190.73" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
-<ellipse cx="193.27" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
-<ellipse cx="195.81" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
-<rect x="205.88" y="3.15" width="1.70" height="1.70" class="pad"/>
-<ellipse cx="209.27" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
+<rect x="186.07" y="3.15" width="1.70" height="1.70" class="pad"/>
+<ellipse cx="189.46" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
+<ellipse cx="192.00" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
+<ellipse cx="194.54" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
+<ellipse cx="197.08" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
+<rect x="35.34" y="3.15" width="1.70" height="1.70" class="pad"/>
+<ellipse cx="38.73" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
+<ellipse cx="41.27" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
+<ellipse cx="43.81" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
+<rect x="209.88" y="3.15" width="1.70" height="1.70" class="pad"/>
+<ellipse cx="213.27" cy="4.00" rx="0.85" ry="0.85" class="pad"/>
 <rect x="4.61" y="9.15" width="1.70" height="1.70" class="pad"/>
 <ellipse cx="8.00" cy="10.00" rx="0.85" ry="0.85" class="pad"/>
 <ellipse cx="10.54" cy="10.00" rx="0.85" ry="0.85" class="pad"/>
@@ -133,28 +137,32 @@
 <rect x="49.95" y="21.20" width="1.60" height="1.60" class="pad"/>
 <ellipse cx="53.25" cy="22.00" rx="0.80" ry="0.80" class="pad"/>
 <circle cx="4.20" cy="4.20" r="1.60" class="hole"/>
-<circle cx="225.80" cy="4.20" r="1.60" class="hole"/>
 <circle cx="60.00" cy="4.20" r="1.60" class="hole"/>
 <circle cx="170.00" cy="4.20" r="1.60" class="hole"/>
-<text x="215.25" y="31.90" class="ref bot" text-anchor="middle">SW1</text>
-<text x="15.25" y="31.90" class="ref bot" text-anchor="middle">SW2</text>
+<circle cx="225.80" cy="4.20" r="1.60" class="hole"/>
+<circle cx="29.50" cy="35.80" r="1.60" class="hole"/>
+<circle cx="96.00" cy="35.80" r="1.60" class="hole"/>
+<circle cx="134.00" cy="35.80" r="1.60" class="hole"/>
+<circle cx="202.00" cy="35.80" r="1.60" class="hole"/>
+<text x="15.25" y="31.90" class="ref bot" text-anchor="middle">SW1</text>
+<text x="215.25" y="31.90" class="ref bot" text-anchor="middle">SW2</text>
 <text x="115.00" y="23.15" class="ref" text-anchor="middle">U1</text>
 <text x="150.00" y="34.90" class="ref" text-anchor="middle">J1</text>
 <text x="80.00" y="34.90" class="ref" text-anchor="middle">J2</text>
 <text x="140.00" y="4.90" class="ref" text-anchor="middle">J3</text>
 <text x="88.00" y="4.90" class="ref" text-anchor="middle">J4</text>
 <text x="158.00" y="4.90" class="ref" text-anchor="middle">J5</text>
-<text x="130.50" y="41.95" class="lab" text-anchor="middle">BOOT</text>
+<text x="130.00" y="33.95" class="lab" text-anchor="middle">BOOT</text>
 <text x="96.00" y="20.90" class="ref" text-anchor="middle">R1</text>
-<text x="134.00" y="26.90" class="ref" text-anchor="middle">C1</text>
+<text x="135.00" y="26.90" class="ref" text-anchor="middle">C1</text>
 <text x="134.00" y="18.90" class="ref" text-anchor="middle">C2</text>
 <text x="134.00" y="10.90" class="ref" text-anchor="middle">C3</text>
-<text x="40.00" y="4.90" class="ref" text-anchor="middle">J7</text>
-<text x="192.00" y="4.90" class="ref" text-anchor="middle">J8</text>
-<text x="208.00" y="4.90" class="ref" text-anchor="middle">J9</text>
+<text x="192.00" y="4.90" class="ref" text-anchor="middle">J7</text>
+<text x="40.00" y="4.90" class="ref" text-anchor="middle">J8</text>
+<text x="212.00" y="4.90" class="ref" text-anchor="middle">J9</text>
 <text x="8.00" y="10.90" class="ref" text-anchor="middle">J10</text>
 <text x="30.00" y="14.90" class="ref" text-anchor="middle">J11</text>
 <text x="44.00" y="14.90" class="ref" text-anchor="middle">R2</text>
 <text x="52.00" y="22.90" class="ref" text-anchor="middle">C4</text>
-<text x="60.00" y="37.00" class="title" text-anchor="middle">WILLIAMSON FRONT v1.0</text>
+<text x="54.00" y="27.00" class="title" text-anchor="middle">WILLIAMSON FRONT v1.1</text>
 </svg>

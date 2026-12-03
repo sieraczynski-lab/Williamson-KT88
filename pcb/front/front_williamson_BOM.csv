@@ -5,21 +5,25 @@ J2;LCD_R;PinHeader_1x08_P2.54_H;GORA;80.00;34.00;ZLACZA;C74252;ekran prawy (VU P
 J3;VU;PinHeader_1x04_P2.54_H;GORA;140.00;4.00;ZLACZA;C492412;"z plytki glosnikow J8 (ta sama kolejnosc): 1 3V3, 2 GND, 3 VU_L -> GPIO1, 4 VU_R -> GPIO2; ekran przewodu do GND tylko tutaj"
 J4;LACZE;PinHeader_1x05_P2.54_H;GORA;88.00;4.00;ZLACZA;C74252;do sterowania (ESP32 glowny): 1 GND, 2 RX0 S3 <- TX GPIO41, 3 TX0 S3 -> RX GPIO42, 4 EN <- GPIO39 (otwarty dren), 5 BOOT <- GPIO40 (otwarty dren)
 J5;5V;PinHeader_1x02_P2.54_H;GORA;158.00;4.00;ZLACZA;C74252;z przetwornicy 12 V -> 5 V (min. 1,5 A): 1 +5 V, 2 GND
-J6;BOOT;WirePad_3.5;GORA;130.50;37.00;ESP WYSWIETLACZY;;pole na przewod do GPIO0 modulu (przycisk '0' obok USB-C, strona bez masy)
+J6;BOOT;WirePad_3.5;GORA;130.00;29.00;ESP WYSWIETLACZY;;pole na przewod do GPIO0 modulu (przycisk '0' obok USB-C, strona bez masy)
 R1;100R;R_Axial_0.5W_P12.7_V;GORA;96.00;20.00;ESP WYSWIETLACZY;C172966;szeregowo w linii podswietlenia (wejscie BLK modulu ekranu)
-C1;100u 25V;CP_Radial_D6.3_P2.5;GORA;134.00;26.00;ESP WYSWIETLACZY;C112509;elektrolit 100 uF przy wejsciu 5 V
+C1;100u 25V;CP_Radial_D6.3_P2.5;GORA;135.00;26.00;ESP WYSWIETLACZY;C112509;elektrolit 100 uF przy wejsciu 5 V
 C2;10u 16V;CP_Radial_D6.3_P2.5;GORA;134.00;18.00;ESP WYSWIETLACZY;C216288;zasilanie ekranow 3,3 V
 C3;100n;C_Box_P5_7x4;GORA;134.00;10.00;ESP WYSWIETLACZY;C84772;ceramiczny 100 nF X7R raster 5 mm
-SW1;PEC11R selektor;RotaryEncoder_EC11_PEC11R_Switch_Vertical;DOL;215.00;31.00;ENKODERY, IR, PRZYCISK;C143790;"enkoder selektora (Bourns PEC11R-42xxF-S0024 z dluga osia); po stronie DOL, os przez sciane; uchwyty bez masy"
-SW2;PEC11R glosnosc;RotaryEncoder_EC11_PEC11R_Switch_Vertical;DOL;15.00;31.00;ENKODERY, IR, PRZYCISK;C143790;"enkoder glosnosci; po stronie DOL"
-J7;STER_J9;PinHeader_1x05_P2.54_H;GORA;40.00;4.00;ZLACZA;C74252;do sterowania J9 (ta sama kolejnosc): 1 ENC_A, 2 ENC_B, 3 ENC_SW, 4 BTN, 5 GND
-J8;ENC_SEL;PinHeader_1x04_P2.54_H;GORA;192.00;4.00;ZLACZA;C492412;enkoder selektora -> ESP32 glowny GPIO21 / GPIO47 / GPIO48 (dolutowana listwa DevKitC, docs/10 2.2), 4 GND
-J9;PRZYCISK;PinHeader_1x02_P2.54_H;GORA;208.00;4.00;ZLACZA;C74252;"przycisk wlaczania na froncie (styk NO); podswietlenie LED osobno"
+SW1;PEC11R selektor;RotaryEncoder_EC11_PEC11R_Switch_Vertical;DOL;15.00;31.00;ENKODERY, IR, PRZYCISK;C143790;"enkoder selektora (Bourns PEC11R-42xxF-S0024 z dluga osia); po stronie DOL, os przez sciane; uchwyty bez masy"
+SW2;PEC11R glosnosc;RotaryEncoder_EC11_PEC11R_Switch_Vertical;DOL;215.00;31.00;ENKODERY, IR, PRZYCISK;C143790;"enkoder glosnosci; po stronie DOL"
+J7;STER_J9;PinHeader_1x05_P2.54_H;GORA;192.00;4.00;ZLACZA;C74252;do sterowania J9 (ta sama kolejnosc): 1 ENC_A, 2 ENC_B, 3 ENC_SW, 4 BTN, 5 GND
+J8;ENC_SEL;PinHeader_1x04_P2.54_H;GORA;40.00;4.00;ZLACZA;C492412;enkoder selektora -> ESP32 glowny GPIO21 / GPIO47 / GPIO48 (dolutowana listwa DevKitC, docs/10 2.2), 4 GND
+J9;PRZYCISK;PinHeader_1x02_P2.54_H;GORA;212.00;4.00;ZLACZA;C74252;"przycisk wlaczania na froncie (styk NO); podswietlenie LED osobno"
 J10;STER_J7;PinHeader_1x03_P2.54_H;GORA;8.00;10.00;ZLACZA;C74252;do sterowania J7 (ta sama kolejnosc): 1 3V3 sterowania, 2 IR, 3 GND
 J11;TSOP;PinHeader_1x03_P2.54;GORA;30.00;14.00;ZLACZA;C49257;do odbiornika TSOP38238 za okienkiem IR: 1 OUT, 2 GND, 3 VS (kolejnosc nozek TSOP)
 R2;100R;R_Axial_0.5W_P12.7_V;GORA;44.00;14.00;ENKODERY, IR, PRZYCISK;C172966;filtr zasilania odbiornika IR (wg karty TSOP)
 C4;10u 16V;CP_Radial_D6.3_P2.5;GORA;52.00;22.00;ENKODERY, IR, PRZYCISK;C216288;filtr zasilania odbiornika IR
 MH1;M3;MountingHole_M3;GORA;4.20;4.20;OTWORY;;
-MH2;M3;MountingHole_M3;GORA;225.80;4.20;OTWORY;;
-MH3;M3;MountingHole_M3;GORA;60.00;4.20;OTWORY;;
-MH4;M3;MountingHole_M3;GORA;170.00;4.20;OTWORY;;
+MH2;M3;MountingHole_M3;GORA;60.00;4.20;OTWORY;;
+MH3;M3;MountingHole_M3;GORA;170.00;4.20;OTWORY;;
+MH4;M3;MountingHole_M3;GORA;225.80;4.20;OTWORY;;
+MH5;M3;MountingHole_M3;GORA;29.50;35.80;OTWORY;;
+MH6;M3;MountingHole_M3;GORA;96.00;35.80;OTWORY;;
+MH7;M3;MountingHole_M3;GORA;134.00;35.80;OTWORY;;
+MH8;M3;MountingHole_M3;GORA;202.00;35.80;OTWORY;;
