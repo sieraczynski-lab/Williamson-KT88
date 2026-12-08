@@ -163,6 +163,16 @@ DO USTALENIA (zmierzyc na plytce)
   - gniazdo sieciowe: wyciecie i rozstaw srub wg rysunku producenta - zmierzyc kupione przed cieciem;
   - glebokosc zaciskow glosnikowych za scianka (max ok. 25 mm) i ich srednica otworu (fi 9 przyjete).
 
+MOCOWANIE DREWNA (08.12.2026)
+  - boki 20 mm i front (rama 15 mm) przykrecone od srodka obudowy srubami M4 x 10 z podkladka przez otwory
+    fi 4,5 w scianach Al do nakretek wtapianych M4 (mosiezne radelkowane, ok. fi 5,8 x 8 mm), wklejonych
+    epoksydem w gniazda fi 6,0 gl. 9 mm frezowane od strony aluminium (boki: zostaje 11 mm, rama: 6 mm);
+  - boki: 4 na bok, Y 60 / 180 / 290 / 400, Z 53; front: X 60 / 340 / 200 przy Z 20 i X 200 przy Z 90;
+  - DXF: DREWNO_bok_*_gniazda_nakretek_M4 i DREWNO_front_rama_15mm_gniazda_nakretek_M4 = warstwy 9 mm
+    tych samych plyt (glebokosc frezu), nie osobne czesci;
+  - nakretke wkleic rowno z powierzchnia drewna (najlepiej przykrecona sruba do sciany Al na czas klejenia
+    - wtedy trafi dokladnie w otwor).
+
 WYSWIETLACZE VU (2x okragly LCD 2,1" GC9B72, modul TZT: plytka fi 59,24 + jezyk, razem 67,5 mm)
   - bez szybki; ekran cofniety ok. 2,7 mm za lico (rysunek: detal_wyswietlacz_przekroj.png);
   - srodki: X 165 i 235, Z 55 (jezyk z goldpinami w dol);

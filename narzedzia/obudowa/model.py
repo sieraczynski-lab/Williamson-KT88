@@ -170,6 +170,11 @@ DISP_VIEW, DISP_POCKET, DISP_RECESS = 54.0, 56.4, 2.5                 # okno w l
 # 2 otwory fi 2 w jezyku plytki: x +/-11,94 (rozstaw 23,88), ok. 30,1 mm pod srodkiem ekranu (ok. 7,8 mm nad dolna krawedzia
 # plytki; z rysunku - ZMIERZYC). W licu od tylu gniazda na nakretki wtapiane M2 (fi 3,5, gl. 3,5 - zostaje 1,5 mm drewna).
 DISP_HOLES = [(-11.94, -30.1), (11.94, -30.1)]
+# drewno (boki 20 mm, front: rama 15 mm) przykrecone od srodka srubami M4 x 12 przez sciany Al (otwory fi 4,5) do nakretek
+# wtapianych M4 (mosiezne, ok. fi 5,8 x 8, wklejane): w drewnie gniazda fi 6,0 gl. 9 od strony aluminium
+WOOD_SIDE_Y = (60, 180, 290, 400)                                  # boki: Y, Z 53
+WOOD_FRONT_XZ = ((60, 20), (340, 20), (200, 20), (200, 90))        # front: X, Z
+WOOD_INS_D, WOOD_INS_DEPTH = 6.0, 9.0
 DISP_INS_D, DISP_INS_DEPTH = 3.5, 3.5
 
 def mirror_x(p):
@@ -255,7 +260,7 @@ def side(name, x0):
     H = [slot(Y_BOX + T / 2, (a + b) / 2, T, b - a) for (a, b) in BOXFRONT_TABS if b < Z_COV]
     H += [rect(a - CL, GUS_Z0 - CL, b + CL, Z_COV - GUS_TOP) for (a, b) in            # zaczepy pokrywy: gniazda zamkniete,
           [(Y_BOX - gb, Y_BOX - ga) for (ga, gb) in GUS_TABS] + [(T + ga, T + gb) for (ga, gb) in GUS_TABS]]   # 1 mm pod krawedzia
-    H += [circle(y, 53, 4.5) for y in (60, 180, 290, 400)]       # mocowanie bokow drewnianych
+    H += [circle(y, 53, 4.5) for y in WOOD_SIDE_Y]                # mocowanie bokow drewnianych (M4 do nakretek wtapianych)
     sh = "OT_L" if x0 < W / 2 else "OT_R"
     H += [slot(y, SHELF_Z[sh] + T / 2, TAB, T) for y in SHELF_TABS_Y[sh]]                # polka TG
     H += [slot(YP - T / 2, z, T, BR_TAB) for z in BR_SIDE_Z]       # wpusty wspornikow tylnej scianki
@@ -274,7 +279,7 @@ def front_wall():
     H += [rect(W - T - b - CL, GUS_Z0 - CL, W - T - a + CL, Z_COV - GUS_TOP) for (a, b) in GUS_TABS]        # gniazda zamkniete
     H += [rect(x - 17, z - 39, x + 17, z - 26) for (x, z) in FR_DISP]          # przepust goldpinow / przewodow LCD
     H += [rect(x - 12, z - 6, x + 12, z + 6) for (x, z) in FR_DISP]
-    H += [circle(x, z, 4.5) for (x, z) in ((60, 20), (340, 20), (200, 20), (200, 90))]
+    H += [circle(x, z, 4.5) for (x, z) in WOOD_FRONT_XZ]          # mocowanie frontu drewnianego (M4 do nakretek wtapianych)
     H += [circle(x, z, 3.4) for (x, z) in FB_MH]                              # plytka frontu: M3 stozkowe od przodu
     return prism("AL_przod_wewn", ALU, outer, H, 0, T, "XZ")
 parts.append(front_wall())
@@ -659,13 +664,24 @@ def wood_front():
     return [prism("DREWNO_front_lico_5mm", WOODF, rect(X0, 0, X1, Z_COV + T), skin_v, -WOOD, z_ins, "XZ"),
             prism("DREWNO_front_lico_5mm_gniazda_nakretek_M2", WOODF, rect(X0, 0, X1, Z_COV + T), skin_v + ins, z_ins, -WOOD + DISP_RECESS, "XZ"),
             prism("DREWNO_front_lico_5mm_frez_od_tylu", WOODF, rect(X0, 0, X1, Z_COV + T), skin_p, -WOOD + DISP_RECESS, -WOOD + 5, "XZ"),
-            prism("DREWNO_front_rama_15mm", WOODC, rect(X0, 0, X1, Z_COV + T), frame_h, -WOOD + 5, 0, "XZ")]
+            prism("DREWNO_front_rama_15mm", WOODC, rect(X0, 0, X1, Z_COV + T), frame_h, -WOOD + 5, -WOOD_INS_DEPTH, "XZ"),
+            prism("DREWNO_front_rama_15mm_gniazda_nakretek_M4", WOODC, rect(X0, 0, X1, Z_COV + T),
+                  frame_h + [circle(x, z, WOOD_INS_D) for (x, z) in WOOD_FRONT_XZ], -WOOD_INS_DEPTH, 0, "XZ")]
 parts += wood_front()
-parts.append(prism("DREWNO_bok_lewy", WOODF, rect(0, 0, D, Z_COV + T), [], -WOOD, 0, "YZ"))
-parts.append(prism("DREWNO_bok_prawy", WOODF, rect(0, 0, D, Z_COV + T), [], W, W + WOOD, "YZ"))
+_ins_side = [circle(y, 53, WOOD_INS_D) for y in WOOD_SIDE_Y]
+parts.append(prism("DREWNO_bok_lewy", WOODF, rect(0, 0, D, Z_COV + T), [], -WOOD, -WOOD_INS_DEPTH, "YZ"))
+parts.append(prism("DREWNO_bok_lewy_gniazda_nakretek_M4", WOODF, rect(0, 0, D, Z_COV + T), _ins_side, -WOOD_INS_DEPTH, 0, "YZ"))
+parts.append(prism("DREWNO_bok_prawy_gniazda_nakretek_M4", WOODF, rect(0, 0, D, Z_COV + T), _ins_side, W, W + WOOD_INS_DEPTH, "YZ"))
+parts.append(prism("DREWNO_bok_prawy", WOODF, rect(0, 0, D, Z_COV + T), [], W + WOOD_INS_DEPTH, W + WOOD, "YZ"))
+
 
 # ================================================================ elementy odniesienia (REF)
 ref = []
+for y in WOOD_SIDE_Y:                                   # nakretki wtapiane M4 w drewnie (boki, front)
+    for (x0, x1) in ((-8.0, 0.0), (W, W + 8.0)):
+        ref.append(box("REF_nakretka_wtapiana_M4", (0.8, 0.65, 0.2), x0, y - 2.9, 53 - 2.9, x1, y + 2.9, 53 + 2.9))
+for (x, z) in WOOD_FRONT_XZ:
+    ref.append(cyl("REF_nakretka_wtapiana_M4", (0.8, 0.65, 0.2), x, z, 5.8, -8.0, 0.0, axis="Y"))
 ZB = OB_ZTOP - 1.6
 ref.append(box("REF_plytka_Onyx_VA1523", PCB, OB_X0, OB_Y1 - OB_D, ZB, OB_X0 + OB_W, OB_Y1, OB_ZTOP))
 for (x, y) in OB_MH:

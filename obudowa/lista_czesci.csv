@@ -39,6 +39,9 @@ AL_ekran_sterowania;aluminium 5754;3.0;104.0;100.5;5;1
 DREWNO_front_lico_5mm;MDF + fornir;1.5;440.0;106.0;7;1
 DREWNO_front_lico_5mm_gniazda_nakretek_M2;MDF + fornir;1.0;440.0;106.0;11;1
 DREWNO_front_lico_5mm_frez_od_tylu;MDF + fornir;2.5;440.0;106.0;11;1
-DREWNO_front_rama_15mm;MDF + fornir;15.0;440.0;106.0;7;1
-DREWNO_bok_lewy;MDF + fornir;20.0;460.0;106.0;0;1
-DREWNO_bok_prawy;MDF + fornir;20.0;460.0;106.0;0;1
+DREWNO_front_rama_15mm;MDF + fornir;6.0;440.0;106.0;7;1
+DREWNO_front_rama_15mm_gniazda_nakretek_M4;MDF + fornir;9.0;440.0;106.0;11;1
+DREWNO_bok_lewy;MDF + fornir;11.0;460.0;106.0;0;1
+DREWNO_bok_lewy_gniazda_nakretek_M4;MDF + fornir;9.0;460.0;106.0;4;1
+DREWNO_bok_prawy_gniazda_nakretek_M4;MDF + fornir;9.0;460.0;106.0;4;1
+DREWNO_bok_prawy;MDF + fornir;11.0;460.0;106.0;0;1
