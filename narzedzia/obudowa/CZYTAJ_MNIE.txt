@@ -166,10 +166,21 @@ DO USTALENIA (zmierzyc na plytce)
 WYSWIETLACZE VU (2x okragly LCD 2,1" GC9B72, modul TZT: plytka fi 59,24 + jezyk, razem 67,5 mm)
   - bez szybki; ekran cofniety ok. 2,7 mm za lico (rysunek: detal_wyswietlacz_przekroj.png);
   - srodki: X 165 i 235, Z 55 (jezyk z goldpinami w dol);
-  - lico 5 mm frezowane schodkowo: od przodu okno fi 54 na 2,5 mm (pole aktywne fi 52,9),
-    od tylu frez fi 57 na 2,5 mm na szklo fi 55,9 (DXF: DREWNO_front_lico_5mm = warstwa z oknem,
-    DREWNO_front_lico_5mm_frez_od_tylu = ta sama plyta, druga glebokosc - to JEDNA czesc);
-  - rama 15 mm: przelot fi 61,2 + jezyk 32 mm do 39 mm ponizej srodka;
-  - plytke LCD dociska do lica pianka EPDM / neopren ok. 14 mm oparta o sciane Al; w scianie Al przepust
-    34 x 13 mm na goldpiny i przewody (do S3 mini za frontem);
+  - lico 5 mm frezowane schodkowo (08.12.2026):
+      od przodu okno fi 54 na 2,5 mm: widac pole aktywne (LCD AA fi 52,92) + ok. 0,5 mm czarnej maski
+      (CF fi 55,2) - krawedzi szkla ani ramki modulu nie widac;
+      od tylu frez fi 56,4 na 2,5 mm na szklo LCM fi 55,92 +/-0,15 (luz 0,2 na stronie, ustala srodek ekranu,
+      pole aktywne zostaje >= 0,3 mm od krawedzi okna);
+      od tylu 2 gniazda fi 3,5 gl. 3,5 mm na nakretki wtapiane M2 (zostaje 1,5 mm drewna od czola):
+      x +/-11,94 od srodka ekranu (rozstaw 23,88), 30,1 mm ponizej srodka. Polozenie pionowe odczytane
+      z rysunku producenta (+/-0,5) - ZMIERZYC na module przed frezowaniem: otwory fi 2 w jezyku plytki
+      powinny byc ok. 7,8 mm nad jej dolna krawedzia (59,7 mm od gory plytki);
+      DXF: DREWNO_front_lico_5mm (okno, do 1,5 mm od czola), DREWNO_front_lico_5mm_gniazda_nakretek_M2
+      (okno + gniazda), DREWNO_front_lico_5mm_frez_od_tylu (frez na szklo + gniazda) - to JEDNA plyta,
+      trzy glebokosci frezowania;
+  - rama 15 mm: przelot fi 61,2 + jezyk 32 mm do 39 mm ponizej srodka (dostep do srub od tylu);
+  - wyswietlacz przykrecony do lica 2 srubami M2 x 5 przez otwory w jezyku plytki do nakretek wtapianych
+    (wklejonych epoksydem, rowno z tylna powierzchnia lica); pianka dociskowa niepotrzebna;
+    w scianie Al przepust 34 x 13 mm na goldpiny i przewody (do plytki frontu);
+  - okno mozna lekko sfazowac od przodu (np. 0,5 x 45 st.) - krawedz okna mniej zaslania obraz pod katem;
   - przed frezowaniem zmierzyc kupiony modul (tolerancje producenta +-0,15 mm).

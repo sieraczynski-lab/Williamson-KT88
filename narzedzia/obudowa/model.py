@@ -163,7 +163,14 @@ FB_MH = [(FB_X1 - x, FB_Z1 - y) for (x, y) in FB_MH_PCB]
 FR_DISP = [(165.0, 55.0), (235.0, 55.0)]                             # srodki okraglych LCD 2,1" GC9B72 (X, Z)
 # modul TZT 2,1" GC9B72: plytka fi 59,24 + jezyk z goldpinami (razem 67,47 wys.), szklo LCM fi 55,92 x 2,01 + tasma 0,3,
 # pole aktywne fi 52,92; srodek kola 29,6 mm od gory plytki, jezyk 30 mm szer. do 37,9 mm ponizej srodka
-DISP_VIEW, DISP_POCKET, DISP_RECESS = 54.0, 57.0, 2.5                 # okno w licu, frez na szklo od tylu, glebokosc okna
+DISP_VIEW, DISP_POCKET, DISP_RECESS = 54.0, 56.4, 2.5                 # okno w licu, frez na szklo od tylu, glebokosc okna
+# LCD TZT 2,1" GC9B72: pole aktywne (LCD AA) fi 52,92, maska czarna (CF) fi 55,2, szklo LCM fi 55,92 +/-0,15, plytka fi 59,24
+# z jezykiem (67,47 calosci). Okno fi 54: widac tylko pole aktywne + 0,5 mm czarnej maski, nigdy krawedzi szkla/ramki.
+# Frez fi 56,4 ustala srodek (luz 0,2 na stronie) - krawedz pola aktywnego zostaje >= 0,3 mm od okna.
+# 2 otwory fi 2 w jezyku plytki: x +/-11,94 (rozstaw 23,88), ok. 30,1 mm pod srodkiem ekranu (ok. 7,8 mm nad dolna krawedzia
+# plytki; z rysunku - ZMIERZYC). W licu od tylu gniazda na nakretki wtapiane M2 (fi 3,5, gl. 3,5 - zostaje 1,5 mm drewna).
+DISP_HOLES = [(-11.94, -30.1), (11.94, -30.1)]
+DISP_INS_D, DISP_INS_DEPTH = 3.5, 3.5
 
 def mirror_x(p):
     return (W - p[0], p[1])
@@ -643,11 +650,14 @@ def wood_front():
     X0, X1 = -WOOD, W + WOOD
     skin_h = [circle(*FR_BTN, 16.2), circle(*FR_LED, 5.2), circle(*FR_SEL, 9), circle(*FR_VOL, 9), circle(*FR_IR, 6)]
     skin_v = skin_h + [circle(x, z, DISP_VIEW) for (x, z) in FR_DISP]        # lico: okno fi 54 na 2,5 mm od przodu
-    skin_p = skin_h + [circle(x, z, DISP_POCKET) for (x, z) in FR_DISP]      # i frez fi 57 na 2,5 mm od tylu (szklo)
+    ins = [circle(x + dx, z + dz, DISP_INS_D) for (x, z) in FR_DISP for (dx, dz) in DISP_HOLES]   # nakretki wtapiane M2
+    skin_p = skin_h + [circle(x, z, DISP_POCKET) for (x, z) in FR_DISP] + ins   # frez fi 56,4 na 2,5 mm od tylu (szklo)
+    z_ins = -WOOD + 5 - DISP_INS_DEPTH                                        # dno gniazd nakretek (1,5 mm od czola)
     frame_h = [circle(*FR_BTN, 26), circle(*FR_LED, 12), circle(*FR_SEL, 30), circle(*FR_VOL, 30), circle(*FR_IR, 14)]
     for (x, z) in FR_DISP:                                                    # rama: przelot na plytke LCD z jezykiem
         frame_h.append(disp_cut(x, z))
-    return [prism("DREWNO_front_lico_5mm", WOODF, rect(X0, 0, X1, Z_COV + T), skin_v, -WOOD, -WOOD + DISP_RECESS, "XZ"),
+    return [prism("DREWNO_front_lico_5mm", WOODF, rect(X0, 0, X1, Z_COV + T), skin_v, -WOOD, z_ins, "XZ"),
+            prism("DREWNO_front_lico_5mm_gniazda_nakretek_M2", WOODF, rect(X0, 0, X1, Z_COV + T), skin_v + ins, z_ins, -WOOD + DISP_RECESS, "XZ"),
             prism("DREWNO_front_lico_5mm_frez_od_tylu", WOODF, rect(X0, 0, X1, Z_COV + T), skin_p, -WOOD + DISP_RECESS, -WOOD + 5, "XZ"),
             prism("DREWNO_front_rama_15mm", WOODC, rect(X0, 0, X1, Z_COV + T), frame_h, -WOOD + 5, 0, "XZ")]
 parts += wood_front()
@@ -717,6 +727,9 @@ ref.append(cyl("REF_LED_2kol", (0.9, 0.3, 0.2), FR_LED[0], FR_LED[1], 5, -WOOD -
 for (x, z) in FR_DISP:
     ref.append(cyl("REF_wyswietlacz_okragly_szklo", BLACK, x, z, 55.9, -WOOD + 5 - 2.31, -WOOD + 5, axis="Y"))
     ref.append(cyl("REF_wyswietlacz_okragly_plytka", (0.15, 0.3, 0.6), x, z, 59.2, -WOOD + 5, -WOOD + 6.2, axis="Y"))
+    for (dx, dz) in DISP_HOLES:
+        ref.append(cyl("REF_nakretka_wtapiana_M2", (0.8, 0.65, 0.2), x + dx, z + dz, 3.2, -WOOD + 5 - 3.0, -WOOD + 5, axis="Y"))
+        ref.append(cyl("REF_sruba_M2x5", (0.6, 0.6, 0.62), x + dx, z + dz, 3.8, -WOOD + 6.2, -WOOD + 7.6, axis="Y"))
 for k, (x, z) in enumerate(SPK_OUT):
     ref.append(cyl("REF_zacisk_wyjscie", (0.8, 0.1, 0.1) if k % 3 != 2 else BLACK, x, z, 14, D, D + 22, axis="Y"))
     ref.append(cyl("REF_zacisk_tyl", (0.8, 0.7, 0.3), x, z, 10, YP - 25, YP, axis="Y"))
