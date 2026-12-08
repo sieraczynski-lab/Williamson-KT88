@@ -227,9 +227,9 @@
   "mpn": "KP224J2G0702",
   "opis": "-40℃~+105℃ 220nF 400V ±5% 插件,P=7.5mm Polypropylene Film Capacitors (CBB)"
  },
- "C397192": {
-  "mpn": "G6K-2F-Y-TR DC12",
-  "opis": " groups of conversions: 2C(Double-pole double-throw conversion) SMD,10x6.5mm Signal Relays"
+ "C397194": {
+  "mpn": "G6K-2F-Y DC12",
+  "opis": "DPDT 12V SMD 10x6.5"
  },
  "C402212": {
   "mpn": "1N4148",

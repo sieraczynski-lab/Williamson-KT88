@@ -50,7 +50,7 @@
 1,C96006,PC817X2NSZ9F,Transoptor PC817: DIP-4,E. Płytka sterowania - U8
 2,C74252,2.54-1*40P反高弯,"Listwa kołkowa kątowa 1x40: 2,54 mm (do cięcia)","E. Płytka sterowania - J2, J3, J6–J9, J11, J13; I. Płytka frontu - J1, J2, J4, J5, J7, J9, J10"
 1,C2337,2.54-1*40P直针,"Listwa kołkowa prosta 1x40: 2,54 mm (do cięcia)","E. Płytka sterowania - J4, J5, J10, J12"
-11,C397192,G6K-2F-Y-TR DC12,przekaźnik Omron G6K-2F-Y 12 V,F. Selektor wejść - K1–K11
+11,C397194,G6K-2F-Y DC12,przekaźnik Omron G6K-2F-Y 12 V,F. Selektor wejść - K1–K11
 2,C473284,ERA6AEB112V,"1,10 kΩ 0,1 % 0805","F. Selektor wejść - R9, R11"
 2,C728657,RT0805BRD0780K6L,"80,6 kΩ 0,1 % 0805","F. Selektor wejść - R10, R12"
 4,C479096,PTFR0805B2K00P9,"2,00 kΩ 0,1 % 0805","F. Selektor wejść - R13, R15, R26, R28"

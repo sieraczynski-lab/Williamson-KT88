@@ -369,7 +369,7 @@ Na początku projektu powstał przykład konfiguracji ESPHome (komponent `mcp230
 
 ### 12.1 Zakup
 
-- **Najpewniej: LCSC C397192 (G6K-2F-Y-TR DC12)**, oryginał na taśmie, ok. 1,18 USD/szt., ok. 21 tys. szt. na stanie (10.2026). Przy montażu w JLCPCB to jedyna opcja. Uwaga: **C47190 to wersja DC5** (cewka 5 V, 237 Ω), nie pasuje do zasilania 12 V.
+- **Najpewniej: LCSC C397194 (G6K-2F-Y DC12)**, oryginał na taśmie, ok. 1,18 USD/szt., ok. 21 tys. szt. na stanie (10.2026). Przy montażu w JLCPCB to jedyna opcja. Uwaga: **C47190 to wersja DC5** (cewka 5 V, 237 Ω), nie pasuje do zasilania 12 V.
 - **Allegro (likwidacja magazynu UR, sprzedaż z taśmy):** napis „China” na obudowie nie świadczy o podróbce (Omron produkuje też w Chinach). Taśma SMD to dobry znak, etykieta szpuli z numerem partii praktycznie potwierdza oryginał. Kupuj z zapasem 2–3 szt. i testuj od razu po odbiorze.
 
 ### 12.2 Test po zakupie

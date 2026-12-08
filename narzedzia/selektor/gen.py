@@ -314,7 +314,7 @@ for i, (px, py) in enumerate([(X0 + BW - 4, Y0 + 4), (X0 + 4, Y0 + BH - 4), (X0 
     add(f"MH{i + 2}", "MountingHole", "M3", {}, sch=(360.68 + 12.7 * i, 228.6), pcb=(px, py, 0))
 
 # --- numery LCSC (montaż JLCPCB) -----------------------------------------------
-LCSC_OTHER = {"G6K-2F-Y": ("C397192", "G6K-2F-Y-TR DC12"), "MCP23017": ("C47023", "MCP23017-E/SO"),
+LCSC_OTHER = {"G6K-2F-Y": ("C397194", "G6K-2F-Y DC12"), "MCP23017": ("C47023", "MCP23017-E/SO"),
               "ULN2803A": ("C33924", "ULN2803G-S18-R (UTC)"), "100n": ("C49678", "CC0805KRX7R9BB104"),
               "100n/25V": ("C49678", "CC0805KRX7R9BB104"), "10u/25V": ("C14860", "CL31B106KAHNNNE"),
               "10u/10V": ("C14860", "CL31B106KAHNNNE")}
@@ -808,7 +808,7 @@ def write_lcsc(boards=2):
     rows = []
     for c, (mpn, desc, refs) in per.items():
         n = len(refs)
-        spare = 2 if c == "C397192" else (1 if desc.split()[1].startswith("SOIC") else 5)
+        spare = 2 if c == "C397194" else (1 if desc.split()[1].startswith("SOIC") else 5)
         rows.append([c, mpn, desc, ",".join(sorted(refs, key=natkey)), n, n * boards + spare])
     for c, mpn, desc, refs in extra:
         if c == "C140573":

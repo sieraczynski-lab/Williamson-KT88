@@ -70,7 +70,7 @@ E. Płytka sterowania (pcb/sterowanie);Przetwornica 12 V → 5 V mini;"≥ 1 A; 
 E. Płytka sterowania (pcb/sterowanie);Transoptor PC817;DIP-4;1;0;1;konieczne;C96006;PC817X2NSZ9F;LCSC;U8;Wejście trigger
 E. Płytka sterowania (pcb/sterowanie);Listwa kołkowa kątowa 1x40;2,54 mm (do cięcia);1;0;1;konieczne;C74252;2.54-1*40P kątowa;LCSC;J2, J3, J6–J9, J11, J13;
 E. Płytka sterowania (pcb/sterowanie);Listwa kołkowa prosta 1x40;2,54 mm (do cięcia);1;0;1;konieczne;C2337;2.54-1*40P;LCSC;J4, J5, J10, J12;
-F. Selektor wejść (pcb/selektor);przekaźnik Omron G6K-2F-Y 12 V;przekaźnik Omron G6K-2F-Y 12 V;11;0;11;konieczne;C397192;G6K-2F-Y-TR DC12;LCSC (SMD: można montaż JLCPCB);K1–K11;
+F. Selektor wejść (pcb/selektor);przekaźnik Omron G6K-2F-Y 12 V;przekaźnik Omron G6K-2F-Y 12 V;11;0;11;konieczne;C397194;G6K-2F-Y DC12;LCSC (SMD: można montaż JLCPCB);K1–K11;
 F. Selektor wejść (pcb/selektor);1 kΩ 1 % 0805;1 kΩ 1 % 0805;8;0;8;konieczne;C17513;0805W8F1001T5E;LCSC (SMD: można montaż JLCPCB);R1–R8;
 F. Selektor wejść (pcb/selektor);1,10 kΩ 0,1 % 0805;1,10 kΩ 0,1 % 0805;2;0;2;konieczne;C473284;ERA6AEB112V;LCSC (SMD: można montaż JLCPCB);R9, R11;
 F. Selektor wejść (pcb/selektor);80,6 kΩ 0,1 % 0805;80,6 kΩ 0,1 % 0805;2;0;2;konieczne;C728657;RT0805BRD0780K6L;LCSC (SMD: można montaż JLCPCB);R10, R12;
