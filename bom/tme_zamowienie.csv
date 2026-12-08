@@ -1,0 +1,17 @@
+Symbol TME;Ilość;Element;Pozycja w do_zamowienia;Status symbolu;Uwagi
+DD11.0114.1111;1;Gniazdo IEC C14 + bezpiecznik 5x20 + wyłącznik 2-bieg. podświetlany (Schurter DD11);14;sprawdzony na tme.eu;Przykręcane; przed cięciem tylnej ścianki porównać z rysunkiem karty katalogowej (wycięcie 47,3 x 27,4, śruby co 40)
+0477001.MXP;3;Bezpiecznik 5x20 T1A 500 V AC ceramiczny (Littelfuse 477);13 (F3);do sprawdzenia;Jeśli TME nie znajdzie: dowolny 5x20 T1A >= 400 V AC
+522607;3;Bezpiecznik 5x20 T100mA 250 V ceramiczny (ESKA);13 (F4);sprawdzony na tme.eu;Mały stan (ok. 8 szt.)
+VG03095 RED;4;Gniazdo RCA panelowe izolowane, złocone, czerwone (Vanguard);16;sprawdzony na tme.eu;Spacja w symbolu - jeśli import się wyłoży, wpisać ręcznie. Sprawdzić średnicę otworu (w modelu Ø11)
+VG03095 BLACK;4;Gniazdo RCA panelowe izolowane, złocone, czarne (Vanguard);16;sprawdzony na tme.eu;jw.
+TFM-M3X45/DR213;10;Tuleja M3 ż-m 45 mm mosiężna (DREMEC 213X45);21;do sprawdzenia;Sprzedawane po 10 szt.
+TFM-M3X40/DR213;10;Tuleja M3 ż-m 40 mm mosiężna (DREMEC 213X40);22;sprawdzony na tme.eu;Po 10 szt.
+TFM-M4X35/DR226;10;Tuleja M4 ż-m 35 mm stalowa ocynk. (DREMEC 226X35);24;do sprawdzenia;Potrzeba 6; stal ocynk. zamiast nierdzewnej
+TFM-M4X30/DR226;10;Tuleja M4 ż-m 30 mm stalowa ocynk. (DREMEC 226X30);24a;do sprawdzenia;Potrzeba 6
+TFM-M4X25/DR226;10;Tuleja M4 ż-m 25 mm stalowa ocynk. (DREMEC 226X25);24b;do sprawdzenia;Potrzeba 4
+TFF-M3X10/DR113;20;Tuleja M3 ż-ż 10 mm mosiężna (DREMEC 113X10);31;do sprawdzenia;Potrzeba 15 + zapas (płytki na dnie poza UL)
+TFF-M3X25/DR113;10;Tuleja M3 ż-ż 25 mm mosiężna (DREMEC 113X25);33e;do sprawdzenia;Potrzeba 4 (ekran selektora)
+FIX-GR-40;20;Przepust gumowy, otwór montażowy Ø17,5, wewnątrz Ø14, blacha do 3 mm;20;sprawdzony na tme.eu;UWAGA: wymaga otworów Ø17,5 zamiast Ø16 w blachach
+POLOLU-2858;1;Przetwornica step-down 5 V 2,5 A, wejście do 36 V (Pololu D24V22F5);52;do sprawdzenia;Na TME opisany jako "5V 2.5A STEP-DOWN D24V22F5"
+SIF0.75-B;5;Przewód silikonowy SiF 0,75 mm², czarny (HELU), metry;34;sprawdzony na tme.eu;Izolacja 300/500 V AC (próba 2 kV) - zamiast 1 kV
+SIF0.75-R;5;Przewód silikonowy SiF 0,75 mm², czerwony (HELU), metry;34;do sprawdzenia;jw.
