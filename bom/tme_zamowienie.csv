@@ -15,4 +15,4 @@ FIX-GR-40;20;Przepust gumowy, otwór montażowy Ø17,5, wewnątrz Ø14, blacha d
 POLOLU-2858;1;Przetwornica step-down 5 V 2,5 A, wejście do 36 V (Pololu D24V22F5);52;do sprawdzenia;Na TME opisany jako "5V 2.5A STEP-DOWN D24V22F5"
 SIF0.75-B;5;Przewód silikonowy SiF 0,75 mm², czarny (HELU), metry;34;sprawdzony na tme.eu;Izolacja 300/500 V AC (próba 2 kV) - zamiast 1 kV
 SIF0.75-R;5;Przewód silikonowy SiF 0,75 mm², czerwony (HELU), metry;34;do sprawdzenia;jw.
-V16-10R-12W-S;1;Przycisk włączania ⌀16 mm, stal nierdz., chwilowy NO, pierścień LED 12 V biały (ONPOW GQ16F-10E/J/W/12V/S);47;sprawdzony na tme.eu;Inne kolory: V16-10R-12R-S / -12G-S / -12B-S
+GQ16F-10E/J/W/12V/A;1;Przycisk włączania ⌀16 mm, czarne aluminium, chwilowy NO, pierścień LED 12 V biały (ONPOW);47;numer producenta (symbol TME nieznany);Inne kolory pierścienia: …/J/R/… , …/J/G/… , …/J/B/…
