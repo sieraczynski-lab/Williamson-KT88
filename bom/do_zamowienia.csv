@@ -66,7 +66,7 @@
 44;H. Front i sterowanie;IR (sterowanie J7);Odbiornik IR TSOP38238;38 kHz, 3,3 V;1;1;konieczne;LCSC C141632 / TME;"Na froncie za okienkiem; przy odbiorniku 100 Ω + 10 µF"
 45;H. Front i sterowanie;front;Okienko IR;ciemny akryl / filtr IR ok. 10 x 10 mm;1;0;opcjonalne;sklep;
 46;H. Front i sterowanie;pilot;Pilot IR;dowolny (NEC / RC5 / RC6);1;0;opcjonalne;sklep;Niepotrzebny, jeśli wystarczą wolne przyciski pilota Marantza (nauka kodów)
-47;H. Front i sterowanie;BTN (sterowanie J9-4);Przycisk włączania;chwilowy (NO), metalowy ⌀16–19 mm, z pierścieniem LED 12 V;1;0;konieczne;TME;"Włącz / czuwanie; wyłącznik sieciowy w DD11"
+47;H. Front i sterowanie;BTN (sterowanie J9-4);Przycisk włączania;ONPOW GQ16F-10E/J/W/12V/S (TME: V16-10R-12W-S): ⌀16 mm, stal nierdzewna, chwilowy NO, pierścień LED 12 V biały;1;0;konieczne;TME;"Włącz / czuwanie; wyłącznik sieciowy w DD11"
 48;H. Front i sterowanie;głośność (J9), selektor (nowe piny);Enkoder obrotowy z przyciskiem;24 imp./obr., z zapadkami, oś 6 mm (np. Bourns PEC11R, ALPS EC11);2;1;konieczne;LCSC C143790 (PEC11R-4215F-S0024) / TME;
 49;H. Front i sterowanie;enkodery;Gałka aluminiowa;na oś 6 mm;2;0;konieczne;sklep;
 50;H. Front i sterowanie;VU L, VU P;"Okrągły LCD 2,1"" GC9B72";IPS 360 x 360, SPI, moduł 10-pinowy, 3,3 V;2;0;konieczne;AliExpress;"Najpierw 1 szt. na próbę (nowy sterownik esp_lcd_gc9b72), potem druga; docs/10, 2.3"
