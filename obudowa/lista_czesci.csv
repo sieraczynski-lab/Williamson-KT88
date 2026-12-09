@@ -32,7 +32,7 @@ AL_trafo_przegroda_P;aluminium 5754;3.0;150.0;156.0;6;1
 AL_polka_OT_L;aluminium 5754;3.0;130.0;145.0;3;1
 AL_polka_TR1;aluminium 5754;3.0;146.0;145.0;3;1
 AL_polka_OT_R;aluminium 5754;3.0;130.0;145.0;3;1
-ST_kanal_wejsc_profil_20x20x1.5_dl180;profil stalowy 20x20x1,5 ocynk/czarny - dlugosc;180.0;20.0;20.0;1;1
+ST_kanal_wejsc_profil_40x20x1.5_dl180;profil stalowy prostokatny 40x20x1,5 ocynk/czarny - dlugosc;180.0;40.0;20.0;1;1
 AL_trafo_dach;aluminium 5754;3.0;400.0;153.0;10;1
 AL_pokrywa_gorna;aluminium 5754;3.0;400.0;307.0;66;1
 AL_ekran_sterowania;aluminium 5754;3.0;104.0;100.5;5;1

@@ -45,7 +45,7 @@
 33l;D. Mechanika;płytka frontu;Śruby M3: stożkowe x 6 (od przodu) + cylindryczne x 6 (od płytki);stal;16;2;konieczne;sklep;"Stożkowe od przodu ściany, pod drewnianą ramą; otwory ⌀3,4 pogłębić"
 33f;D. Mechanika;ekran selektora;Śruba M3 x 6 (ekran selektora);4 z łbem stożkowym (pokrywka) + 4 zwykłe (od dna);8;2;konieczne;sklep;
 33g;D. Mechanika;dławiki;Śruba centralna dławików;zwykle w komplecie z toroidem (śruba, podkładki, przekładki gumowe);2;0;konieczne;toroidy.pl;"Otwory fi 8,5 w dnie; dławik 1 z przodu z prawej, dławik 2 pod płytką Onyxa z prawej z tyłu"
-33h;D. Mechanika;kanał wejść;Profil stalowy kwadratowy 20 x 20 x 1,5 mm;stal (ekranuje), dł. 180 mm;1;0;konieczne;sklep / market budowlany;ST_kanal_wejsc_*: od gniazd RCA do tyłu ekranu selektora, przyklejony do dna
+33h;D. Mechanika;kanał wejść;Profil stalowy prostokątny 40 x 20 x 1,5 mm;stal (ekranuje), dł. 180 mm, 40 mm poziomo;1;0;konieczne;sklep / market budowlany;ST_kanal_wejsc_*: od gniazd RCA do tyłu ekranu selektora, przyklejony do dna
 33i;D. Mechanika;gniazdo IEC;Śruba M3 x 10 + nakrętka (gniazdo sieciowe);;2;0;konieczne;sklep;
 33j;D. Mechanika;półki transformatorów;Podkładka gumowa pod toroid;3 mm, fi jak transformator (zwykle w komplecie z toroidem);5;0;konieczne;toroidy.pl;"3 transformatory + 2 dławiki; śruby środkowe TG/TR1 przez półki"
 34;E. Przewody;anody, odczepy UL, B+, dławiki, HT AC, Ua;Przewód silikonowy 0,75 mm², izolacja 1 kV;;10;0;konieczne;TME;"metry łącznie (nie kawałki), szacunek ok. 8 m + zapas; najlepiej 2–3 kolory"

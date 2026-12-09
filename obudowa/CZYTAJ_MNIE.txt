@@ -113,17 +113,17 @@ ZMIANY WZGLEDEM SOLOIST 88 v0.4
         komora TG L: X 40, Z 70 (nad polka: TG pierwotne) i Z 30 (pod polka: plytka glosnikow);
         komora TR1:  X 165 i 235, Z 75 (nad polka: wtorne TR1, trigger), X 245, Z 32 (pod polka: 230 V);
         komora TG P: X 360, Z 70 i Z 30.
-      Wciecie u dolu X 130-151, wys. 21,5 mm na kanal wejsc.
+      Wciecie u dolu X 130-171, wys. 21,5 mm na kanal wejsc.
     - POLKI (AL_polka_OT_L / _TR1 / _OT_R): pozioma blacha 3 mm na cala komore (Y 310-452), wypusty
       15 x 3: 2 w przod obudowy trafo, po 2 w boki komory (bok obudowy / przegroda), klejone.
       TG na polce Z 50-53 (spod TG Z 56 - 15 mm wyzej niz na tulejach), TR1 na polce Z 55-58 (spod
       TR1 Z 61 - ok. 55 mm wyzej). Sruba srodkowa transformatora przez otwor fi 8,5 w polce
       (podkladka gumowa 3 mm pod transformatorem), 2 przepusty fi 16 w przednich rogach polki.
       Otwory na sruby transformatorow w dnie usuniete; tuleje TG 35 mm usuniete.
-    - KANAL WEJSC (ST_kanal_wejsc_profil_20x20x1.5_dl180): profil stalowy 20 x 20 x 1,5 na dnie,
-      X 130,5-150,5, Y 250-430: od gniazd RCA (komora TR1, pod polka, przy przegrodzie) przez wciecie
+    - KANAL WEJSC (ST_kanal_wejsc_profil_40x20x1.5_dl180): profil stalowy 40 x 20 x 1,5 na dnie (40 poziomo),
+      X 130,5-170,5, Y 250-430: od gniazd RCA (komora TR1, pod polka, przy przegrodzie) przez wciecie
       w przodzie obudowy trafo do tylu ekranu selektora. Przyklejony do dna; ekranuje przewody
-      wejsciowe od TR1 i przewodow 230 V. Plytka UL przesunieta na X 156-256.
+      wejsciowe od TR1 i przewodow 230 V. Plytka UL przesunieta na X 173-273.
     - PRZEGRODY: przepusty fi 16 na Z 35 (nad kanalem), gniazda na wypusty polek.
     - DACH (AL_trafo_dach): bez wentylacji; 4 gniazda na zaczepy tylnej scianki; wpusty przodu trafo
       w wycieciach krawedzi.

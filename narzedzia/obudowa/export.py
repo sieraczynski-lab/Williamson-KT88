@@ -46,7 +46,7 @@ def dxf(path, loops, ox, oy):
 
 def mat(n):
     if n.startswith("AL_"): return "aluminium 5754"
-    if n.startswith("ST_"): return "profil stalowy 20x20x1,5 ocynk/czarny - dlugosc"
+    if n.startswith("ST_"): return "profil stalowy prostokatny 40x20x1,5 ocynk/czarny - dlugosc"
     if n.startswith("SS_"): return "stal nierdzewna 2,5 mm (laser)"
     return "MDF + fornir"
 rows = []

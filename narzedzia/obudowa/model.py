@@ -99,7 +99,7 @@ MH = {"sterowanie": [(4.5, 4.5), (95.5, 4.5), (4.5, 95.5), (95.5, 95.5)],
       "zasilacz": [(4.5, 4.5), (95.5, 4.5), (4.5, 95.5), (95.5, 95.5)],
       "glosniki": [(4.5, 39.5), (51.0, 17.5), (95.5, 39.5)],
       "ul": [(4.5, 4.5), (78.0, 4.5), (4.5, 61.5), (95.5, 61.5)]}
-UL_POS = {"LP": (156.0, 230.0)}                                    # jedna plytka UL 100 x 66 na dnie, na srodku pod plytka Onyxa
+UL_POS = {"LP": (173.0, 230.0)}                                    # jedna plytka UL 100 x 66 na dnie, na srodku pod plytka Onyxa
 # selektor (plytka 96 x 74) pod plytka Onyxa, w ekranie z blachy Al 3 mm (ten sam arkusz co obudowa):
 # 4 scianki z wypustami w pokrywke (klejone), pokrywka przykrecona do 4 tulei M3 25 mm z dna (zdejmowana).
 SEL_IN = (32.0, 153.0, 142.0, 243.0)                                 # wnetrze ekranu 110 x 90
@@ -119,8 +119,9 @@ SHELF_Y1 = 452.0                                                      # tylna kr
 SHELF_TABS_Y = {"OT_L": (345.0, 420.0), "TR1": (360.0, 432.0), "OT_R": (345.0, 420.0)}
 SHELF_HOLES = {"OT_L": [(16.0, 322.0), (114.0, 322.0)], "TR1": [(143.0, 322.0), (257.0, 322.0)], "OT_R": [(286.0, 322.0), (384.0, 322.0)]}
 def trafo_z0(name): return SHELF_Z[name] + T + 3.0                   # spod transformatora (polka + podkladka 3 mm)
-# kanal na przewody z wejsc: profil stalowy 20 x 20 x 1,5 na dnie, od gniazd RCA do tylu ekranu selektora
+# kanal na przewody z wejsc: profil stalowy prostokatny 40 x 20 x 1,5 (40 poziomo) na dnie, od gniazd RCA do tylu ekranu selektora
 CH_X0, CH_Y0, CH_Y1, CH_S, CH_T = 130.5, 250.0, 430.0, 20.0, 1.5
+CH_W = 40.0                          # szerokosc kanalu (X); CH_S = wysokosc (Z)
 YP = D - T                           # wewnetrzna plaszczyzna zdejmowanej tylnej scianki (wchodzi w obudowe, rowno z krawedziami)
 RP_CL = 0.5                          # luz tylnej scianki w otworze obudowy (na strone)
 # tylna scianka (x, z) - x jak patrzac od przodu, czyli patrzac od tylu lewa komora (TG L) jest po PRAWEJ
@@ -290,7 +291,7 @@ PART_END_TABS = [(30, 45), (70, 85), (110, 125)]
 # (przewody plytki glosnikow, sieci 230 V)
 GROMMETS = [(40.0, 70.0), (40.0, 30.0), (165.0, 75.0), (235.0, 75.0), (245.0, 32.0), (360.0, 70.0), (360.0, 30.0)]
 def box_front():
-    f = {"bottom": tabs([60, 200, 340], T) + [(CH_X0 - 0.5, CH_X0 + CH_S + 0.5, -(CH_S + 1.5))],   # wciecie na kanal wejsc
+    f = {"bottom": tabs([60, 200, 340], T) + [(CH_X0 - 0.5, CH_X0 + CH_W + 0.5, -(CH_S + 1.5))],   # wciecie na kanal wejsc
          "top": tabs([60, 200, 340], T),
          "left": [(a, b, T) for (a, b) in BOXFRONT_TABS], "right": [(a, b, T) for (a, b) in BOXFRONT_TABS]}
     P = edge_features(T, T, W - T, Z_LID, f)
@@ -593,8 +594,8 @@ def shelves():
 parts += shelves()
 
 STEEL = (0.18, 0.18, 0.2)
-parts.append(prism("ST_kanal_wejsc_profil_20x20x1.5_dl%d" % int(CH_Y1 - CH_Y0), STEEL,
-                   rect(CH_X0, T, CH_X0 + CH_S, T + CH_S), [rect(CH_X0 + CH_T, T + CH_T, CH_X0 + CH_S - CH_T, T + CH_S - CH_T)],
+parts.append(prism("ST_kanal_wejsc_profil_40x20x1.5_dl%d" % int(CH_Y1 - CH_Y0), STEEL,
+                   rect(CH_X0, T, CH_X0 + CH_W, T + CH_S), [rect(CH_X0 + CH_T, T + CH_T, CH_X0 + CH_W - CH_T, T + CH_S - CH_T)],
                    CH_Y0, CH_Y1, "XZ"))
 
 def lid():
