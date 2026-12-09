@@ -50,7 +50,7 @@
 33j;D. Mechanika;półki transformatorów;Podkładka gumowa pod toroid;3 mm, fi jak transformator (zwykle w komplecie z toroidem);5;0;konieczne;toroidy.pl;"3 transformatory + 2 dławiki; śruby środkowe TG/TR1 przez półki"
 34;E. Przewody;anody, odczepy UL, B+, dławiki, HT AC, Ua;Przewód silikonowy 0,75 mm², izolacja 1 kV;;10;0;konieczne;TME;"metry łącznie (nie kawałki), szacunek ok. 8 m + zapas; najlepiej 2–3 kolory"
 35;E. Przewody;żarzenie KT88 i 6SN7;Przewód 1,5 mm² (skręcany);;4;0;konieczne;sklep;"metry; skręcać parami"
-36;E. Przewody;wejścia, NFB;Przewód ekranowany sygnałowy 1-żyłowy;;3;0;konieczne;TME;metry
+36;E. Przewody;wejścia, NFB;Przewód ekranowany sygnałowy 1-żyłowy;cienki, ⌀ ok. 3 mm (np. RG174 lub mikrofonowy 1x0,14 + ekran);3;0;konieczne;TME;metry
 37;E. Przewody;sterowanie, cewki;Przewód 0,25–0,5 mm² (kolorowy) + koszulki termokurczliwe;;10;0;konieczne;sklep;metry
 37a;E. Przewody;DD11 → zasilacz J1, J5 → TR1, J3 → sterowanie J1;Przewód sieciowy 230 V 1 mm²;linka, izolacja 300/500 V (np. H05V-K) albo silikonowa;2;0;konieczne;sklep;"metry; 2 kolory (L, N)"
 37b;E. Przewody;PE: DD11 → śruba PE, ekran TR1;Przewód PE żółto-zielony 1,5 mm²;linka;1;0;konieczne;sklep;metry
