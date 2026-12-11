@@ -61,6 +61,7 @@ with open(os.path.join(OUT, "lista_czesci.csv"), "w", encoding="utf-8-sig") as f
     for r in rows:
         fh.write("%s;%s;%.1f;%.1f;%.1f;%d;1\n" % r)
 stepw.write_step(os.path.join(OUT, "Williamson_obudowa.step"), model.parts, "Williamson_obudowa")
+stepw.write_step(os.path.join(OUT, "Williamson_obudowa_tylko_aluminium.step"), [S for S in model.parts if S.name.startswith("AL_")], "Williamson_obudowa_tylko_aluminium")
 stepw.write_step(os.path.join(OUT, "Williamson_obudowa_z_elementami.step"), model.parts + model.ref, "Williamson_obudowa_z_elementami")
 allp = model.parts + model.ref
 render(allp, os.path.join(OUT, "widok_przod.png"), azim=-62, elev=26, title="Williamson KT88 w obudowie Soloist - widok z przodu")

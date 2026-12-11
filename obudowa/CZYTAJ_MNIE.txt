@@ -10,6 +10,7 @@ Generator: narzedzia/obudowa/model.py, eksport: python3 narzedzia/obudowa/export
 
 PLIKI
   Williamson_obudowa.step               - czesci do wykonania (aluminium, stal, drewno)
+  Williamson_obudowa_tylko_aluminium.step - tylko blachy aluminiowe (AL_*), do wyceny / ciecia
   Williamson_obudowa_z_elementami.step  - to samo + elementy odniesienia (REF_*): plytka Onyxa, lampy,
                                           plytki na dnie, ekran selektora, dlawiki, transformatory, tuleje
   DXF/                                  - plaskie kontury kazdej plyty 1:1
