@@ -5,7 +5,8 @@ from matplotlib.textpath import TextPath
 from matplotlib.font_manager import FontProperties
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = {"regular": os.path.join(HERE, "fonts", "Poppins-Regular.ttf"),
-         "light": os.path.join(HERE, "fonts", "Poppins-Light.ttf")}
+         "light": os.path.join(HERE, "fonts", "Poppins-Light.ttf"),
+         "kursywa": os.path.join(HERE, "fonts", "texgyrechorus-mediumitalic.otf")}   # TeX Gyre Chorus (Zapf Chancery)
 
 def _glyph(ch, size, weight):
     fp = FontProperties(fname=FONTS[weight])
@@ -41,3 +42,10 @@ def power(cx, cy, d, w):
 
 def hline(x0, x1, y, w):
     return [[(x0, y - w / 2), (x1, y - w / 2), (x1, y + w / 2), (x0, y + w / 2)]]
+
+def word(s, cx, cy, width, font="kursywa"):
+    """Napis z kerningiem czcionki (kursywa), szerokosc calosci = width [mm], srodek obrysu w (cx, cy)."""
+    tp = TextPath((0, 0), s, size=10.0, prop=FontProperties(fname=FONTS[font]))
+    e = tp.get_extents(); k = width / e.width
+    mx, my = (e.x0 + e.x1) / 2, (e.y0 + e.y1) / 2
+    return [[((x - mx) * k + cx, (y - my) * k + cy) for (x, y) in p] for p in tp.to_polygons(closed_only=True) if len(p) > 2]

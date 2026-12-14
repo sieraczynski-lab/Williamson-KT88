@@ -709,13 +709,13 @@ def alu_parts():
     P.append(prism("ALF_bok_prawy_%dmm_gwinty_M4" % AS, ALU, rect(0, 0, D, Z_COV + T), sm4, W, W + ALU_M4_DEPTH, "YZ"))
     P.append(prism("ALF_bok_prawy_%dmm" % AS, ALU, rect(0, 0, D, Z_COV + T), [], W + ALU_M4_DEPTH, W + AS, "YZ"))
     # grawer frontu (widok od przodu: X w prawo, Z w gore)
-    g = grawer.text("WILLIAMSON", W / 2, 94.0, 5.0, spacing=0.55)
+    g = grawer.word("Williamson", W / 2, 94.5, 62.0)
     g += grawer.text("VOLUME", FR_VOL[0], 28.0, 2.6, spacing=0.45)
     g += grawer.text("INPUT", FR_SEL[0], 28.0, 2.6, spacing=0.45)
     g += grawer.power(FR_BTN[0], 27.0, 6.0, 0.7)
     ENGRAVE["ALF_front_%dmm_lico" % AF] = g
     # grawer pokrywy gornej (widok z gory, przod na dole): wolne pole przed lampami
-    g = grawer.text("WILLIAMSON", W / 2, 82.0, 8.0, spacing=0.6)
+    g = grawer.word("Williamson", W / 2, 87.0, 110.0)
     g += grawer.hline(W / 2 - 40, W / 2 + 40, 70.0, 0.4)
     g += grawer.text("PUSH-PULL  ·  2 × KT88", W / 2, 60.0, 3.0, spacing=0.5)
     g += [p for (x, yy, n) in SMALL for p in grawer.text(n.split()[1], x, yy - SOCK_HOLE / 2 - 9.0, 2.6, spacing=0.4)]

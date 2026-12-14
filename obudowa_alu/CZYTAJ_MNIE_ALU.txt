@@ -30,9 +30,9 @@ FRONT 10 mm - warstwy (glebokosc od czola; kazda warstwa = osobny DXF, kontur te
   Os enkodera: czolo frontu jest 10 mm przed sciana Al (w drewnie 20) - na galke zostaje 10 mm wiecej osi.
 
 GRAWER (warstwa GRAWER w DXF: ALF_front_10mm_lico.dxf, AL_pokrywa_gorna.dxf; podglad grawer_front.png, grawer_pokrywa.png)
-  Front: WILLIAMSON (wersaliki 5 mm), VOLUME / INPUT pod galkami (2,6 mm), symbol zasilania pod przyciskiem.
-  Pokrywa: WILLIAMSON (8 mm), kreska, PUSH-PULL - 2 x KT88 (3 mm), 6SN7 pod lampami sterujacymi (2,6 mm).
-  Czcionka Poppins (SIL OFL), kontury - grawer laserem na anodzie (jasny napis na czarnym) albo frez V 0,2-0,3 mm
+  Front: Williamson kursywa (TeX Gyre Chorus, szer. 62 mm), VOLUME / INPUT pod galkami (2,6 mm), symbol zasilania pod przyciskiem.
+  Pokrywa: Williamson kursywa (szer. 110 mm), kreska, PUSH-PULL - 2 x KT88 (3 mm), 6SN7 pod lampami sterujacymi (2,6 mm).
+  Czcionki: Williamson - TeX Gyre Chorus (GUST Font License), reszta Poppins (SIL OFL); kontury - grawer laserem na anodzie (jasny napis na czarnym) albo frez V 0,2-0,3 mm
   przed anoda. Wspolrzedne grawerunku w DXF = wspolrzedne czesci (ten sam punkt zerowy co kontur).
 
 TYL (malowany proszkowo)

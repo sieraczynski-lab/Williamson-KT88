@@ -1,2 +1,3 @@
 Poppins (Indian Type Foundry) - SIL Open Font License 1.1, https://fonts.google.com/specimen/Poppins
 Uzywana do konturow grawerunku (grawer.py).
+texgyrechorus-mediumitalic.otf - TeX Gyre Chorus (GUST e-foundry), GUST Font License (wolna, wolno rozpowszechniac)
