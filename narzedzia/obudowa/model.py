@@ -668,20 +668,71 @@ def wood_front():
             prism("DREWNO_front_rama_15mm", WOODC, rect(X0, 0, X1, Z_COV + T), frame_h, -WOOD + 5, -WOOD_INS_DEPTH, "XZ"),
             prism("DREWNO_front_rama_15mm_gniazda_nakretek_M4", WOODC, rect(X0, 0, X1, Z_COV + T),
                   frame_h + [circle(x, z, WOOD_INS_D) for (x, z) in WOOD_FRONT_XZ], -WOOD_INS_DEPTH, 0, "XZ")]
-parts += wood_front()
-_ins_side = [circle(y, 53, WOOD_INS_D) for y in WOOD_SIDE_Y]
-parts.append(prism("DREWNO_bok_lewy", WOODF, rect(0, 0, D, Z_COV + T), [], -WOOD, -WOOD_INS_DEPTH, "YZ"))
-parts.append(prism("DREWNO_bok_lewy_gniazda_nakretek_M4", WOODF, rect(0, 0, D, Z_COV + T), _ins_side, -WOOD_INS_DEPTH, 0, "YZ"))
-parts.append(prism("DREWNO_bok_prawy_gniazda_nakretek_M4", WOODF, rect(0, 0, D, Z_COV + T), _ins_side, W, W + WOOD_INS_DEPTH, "YZ"))
-parts.append(prism("DREWNO_bok_prawy", WOODF, rect(0, 0, D, Z_COV + T), [], W + WOOD_INS_DEPTH, W + WOOD, "YZ"))
+def wood_parts():
+    P = wood_front()
+    _ins_side = [circle(y, 53, WOOD_INS_D) for y in WOOD_SIDE_Y]
+    P.append(prism("DREWNO_bok_lewy", WOODF, rect(0, 0, D, Z_COV + T), [], -WOOD, -WOOD_INS_DEPTH, "YZ"))
+    P.append(prism("DREWNO_bok_lewy_gniazda_nakretek_M4", WOODF, rect(0, 0, D, Z_COV + T), _ins_side, -WOOD_INS_DEPTH, 0, "YZ"))
+    P.append(prism("DREWNO_bok_prawy_gniazda_nakretek_M4", WOODF, rect(0, 0, D, Z_COV + T), _ins_side, W, W + WOOD_INS_DEPTH, "YZ"))
+    P.append(prism("DREWNO_bok_prawy", WOODF, rect(0, 0, D, Z_COV + T), [], W + WOOD_INS_DEPTH, W + WOOD, "YZ"))
+    return P
+
+# ---------------- WARIANT ALU: front i boki z plyty aluminiowej (6082, anodowane), przykrecone jak drewno
+# Front AF mm: od przodu 4 mm pelnego materialu (otwory na przycisk, LED, osie enkoderow, IR, okna LCD), od tylu kieszenie;
+# LCD jak w drewnie (okno fi 54 na 2,5 mm, frez na szklo fi 56,4 do 5 mm, przelot plytki LCD z jezykiem do sciany Al),
+# M2 do wyswietlaczy gwintowane w plycie (nieprzelotowe), M4 mocowania gwintowane nieprzelotowe od tylu.
+AF, AS = 10.0, 10.0               # grubosc frontu i bokow
+AF_SKIN = 4.0                     # pelny material od przodu w miejscu przycisku / LED / enkoderow / IR
+ALU_M4_DEPTH = 6.0                # boki: gwint M4 nieprzelotowy gl. 6 (wiercenie fi 3,3 gl. 7); front: gwint od tylu do kieszeni
+                                  # (gl. AF - AF_SKIN = 6), sruby M4 x 8 od srodka przez sciane 3 mm
+ALU_M2_TAP = 1.6                  # wiercenie pod gwint M2
+ENGRAVE = {}                      # nazwa czesci -> kontury grawerunku (wspolrzedne jak kontur czesci)
+def alu_parts():
+    import grawer
+    X0, X1 = -AS, W + AS
+    o = rect(X0, 0, X1, Z_COV + T)
+    y = lambda d: -AF + d             # glebokosc od czola -> Y
+    small = [circle(*FR_BTN, 16.2), circle(*FR_LED, 5.2), circle(*FR_SEL, 9), circle(*FR_VOL, 9), circle(*FR_IR, 6)]
+    pock = [circle(*FR_BTN, 26), circle(*FR_LED, 12), circle(*FR_SEL, 30), circle(*FR_VOL, 30), circle(*FR_IR, 14)]
+    m2 = [circle(x + dx, z + dz, ALU_M2_TAP) for (x, z) in FR_DISP for (dx, dz) in DISP_HOLES]
+    m4 = [circle(x, z, 3.3) for (x, z) in WOOD_FRONT_XZ]
+    win = [circle(x, z, DISP_VIEW) for (x, z) in FR_DISP]
+    glass = [circle(x, z, DISP_POCKET) for (x, z) in FR_DISP]
+    P = [prism("ALF_front_%dmm_lico" % AF, ALU, o, small + win, y(0), y(DISP_RECESS - 1.0), "XZ"),
+         prism("ALF_front_%dmm_gwinty_M2" % AF, ALU, o, small + win + m2, y(DISP_RECESS - 1.0), y(DISP_RECESS), "XZ"),
+         prism("ALF_front_%dmm_frez_szklo" % AF, ALU, o, small + glass + m2, y(DISP_RECESS), y(AF_SKIN), "XZ"),
+         prism("ALF_front_%dmm_kieszenie_gwinty_M4" % AF, ALU, o, pock + glass + m2 + m4, y(AF_SKIN), y(5.0), "XZ"),
+         prism("ALF_front_%dmm_kieszenie_LCD_gwinty_M4" % AF, ALU, o, pock + [disp_cut(x, z) for (x, z) in FR_DISP] + m4, y(5.0), 0, "XZ")]
+    sm4 = [circle(yy, 53, 3.3) for yy in WOOD_SIDE_Y]
+    P.append(prism("ALF_bok_lewy_%dmm" % AS, ALU, rect(0, 0, D, Z_COV + T), [], -AS, -ALU_M4_DEPTH, "YZ"))
+    P.append(prism("ALF_bok_lewy_%dmm_gwinty_M4" % AS, ALU, rect(0, 0, D, Z_COV + T), sm4, -ALU_M4_DEPTH, 0, "YZ"))
+    P.append(prism("ALF_bok_prawy_%dmm_gwinty_M4" % AS, ALU, rect(0, 0, D, Z_COV + T), sm4, W, W + ALU_M4_DEPTH, "YZ"))
+    P.append(prism("ALF_bok_prawy_%dmm" % AS, ALU, rect(0, 0, D, Z_COV + T), [], W + ALU_M4_DEPTH, W + AS, "YZ"))
+    # grawer frontu (widok od przodu: X w prawo, Z w gore)
+    g = grawer.text("WILLIAMSON", W / 2, 94.0, 5.0, spacing=0.55)
+    g += grawer.text("VOLUME", FR_VOL[0], 28.0, 2.6, spacing=0.45)
+    g += grawer.text("INPUT", FR_SEL[0], 28.0, 2.6, spacing=0.45)
+    g += grawer.power(FR_BTN[0], 27.0, 6.0, 0.7)
+    ENGRAVE["ALF_front_%dmm_lico" % AF] = g
+    # grawer pokrywy gornej (widok z gory, przod na dole): wolne pole przed lampami
+    g = grawer.text("WILLIAMSON", W / 2, 82.0, 8.0, spacing=0.6)
+    g += grawer.hline(W / 2 - 40, W / 2 + 40, 70.0, 0.4)
+    g += grawer.text("PUSH-PULL  ·  2 × KT88", W / 2, 60.0, 3.0, spacing=0.5)
+    g += [p for (x, yy, n) in SMALL for p in grawer.text(n.split()[1], x, yy - SOCK_HOLE / 2 - 9.0, 2.6, spacing=0.4)]
+    ENGRAVE["AL_pokrywa_gorna"] = g
+    return P
+
+ALU_FINISH = os.environ.get("WYKONCZENIE", "drewno") == "alu"
+parts += alu_parts() if ALU_FINISH else wood_parts()
+FT = AF if ALU_FINISH else WOOD          # grubosc frontu (drewno 20 / aluminium AF)
 
 
 # ================================================================ elementy odniesienia (REF)
 ref = []
-for y in WOOD_SIDE_Y:                                   # nakretki wtapiane M4 w drewnie (boki, front)
+for y in (() if ALU_FINISH else WOOD_SIDE_Y):           # nakretki wtapiane M4 w drewnie (boki, front)
     for (x0, x1) in ((-8.0, 0.0), (W, W + 8.0)):
         ref.append(box("REF_nakretka_wtapiana_M4", (0.8, 0.65, 0.2), x0, y - 2.9, 53 - 2.9, x1, y + 2.9, 53 + 2.9))
-for (x, z) in WOOD_FRONT_XZ:
+for (x, z) in (() if ALU_FINISH else WOOD_FRONT_XZ):
     ref.append(cyl("REF_nakretka_wtapiana_M4", (0.8, 0.65, 0.2), x, z, 5.8, -8.0, 0.0, axis="Y"))
 ZB = OB_ZTOP - 1.6
 ref.append(box("REF_plytka_Onyx_VA1523", PCB, OB_X0, OB_Y1 - OB_D, ZB, OB_X0 + OB_W, OB_Y1, OB_ZTOP))
@@ -738,15 +789,15 @@ for (x, z) in (FR_SEL, FR_VOL):
 for (x, z) in FB_MH:
     ref.append(cyl("REF_tulejka_M3_plytka_frontu", (0.75, 0.75, 0.70), x, z, 5.5, T, T + FB_GAP, axis="Y", n=6))
 for (x, z) in (FR_SEL, FR_VOL):
-    ref.append(cyl("REF_galka", (0.6, 0.6, 0.62), x, z, 32, -WOOD - 22, -WOOD, axis="Y"))
-ref.append(cyl("REF_przycisk", (0.6, 0.6, 0.62), FR_BTN[0], FR_BTN[1], 16, -WOOD - 3, -WOOD + 5, axis="Y"))
-ref.append(cyl("REF_LED_2kol", (0.9, 0.3, 0.2), FR_LED[0], FR_LED[1], 5, -WOOD - 2, -WOOD + 5, axis="Y"))
+    ref.append(cyl("REF_galka", (0.6, 0.6, 0.62), x, z, 32, -FT - 22, -FT, axis="Y"))
+ref.append(cyl("REF_przycisk", (0.6, 0.6, 0.62), FR_BTN[0], FR_BTN[1], 16, -FT - 3, -FT + 5, axis="Y"))
+ref.append(cyl("REF_LED_2kol", (0.9, 0.3, 0.2), FR_LED[0], FR_LED[1], 5, -FT - 2, -FT + 5, axis="Y"))
 for (x, z) in FR_DISP:
-    ref.append(cyl("REF_wyswietlacz_okragly_szklo", BLACK, x, z, 55.9, -WOOD + 5 - 2.31, -WOOD + 5, axis="Y"))
-    ref.append(cyl("REF_wyswietlacz_okragly_plytka", (0.15, 0.3, 0.6), x, z, 59.2, -WOOD + 5, -WOOD + 6.2, axis="Y"))
+    ref.append(cyl("REF_wyswietlacz_okragly_szklo", BLACK, x, z, 55.9, -FT + 5 - 2.31, -FT + 5, axis="Y"))
+    ref.append(cyl("REF_wyswietlacz_okragly_plytka", (0.15, 0.3, 0.6), x, z, 59.2, -FT + 5, -FT + 6.2, axis="Y"))
     for (dx, dz) in DISP_HOLES:
-        ref.append(cyl("REF_nakretka_wtapiana_M2", (0.8, 0.65, 0.2), x + dx, z + dz, 3.2, -WOOD + 5 - 3.0, -WOOD + 5, axis="Y"))
-        ref.append(cyl("REF_sruba_M2x5", (0.6, 0.6, 0.62), x + dx, z + dz, 3.8, -WOOD + 6.2, -WOOD + 7.6, axis="Y"))
+        if not ALU_FINISH: ref.append(cyl("REF_nakretka_wtapiana_M2", (0.8, 0.65, 0.2), x + dx, z + dz, 3.2, -FT + 5 - 3.0, -FT + 5, axis="Y"))
+        ref.append(cyl("REF_sruba_M2x5", (0.6, 0.6, 0.62), x + dx, z + dz, 3.8, -FT + 6.2, -FT + 7.6, axis="Y"))
 for k, (x, z) in enumerate(SPK_OUT):
     ref.append(cyl("REF_zacisk_wyjscie", (0.8, 0.1, 0.1) if k % 3 != 2 else BLACK, x, z, 14, D, D + 22, axis="Y"))
     ref.append(cyl("REF_zacisk_tyl", (0.8, 0.7, 0.3), x, z, 10, YP - 25, YP, axis="Y"))

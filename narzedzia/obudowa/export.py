@@ -13,7 +13,7 @@ def rec(name, color, outer, holes, w0, w1, frame="XY", ref=False, offset=(0, 0, 
 stepw.prism = rec
 import model
 from zrender import render
-OUT = os.path.normpath(os.path.join(HERE, "..", "..", "obudowa"))
+OUT = os.path.normpath(os.path.join(HERE, "..", "..", "obudowa_alu" if model.ALU_FINISH else "obudowa"))
 _keep = {}                                                   # rysunki porownawcze robione osobno - zachowac
 if os.path.isdir(OUT):
     for _n in os.listdir(OUT):
@@ -22,8 +22,13 @@ shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(os.path.join(OUT, "DXF"))
 for _n, _b in _keep.items(): open(os.path.join(OUT, _n), "wb").write(_b)
 
-def dxf(path, loops, ox, oy):
+def dxf(path, loops, ox, oy, engr=()):
     L = ["0", "SECTION", "2", "ENTITIES"]
+    for lp in engr:                                          # grawer: warstwa GRAWER, kontury zamkniete (wypelnienie parzysto-nieparzyste)
+        L += ["0", "POLYLINE", "8", "GRAWER", "62", "1", "66", "1", "70", "1"]
+        for (x, y) in lp:
+            L += ["0", "VERTEX", "8", "GRAWER", "10", "%.4f" % (x - ox), "20", "%.4f" % (y - oy)]
+        L += ["0", "SEQEND"]
     for lp in loops:
         if getattr(lp, "circ", None):
             cx, cy, r = lp.circ
@@ -45,6 +50,7 @@ def dxf(path, loops, ox, oy):
     open(path, "w").write("\n".join(L) + "\n")
 
 def mat(n):
+    if n.startswith("ALF_"): return "aluminium 6082 T6 (plyta, frezowane, anoda)"
     if n.startswith("AL_"): return "aluminium 5754"
     if n.startswith("ST_"): return "profil stalowy prostokatny 40x20x1,5 ocynk/czarny - dlugosc"
     if n.startswith("SS_"): return "stal nierdzewna 2,5 mm (laser)"
@@ -55,22 +61,25 @@ for S in model.parts:
     xs = [p[0] for p in outer]; ys = [p[1] for p in outer]
     rows.append((S.name, mat(S.name), th, max(xs) - min(xs), max(ys) - min(ys), len(holes)))
     if not S.name.startswith("ST_"):
-        dxf(os.path.join(OUT, "DXF", S.name + ".dxf"), [outer] + list(holes), min(xs), min(ys))
+        dxf(os.path.join(OUT, "DXF", S.name + ".dxf"), [outer] + list(holes), min(xs), min(ys), model.ENGRAVE.get(S.name, ()))
 with open(os.path.join(OUT, "lista_czesci.csv"), "w", encoding="utf-8-sig") as fh:
     fh.write("Czesc;Material;Grubosc [mm];Wymiar A [mm];Wymiar B [mm];Otwory/gniazda;Szt.\n")
     for r in rows:
         fh.write("%s;%s;%.1f;%.1f;%.1f;%d;1\n" % r)
 stepw.write_step(os.path.join(OUT, "Williamson_obudowa.step"), model.parts, "Williamson_obudowa")
-stepw.write_step(os.path.join(OUT, "Williamson_obudowa_tylko_aluminium.step"), [S for S in model.parts if S.name.startswith("AL_")], "Williamson_obudowa_tylko_aluminium")
+stepw.write_step(os.path.join(OUT, "Williamson_obudowa_tylko_aluminium.step"), [S for S in model.parts if S.name.startswith(("AL_", "ALF_"))], "Williamson_obudowa_tylko_aluminium")
 stepw.write_step(os.path.join(OUT, "Williamson_obudowa_z_elementami.step"), model.parts + model.ref, "Williamson_obudowa_z_elementami")
 allp = model.parts + model.ref
 render(allp, os.path.join(OUT, "widok_przod.png"), azim=-62, elev=26, title="Williamson KT88 w obudowie Soloist - widok z przodu")
 render(allp, os.path.join(OUT, "widok_tyl.png"), azim=118, elev=26, title="Widok z tylu")
 render(allp, os.path.join(OUT, "widok_plytka.png"), azim=-58, elev=34, title="Bez pokrywy: plytka Onyxa pod pokrywa",
-       skip=("AL_pokrywa", "SS_oslona", "REF_tuleja_M4", "REF_nakretka", "REF_sruba_M4", "DREWNO", "AL_trafo_dach", "REF_KT88", "REF_V", "REF_galka", "REF_przycisk", "REF_LED", "REF_wyswietl"))
+       skip=("AL_pokrywa", "SS_oslona", "REF_tuleja_M4", "REF_nakretka", "REF_sruba_M4", "DREWNO", "ALF_", "AL_trafo_dach", "REF_KT88", "REF_V", "REF_galka", "REF_przycisk", "REF_LED", "REF_wyswietl"))
 render(allp, os.path.join(OUT, "widok_wnetrze.png"), azim=-58, elev=40, title="Wnetrze (bez pokrywy, plytki Onyxa, drewna i dachu trafo)",
-       skip=("AL_pokrywa", "SS_oslona", "REF_tuleja_M4", "REF_nakretka", "REF_sruba_M4", "DREWNO", "AL_trafo_dach", "REF_plytka_Onyx", "REF_KT88", "REF_V", "REF_podstawka", "REF_kondensatory", "REF_potencjometr", "REF_tuleja_M3", "REF_galka", "REF_przycisk", "REF_LED", "REF_wyswietl"))
+       skip=("AL_pokrywa", "SS_oslona", "REF_tuleja_M4", "REF_nakretka", "REF_sruba_M4", "DREWNO", "ALF_", "AL_trafo_dach", "REF_plytka_Onyx", "REF_KT88", "REF_V", "REF_podstawka", "REF_kondensatory", "REF_potencjometr", "REF_tuleja_M3", "REF_galka", "REF_przycisk", "REF_LED", "REF_wyswietl"))
 shutil.copy(os.path.join(HERE, "CZYTAJ_MNIE.txt"), OUT)
+if model.ALU_FINISH:
+    shutil.copy(os.path.join(HERE, "CZYTAJ_MNIE_ALU.txt"), OUT)
+    import grawer_podglad; grawer_podglad.run(model, REC, OUT)
 # rysunki ramek oslony lamp z gory (z osiami potencjometrow) + wariant A jako DXF i widok
 from PIL import Image, ImageDraw
 def top_png(part, path):

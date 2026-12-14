@@ -1,0 +1,41 @@
+WARIANT ALUMINIOWY - front i boki z plyty aluminiowej zamiast drewna
+=====================================================================
+Generowanie: WYKONCZENIE=alu python3 narzedzia/obudowa/export.py  -> folder obudowa_alu/
+(bez zmiennej -> wariant drewniany w obudowa/). Cala reszta obudowy jest taka sama jak w wariancie drewnianym
+(patrz CZYTAJ_MNIE.txt) - zmieniaja sie tylko front i boki oraz dochodzi grawer.
+
+MATERIAL I WYKONCZENIE
+  ALF_front_10mm_*, ALF_bok_*_10mm*  - plyta aluminiowa 10 mm, 6082 T6 (albo 6060) - dobrze sie anoduje.
+                                        NIE plyta odlewana (ACP 5080 / 5083 cast) - po anodzie wychodzi w plamy.
+  AL_pokrywa_gorna                    - 3 mm jak dotad, z grawerem; do anody lepiej 6082 / 5754 z jednej partii.
+  Front, boki, pokrywa: anoda (np. czarna); reszta blach: malowanie proszkowe.
+  Krawedzie widoczne fazowac 0,5-1 mm (nie ma w DXF - zaznaczyc w zamowieniu).
+  Wszystkie gwinty i grawer PRZED anodowaniem; gwinty po anodzie przegonic gwintownikiem (anoda ok. 0,02 mm).
+
+MOCOWANIE (jak drewno, zamiast nakretek wtapianych - gwinty w plycie)
+  Boki: 4 x M4 nieprzelotowe od strony obudowy, gl. gwintu 6 (wiercenie fi 3,3 gl. 7), Y 60/180/290/400, Z 53.
+  Front: 4 x M4 od tylu (X,Z = 60,20 / 340,20 / 200,20 / 200,90), gwint do kieszeni 4 mm od czola (6 mm gwintu).
+  Sruby M4 x 8 od srodka przez sciany Al 3 mm (zamiast M4 x 10/12 do drewna). Nakretki wtapiane M4 i M2 niepotrzebne.
+
+FRONT 10 mm - warstwy (glebokosc od czola; kazda warstwa = osobny DXF, kontur ten sam)
+  0-1,5   ALF_front_10mm_lico            okna LCD fi 54, przycisk fi 16,2, LED fi 5,2, osie enkoderow fi 9, IR fi 6
+                                         + warstwa GRAWER (kontury zamkniete, wypelnienie)
+  1,5-2,5 ALF_front_10mm_gwinty_M2       j.w. + 4 x fi 1,6 (gwint M2 do wyswietlaczy, gl. 3,5 od tylu)
+  2,5-4   ALF_front_10mm_frez_szklo      frez na szklo LCD fi 56,4 (do 5 mm), M2
+  4-5     ..._kieszenie_gwinty_M4        kieszenie od tylu: przycisk fi 26 (nakretka), LED fi 12, enkodery fi 30, IR fi 14
+                                         (okienko IR - krazek akrylu fi 13-14 wklejony na dno), szklo fi 56,4, M2, M4
+  5-10    ..._kieszenie_LCD_gwinty_M4    kieszenie j.w. + przelot plytki LCD z jezykiem (jak w ramie drewnianej), M4
+  Okna LCD fi 54 sfazowac od przodu 45 st. (np. 1 mm) - ladniej wyglada niz ostra krawedz.
+  Przycisk GQ16 i enkodery pracuja przez 4 mm materialu (jak przez drewniane lico 5 mm).
+  Os enkodera: czolo frontu jest 10 mm przed sciana Al (w drewnie 20) - na galke zostaje 10 mm wiecej osi.
+
+GRAWER (warstwa GRAWER w DXF: ALF_front_10mm_lico.dxf, AL_pokrywa_gorna.dxf; podglad grawer_front.png, grawer_pokrywa.png)
+  Front: WILLIAMSON (wersaliki 5 mm), VOLUME / INPUT pod galkami (2,6 mm), symbol zasilania pod przyciskiem.
+  Pokrywa: WILLIAMSON (8 mm), kreska, PUSH-PULL - 2 x KT88 (3 mm), 6SN7 pod lampami sterujacymi (2,6 mm).
+  Czcionka Poppins (SIL OFL), kontury - grawer laserem na anodzie (jasny napis na czarnym) albo frez V 0,2-0,3 mm
+  przed anoda. Wspolrzedne grawerunku w DXF = wspolrzedne czesci (ten sam punkt zerowy co kontur).
+
+TYL (malowany proszkowo)
+  Grawer pod proszek: proszek ma 60-120 um, wiec grawer 0,3-0,5 mm frezem V zostanie widoczny, ale zaokraglony
+  i w kolorze obudowy (bez kontrastu). Lepiej: grawer laserem PO malowaniu (laser zdejmuje proszek do metalu -
+  jasne napisy na kolorze) - wtedy plik grawerunku dla tylu do zrobienia osobno.
