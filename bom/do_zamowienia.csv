@@ -48,6 +48,8 @@
 33h;D. Mechanika;kanał wejść;Profil stalowy prostokątny 40 x 20 x 1,5 mm;stal (ekranuje), dł. 180 mm, 40 mm poziomo;1;0;konieczne;sklep / market budowlany;ST_kanal_wejsc_*: od gniazd RCA do tyłu ekranu selektora, przyklejony do dna
 33i;D. Mechanika;gniazdo IEC;Śruba M3 x 10 + nakrętka (gniazdo sieciowe);;2;0;konieczne;sklep;
 33j;D. Mechanika;półki transformatorów;Podkładka gumowa pod toroid;3 mm, fi jak transformator (zwykle w komplecie z toroidem);5;0;konieczne;toroidy.pl;"3 transformatory + 2 dławiki; śruby środkowe TG/TR1 przez półki"
+33o;D. Mechanika;uziemienie PE;Podkładki zębate M4 i M3 (DIN 6798 A / J);stal ocynk. albo nierdzewna;20;10;konieczne;sklep;Pod śruby łączące części malowane / anodowane (pokrywa, tył, front, boki, śruba PE) - przecinają farbę i anodę
+33p;D. Mechanika;malowanie / anoda;Zatyczki silikonowe + taśma maskująca do malowania proszkowego;zatyczki fi 3-6 mm (stożkowe), taśma poliestrowa do 200 °C;1;0;zalecane;Allegro / lakiernia;Maskowanie miejsc styku PE i gwintów (CZYTAJ_MNIE obudowy, sekcja UZIEMIENIE OCHRONNE); często robi to sama lakiernia
 34;E. Przewody;anody, odczepy UL, B+, dławiki, HT AC, Ua;Przewód silikonowy 0,75 mm², izolacja 1 kV;;10;0;konieczne;TME;"metry łącznie (nie kawałki), szacunek ok. 8 m + zapas; najlepiej 2–3 kolory"
 35;E. Przewody;żarzenie KT88 i 6SN7;Przewód 1,5 mm² (skręcany);;4;0;konieczne;sklep;"metry; skręcać parami"
 36;E. Przewody;wejścia, NFB;Przewód ekranowany sygnałowy 1-żyłowy;cienki, ⌀ ok. 3 mm (np. RG174 lub mikrofonowy 1x0,14 + ekran);3;0;konieczne;TME;metry

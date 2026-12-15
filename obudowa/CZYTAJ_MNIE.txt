@@ -157,6 +157,29 @@ ZMIANY WZGLEDEM SOLOIST 88 v0.4
 WYSOKOSCI POD PLYTKA ONYXA (spod plytki Z 88,4, kondensatory do ok. Z 38)
   plytka UL do Z ok. 27; ekran selektora do Z 31 (zapas ok. 7 mm); dlawiki do Z 41 (poza kondensatorami).
 
+UZIEMIENIE OCHRONNE (PE) PRZY KLEJENIU, MALOWANIU I ANODOWANIU (15.12.2026)
+  Kolejnosc: klejenie -> malowanie proszkowe (korpus, tyl, zaczepy); anoda: front, boki (wariant alu), pokrywa.
+  Klej epoksydowy, proszek i anoda to IZOLATORY. Po sklejeniu i pomalowaniu blachy moga nie miec ze soba
+  polaczenia elektrycznego, a kazda metalowa czesc dostepna z zewnatrz musi byc polaczona z PE.
+  1. Przed malowaniem / anoda zamaskowac (zatyczki silikonowe w otwory + krazek tasmy ok. fi 15 wokol,
+     obie strony blachy, chyba ze napisano inaczej):
+     - tyl: sruba PE fi 4,5 (X 250, Z 72) - obie strony; 2 otwory srub gniazda sieciowego (fi 3,5);
+       otwory M4 mocowania tylu (boki Z 20/120, dno X 115/285, dach X 65/150/250/335) - od strony wewnetrznej
+     - wsporniki tylu i zaczepy pokrywy: powierzchnia przylegania + gwinty nakretek nitowanych
+       (nakretki osadzic PRZED malowaniem, gwint zatkac sruba / zatyczka)
+     - korpus: otwory M4 mocowania frontu i bokow (drewno: nie dotyczy; alu: od strony zewnetrznej sciany)
+     - pokrywa (anoda): spod wokol 4 otworow w rogach i 4 otworow srub oslony lamp
+     - front i boki alu (anoda): wewnetrzna strona wokol otworow M4 (gwinty i tak przegonic po anodzie)
+     - gniazda wpustow i wpusty NIE wymagaja maskowania (sklejone przed malowaniem)
+  2. Pod sruby laczace czesci podkladki zebate (DIN 6798 A / J) - przecinaja resztki farby i anode.
+  3. Tuleje plytek na dnie: NIE maskowac - farba izoluje tuleje, masa sygnalowa laczy sie z obudowa tylko
+     w jednym punkcie (gwiazda, docs/09); dodatkowe polaczenia przez tuleje robilyby petle masy.
+  4. Po zlozeniu zmierzyc miernikiem (zakres 200 Ohm, odjac rezystancje przewodow) od bolca PE gniazda
+     sieciowego do: tylu, dna, scian bocznych, frontu, pokrywy, oslony lamp, polek, obudowy trafo, ekranow.
+     Kazda czesc ponizej 0,1 Ohm. Czesc bez polaczenia (np. przez spoine klejowa) -> przewod zolto-zielony
+     1,5 mm2 z koncowka oczkowa od tej czesci do sruby PE (miejsce pod oczko zamaskowane albo zeskrobane
+     do metalu + podkladka zebata).
+
 DO USTALENIA (zmierzyc na plytce)
   - srednica korpusu podstawki (otwor fi 30) i wysokosc elementow pod plytka (50 mm) - potwierdzone;
   - pozycje osi potencjometrow - POTWIERDZONE: potencjometry przykrecone do plytki, osie jak na rysunku

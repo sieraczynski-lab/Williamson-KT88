@@ -39,3 +39,5 @@ TYL (malowany proszkowo)
   Grawer pod proszek: proszek ma 60-120 um, wiec grawer 0,3-0,5 mm frezem V zostanie widoczny, ale zaokraglony
   i w kolorze obudowy (bez kontrastu). Lepiej: grawer laserem PO malowaniu (laser zdejmuje proszek do metalu -
   jasne napisy na kolorze) - wtedy plik grawerunku dla tylu do zrobienia osobno.
+
+UZIEMIENIE PE: anoda izoluje - maskowanie i pomiar wg CZYTAJ_MNIE.txt, sekcja "UZIEMIENIE OCHRONNE (PE)".
