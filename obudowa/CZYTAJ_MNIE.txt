@@ -46,6 +46,8 @@ ZMIANY WZGLEDEM SOLOIST 88 v0.4
       przed sklejeniem scianek), w przodzie obudowy trafo w gniazda. Otwor fi 6
       pod nakretke nitowana M4 (kolnierz nakretki miesci sie w 1 mm pod pokrywa).
       Pokrywa lezy NA sciankach (nie wchodzi miedzy nie). Tuleje 100 mm usuniete.
+  PRZYCISK ZASILANIA (16.12.2026): fi 16 w X 35, Z 53 (polowa wysokosci frontu, na osi enkoderow);
+    osobnej diody LED brak - stan pokazuje pierscien LED przycisku (ONPOW GQ16F, 12 V).
   PLYTKA FRONTU (pcb/front, 230 x 40, v1.1 03.12.2026)
     - X 85-315, Z 44-84, rownolegle do sciany przedniej, 4 mm za nia (Y 7-8,6), na tulejkach M3 4 mm;
     - patrzac od przodu: GLOSNOSC z lewej (X 100), SELEKTOR z prawej (X 300), Z 53; enkodery PEC11R

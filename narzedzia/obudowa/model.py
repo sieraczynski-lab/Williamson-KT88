@@ -149,7 +149,8 @@ GUS_TABS = [(5.0, 12.0), (15.0, 22.0)]  # wpusty 7 x 3 na kazdym boku (od naroza
 FEET = [(35.0, 25.0), (365.0, 25.0), (45.0, 440.0), (355.0, 440.0)]
 GL_X0, GL_Y0 = 81.5, 330.0
 # front: (x, z)
-FR_BTN, FR_LED, FR_SEL, FR_VOL, FR_IR = (35.0, 48.0), (35.0, 80.0), (300.0, 53.0), (100.0, 53.0), (365.0, 53.0)   # od przodu: glosnosc z lewej, selektor z prawej
+FR_BTN, FR_SEL, FR_VOL, FR_IR = (35.0, 53.0), (300.0, 53.0), (100.0, 53.0), (365.0, 53.0)   # od przodu: glosnosc z lewej, selektor z prawej
+# 16.12.2026: bez osobnej diody LED (stan pokazuje pierscien LED przycisku); przycisk na polowie wysokosci frontu
 # plytka frontu (pcb/front, 230 x 40): X 85-315, Z 44-84, rownolegle do sciany przedniej; enkodery przylutowane od strony
 # sciany (osie przez otwory FR_SEL / FR_VOL), tulejki M3 dl. = wysokosc korpusu enkodera (~7 mm), sruby M3 stozkowe od
 # przodu (pod drewniana rama). Otwory plytki (x, y od lewego gornego rogu w widoku od wnetrza) -> X = 315 - x, Z = 84 - y.
@@ -274,7 +275,7 @@ def front_wall():
     f = {"bottom": tabs([60, 200, 340], T),
          "left": [(a, b, -T) for (a, b) in FING_FRONT], "right": [(a, b, -T) for (a, b) in FING_FRONT]}
     outer = edge_features(0, T, W, Z_COV, f)
-    H = [circle(*FR_BTN, 22), circle(*FR_LED, 10), circle(*FR_IR, 12)]
+    H = [circle(*FR_BTN, 22), circle(*FR_IR, 12)]
     H += [rect(x - FB_ENC_WIN / 2, z - FB_ENC_WIN / 2, x + FB_ENC_WIN / 2, z + FB_ENC_WIN / 2) for (x, z) in (FR_SEL, FR_VOL)]  # okna na korpusy enkoderow
     H += [rect(T + a - CL, GUS_Z0 - CL, T + b + CL, Z_COV - GUS_TOP) for (a, b) in GUS_TABS]                # zaczepy pokrywy:
     H += [rect(W - T - b - CL, GUS_Z0 - CL, W - T - a + CL, Z_COV - GUS_TOP) for (a, b) in GUS_TABS]        # gniazda zamkniete
@@ -654,12 +655,12 @@ def disp_cut(x, z, r=30.6, n=40):
     return pts[::-1]
 def wood_front():
     X0, X1 = -WOOD, W + WOOD
-    skin_h = [circle(*FR_BTN, 16.2), circle(*FR_LED, 5.2), circle(*FR_SEL, 9), circle(*FR_VOL, 9), circle(*FR_IR, 6)]
+    skin_h = [circle(*FR_BTN, 16.2), circle(*FR_SEL, 9), circle(*FR_VOL, 9), circle(*FR_IR, 6)]
     skin_v = skin_h + [circle(x, z, DISP_VIEW) for (x, z) in FR_DISP]        # lico: okno fi 54 na 2,5 mm od przodu
     ins = [circle(x + dx, z + dz, DISP_INS_D) for (x, z) in FR_DISP for (dx, dz) in DISP_HOLES]   # nakretki wtapiane M2
     skin_p = skin_h + [circle(x, z, DISP_POCKET) for (x, z) in FR_DISP] + ins   # frez fi 56,4 na 2,5 mm od tylu (szklo)
     z_ins = -WOOD + 5 - DISP_INS_DEPTH                                        # dno gniazd nakretek (1,5 mm od czola)
-    frame_h = [circle(*FR_BTN, 26), circle(*FR_LED, 12), circle(*FR_SEL, 30), circle(*FR_VOL, 30), circle(*FR_IR, 14)]
+    frame_h = [circle(*FR_BTN, 26), circle(*FR_SEL, 30), circle(*FR_VOL, 30), circle(*FR_IR, 14)]
     for (x, z) in FR_DISP:                                                    # rama: przelot na plytke LCD z jezykiem
         frame_h.append(disp_cut(x, z))
     return [prism("DREWNO_front_lico_5mm", WOODF, rect(X0, 0, X1, Z_COV + T), skin_v, -WOOD, z_ins, "XZ"),
@@ -692,8 +693,8 @@ def alu_parts():
     X0, X1 = -AS, W + AS
     o = rect(X0, 0, X1, Z_COV + T)
     y = lambda d: -AF + d             # glebokosc od czola -> Y
-    small = [circle(*FR_BTN, 16.2), circle(*FR_LED, 5.2), circle(*FR_SEL, 9), circle(*FR_VOL, 9), circle(*FR_IR, 6)]
-    pock = [circle(*FR_BTN, 26), circle(*FR_LED, 12), circle(*FR_SEL, 30), circle(*FR_VOL, 30), circle(*FR_IR, 14)]
+    small = [circle(*FR_BTN, 16.2), circle(*FR_SEL, 9), circle(*FR_VOL, 9), circle(*FR_IR, 6)]
+    pock = [circle(*FR_BTN, 26), circle(*FR_SEL, 30), circle(*FR_VOL, 30), circle(*FR_IR, 14)]
     m2 = [circle(x + dx, z + dz, ALU_M2_TAP) for (x, z) in FR_DISP for (dx, dz) in DISP_HOLES]
     m4 = [circle(x, z, 3.3) for (x, z) in WOOD_FRONT_XZ]
     win = [circle(x, z, DISP_VIEW) for (x, z) in FR_DISP]
@@ -791,7 +792,6 @@ for (x, z) in FB_MH:
 for (x, z) in (FR_SEL, FR_VOL):
     ref.append(cyl("REF_galka", (0.6, 0.6, 0.62), x, z, 32, -FT - 22, -FT, axis="Y"))
 ref.append(cyl("REF_przycisk", (0.6, 0.6, 0.62), FR_BTN[0], FR_BTN[1], 16, -FT - 3, -FT + 5, axis="Y"))
-ref.append(cyl("REF_LED_2kol", (0.9, 0.3, 0.2), FR_LED[0], FR_LED[1], 5, -FT - 2, -FT + 5, axis="Y"))
 for (x, z) in FR_DISP:
     ref.append(cyl("REF_wyswietlacz_okragly_szklo", BLACK, x, z, 55.9, -FT + 5 - 2.31, -FT + 5, axis="Y"))
     ref.append(cyl("REF_wyswietlacz_okragly_plytka", (0.15, 0.3, 0.6), x, z, 59.2, -FT + 5, -FT + 6.2, axis="Y"))

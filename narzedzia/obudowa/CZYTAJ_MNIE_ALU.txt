@@ -18,11 +18,11 @@ MOCOWANIE (jak drewno, zamiast nakretek wtapianych - gwinty w plycie)
   Sruby M4 x 8 od srodka przez sciany Al 3 mm (zamiast M4 x 10/12 do drewna). Nakretki wtapiane M4 i M2 niepotrzebne.
 
 FRONT 10 mm - warstwy (glebokosc od czola; kazda warstwa = osobny DXF, kontur ten sam)
-  0-1,5   ALF_front_10mm_lico            okna LCD fi 54, przycisk fi 16,2, LED fi 5,2, osie enkoderow fi 9, IR fi 6
+  0-1,5   ALF_front_10mm_lico            okna LCD fi 54, przycisk fi 16,2, osie enkoderow fi 9, IR fi 6
                                          + warstwa GRAWER (kontury zamkniete, wypelnienie)
   1,5-2,5 ALF_front_10mm_gwinty_M2       j.w. + 4 x fi 1,6 (gwint M2 do wyswietlaczy, gl. 3,5 od tylu)
   2,5-4   ALF_front_10mm_frez_szklo      frez na szklo LCD fi 56,4 (do 5 mm), M2
-  4-5     ..._kieszenie_gwinty_M4        kieszenie od tylu: przycisk fi 26 (nakretka), LED fi 12, enkodery fi 30, IR fi 14
+  4-5     ..._kieszenie_gwinty_M4        kieszenie od tylu: przycisk fi 26 (nakretka), enkodery fi 30, IR fi 14
                                          (okienko IR - krazek akrylu fi 13-14 wklejony na dno), szklo fi 56,4, M2, M4
   5-10    ..._kieszenie_LCD_gwinty_M4    kieszenie j.w. + przelot plytki LCD z jezykiem (jak w ramie drewnianej), M4
   Okna LCD fi 54 sfazowac od przodu 45 st. (np. 1 mm) - ladniej wyglada niz ostra krawedz.
