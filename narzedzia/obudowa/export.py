@@ -7,8 +7,9 @@ os.chdir(HERE)
 import stepw
 orig = stepw.prism
 REC = {}
+RECW = {}                                                    # nazwa -> (w0, w1): polozenie warstwy w osi grubosci
 def rec(name, color, outer, holes, w0, w1, frame="XY", ref=False, offset=(0, 0, 0)):
-    REC[name] = (outer, holes, abs(w1 - w0))
+    REC[name] = (outer, holes, abs(w1 - w0)); RECW[name] = (w0, w1)
     return orig(name, color, outer, holes, w0, w1, frame, ref, offset)
 stepw.prism = rec
 import model
@@ -80,6 +81,7 @@ shutil.copy(os.path.join(HERE, "CZYTAJ_MNIE.txt"), OUT)
 if model.ALU_FINISH:
     shutil.copy(os.path.join(HERE, "CZYTAJ_MNIE_ALU.txt"), OUT)
     import grawer_podglad; grawer_podglad.run(model, REC, OUT)
+import nesting; nesting.run(model, REC, RECW, OUT)
 # rysunki ramek oslony lamp z gory (z osiami potencjometrow) + wariant A jako DXF i widok
 from PIL import Image, ImageDraw
 def top_png(part, path):
