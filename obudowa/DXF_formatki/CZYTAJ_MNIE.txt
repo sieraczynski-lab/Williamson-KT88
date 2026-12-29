@@ -1,0 +1,15 @@
+Rozkroj: wszystkie czesci jednego materialu / grubosci na arkuszach -> DXF_arkusze/*.dxf + podglad PNG.
+Warstwy DXF: CIECIE (kontury i otwory przelotowe), FREZ_gl_<od>-<do> (kieszenie / otwory nieprzelotowe,
+glebokosc liczona od strony WIDOCZNEJ: czolo frontu, zewnetrzna strona boku), GRAWER, OPIS (nazwy - nie ciac), ARKUSZ.
+Formatki z handlu: AL 3 mm 480 x 1000 mm (2 szt.), nierdzewka 200 x 1490 mm (1 szt.). Odstep 5 mm, margines 5 mm -
+formatki zmierzyc przed cieciem (musza miec pelny wymiar); przy odstepie 6 / marginesie 10 AL potrzebuje 3. formatki.
+
+ARKUSZ_AL_3mm_5754_formatka_480x1000.dxf 33 czesci, 2 arkusz(e) 480 x 1000 mm, potrzebny pas 480 x 1000 + 480 x 1000 mm
+ARKUSZ_SS_2.5mm_formatka_200x1490.dxf  3 czesci, 1 arkusz(e) 200 x 1490 mm, potrzebny pas 200 x 1490 mm
+
+Kazda czesc ma nazwe na warstwie OPIS (nie ciac). Warstwa CIECIE: kontury zewnetrzne i otwory przelotowe.
+Plyta 10 mm: CIECIE = kontur + otwory przelotowe; FREZ_gl_a-b = material usuwany od glebokosci a do b,
+liczac od strony widocznej (front: czolo; boki: strona zewnetrzna) - frez 0-a nie dotyczy (zostaje material);
+male otwory FREZ (fi 1,6 / fi 3,3) to wiercenia pod gwint M2 / M4.
+Czesci widoczne (pokrywa, front, boki) nie sa obracane - kierunek szczotkowania / walcowania wzdluz X arkusza.
+Odstepy: laser 6 mm (szczelina ciecia + mostek), frezowanie 15 mm (frez fi 6-8 + zapas).

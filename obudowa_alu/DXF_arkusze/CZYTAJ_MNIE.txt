@@ -2,8 +2,9 @@ Rozkroj: wszystkie czesci jednego materialu / grubosci na arkuszach -> DXF_arkus
 Warstwy DXF: CIECIE (kontury i otwory przelotowe), FREZ_gl_<od>-<do> (kieszenie / otwory nieprzelotowe,
 glebokosc liczona od strony WIDOCZNEJ: czolo frontu, zewnetrzna strona boku), GRAWER, OPIS (nazwy - nie ciac), ARKUSZ.
 
-ARKUSZ_AL_3mm_5754.dxf             33 czesci, 1 arkusz(e) 1000 x 2000 mm, potrzebny pas 1000 x 1100 mm
-ARKUSZ_SS_2.5mm_nierdzewna.dxf      3 czesci, 1 arkusz(e) 1000 x 2000 mm, potrzebny pas 1000 x 400 mm
+
+ARKUSZ_AL_3mm_5754.dxf             33 czesci, 1 arkusz(e) 1000 x 2000 mm, potrzebny pas 1000 x 1000 mm
+ARKUSZ_SS_2.5mm_nierdzewna.dxf      3 czesci, 1 arkusz(e) 1000 x 2000 mm, potrzebny pas 1000 x 300 mm
 ARKUSZ_AL_10mm_6082.dxf             3 czesci, 1 arkusz(e) 1000 x 2000 mm, potrzebny pas 1000 x 300 mm
 
 Kazda czesc ma nazwe na warstwie OPIS (nie ciac). Warstwa CIECIE: kontury zewnetrzne i otwory przelotowe.

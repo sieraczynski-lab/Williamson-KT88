@@ -82,6 +82,13 @@ if model.ALU_FINISH:
     shutil.copy(os.path.join(HERE, "CZYTAJ_MNIE_ALU.txt"), OUT)
     import grawer_podglad; grawer_podglad.run(model, REC, OUT)
 import nesting; nesting.run(model, REC, RECW, OUT)
+nesting.run(model, REC, RECW, OUT, groups=[            # formatki dostepne w sklepie (material dostarcza klient)
+    ("AL_3mm_5754_formatka_480x1000", "aluminium 5754, 3 mm - formatki 480 x 1000", lambda n: n.startswith("AL_"),
+     [(480, 1000)], 5.0, 5.0, ("AL_pokrywa_gorna",)),
+    ("SS_2.5mm_formatka_200x1490", "stal nierdzewna 2,5 mm - formatka 200 x 1490", lambda n: n.startswith("SS_"),
+     [(200, 1490)], 5.0, 5.0, ())], sub="DXF_formatki", trim=False,
+    note="Formatki z handlu: AL 3 mm 480 x 1000 mm (2 szt.), nierdzewka 200 x 1490 mm (1 szt.). Odstep 5 mm, margines 5 mm -\n"
+         "formatki zmierzyc przed cieciem (musza miec pelny wymiar); przy odstepie 6 / marginesie 10 AL potrzebuje 3. formatki.")
 # rysunki ramek oslony lamp z gory (z osiami potencjometrow) + wariant A jako DXF i widok
 from PIL import Image, ImageDraw
 def top_png(part, path):

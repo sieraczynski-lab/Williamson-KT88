@@ -77,9 +77,11 @@ def logical_parts(model, REC, RECW, pred):
         out.append(dict(name=base, outer=outer, feats=feats, eng=eng, x0=min(xs), y0=min(ys), w=max(xs) - min(xs), h=max(ys) - min(ys)))
     return out
 
-def maxrects(parts, W, H, gap, margin, norot):
+def maxrects(parts, W, H, gap, margin, norot, order=0):
     """MaxRects (best short side fit), obrot o 90 st. dozwolony poza czesciami widocznymi. Zwraca liste arkuszy."""
-    todo = sorted(parts, key=lambda p: -max(p["w"], p["h"]) * min(p["w"], p["h"]))
+    keys = [lambda p: -p["w"] * p["h"], lambda p: -max(p["w"], p["h"]), lambda p: (-min(p["w"], p["h"]), -max(p["w"], p["h"])),
+            lambda p: -(p["w"] + p["h"])]
+    todo = sorted(parts, key=keys[order % len(keys)])
     sheets = []
     while todo:
         free = [(margin, margin, W - 2 * margin + gap, H - 2 * margin + gap)]
@@ -121,21 +123,25 @@ class Writer:
 
 COLORS = {"CIECIE": 7, "GRAWER": 1, "OPIS": 3, "ARKUSZ": 8}
 
-def run(model, REC, RECW, OUT):
+def best_pack(parts, W, H, gap, margin, norot):
+    return min((maxrects(parts, W, H, gap, margin, norot, o) for o in range(4)), key=lambda sh: (len(sh), sum(max(y + (p["w"] if r else p["h"]) for (p, x, y, r) in pl) for pl in sh)))
+
+def run(model, REC, RECW, OUT, groups=None, sub="DXF_arkusze", trim=True, note=""):
+    groups = groups or GROUPS
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.path import Path
     from matplotlib.patches import PathPatch
-    d = os.path.join(OUT, "DXF_arkusze"); os.makedirs(d, exist_ok=True)
+    d = os.path.join(OUT, sub); os.makedirs(d, exist_ok=True)
     summary = []
-    for (tag, desc, pred, sizes, gap, margin, norot) in GROUPS:
+    for (tag, desc, pred, sizes, gap, margin, norot) in groups:
         parts = logical_parts(model, REC, RECW, pred)
         if not parts: continue
         for (W, H) in sizes:                                   # najmniejszy arkusz, na ktorym wszystko miesci sie na jednym
-            sheets = maxrects(parts, W, H, gap, margin, norot)
+            sheets = best_pack(parts, W, H, gap, margin, norot)
             if len(sheets) == 1: break
         used = [max(y + (p["w"] if rot else p["h"]) for (p, x, y, rot) in pl) + margin for pl in sheets]
-        HU = [min(H, int(math.ceil(u / 50.0)) * 50) for u in used]  # potrzebny pas arkusza (zaokraglony do 50 mm)
+        HU = [min(H, int(math.ceil(u / 50.0)) * 50) for u in used] if trim else [H] * len(sheets)  # potrzebny pas arkusza (zaokraglony do 50 mm)
         wr = Writer()
         fig, axs = plt.subplots(1, len(sheets), figsize=(10 * len(sheets), 10 * max(HU) / W + 0.8), dpi=200, squeeze=False)
         for si, placed in enumerate(sheets):
@@ -181,7 +187,7 @@ def run(model, REC, RECW, OUT):
         area = sum(p["w"] * p["h"] for p in parts)
         summary.append("%-34s %2d czesci, %d arkusz(e) %d x %d mm, potrzebny pas %s mm" % (fn, len(parts), len(sheets), W, H, " + ".join("%d x %d" % (W, h) for h in HU)))
     with open(os.path.join(d, "CZYTAJ_MNIE.txt"), "w") as fh:
-        fh.write(__doc__ + "\n\n" + "\n".join(summary) + "\n\n"
+        fh.write(__doc__ + "\n" + note + "\n\n" + "\n".join(summary) + "\n\n"
                  "Kazda czesc ma nazwe na warstwie OPIS (nie ciac). Warstwa CIECIE: kontury zewnetrzne i otwory przelotowe.\n"
                  "Plyta 10 mm: CIECIE = kontur + otwory przelotowe; FREZ_gl_a-b = material usuwany od glebokosci a do b,\n"
                  "liczac od strony widocznej (front: czolo; boki: strona zewnetrzna) - frez 0-a nie dotyczy (zostaje material);\n"
