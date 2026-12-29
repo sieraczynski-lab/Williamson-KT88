@@ -113,7 +113,7 @@ Próg alarmu w ciszy dla Williamsona: **70 mA**.
 
 **Żarzenie KT88: sprawdzone na płytce.** Sieć UaFF-L2 (środek R132/R133) idzie do wspólnego punktu C108, C126 i R142, czyli do **masy** (strona masy filtru biasu). Żarzenie KT88 ma więc odniesienie do masy na płytce Onyxa, a katody KT88 są ok. 0,5 V nad masą. **R11/R12 na płytce zasilacza nie montujemy.**
 
-Kontrola omomierzem bez zasilania: środek R132/R133 do masy płytki (minus C119/C120) ok. 0 Ω, nóżka żarzenia J105 do masy ok. 195 Ω.
+Kontrola omomierzem bez zasilania: środek R132/R133 do masy płytki (minus C119/C120) ok. 0 Ω, nóżka żarzenia J105 (albo nóżka 2 / 7 podstawki KT88) do masy ok. 390 Ω bez lamp i bez podłączonego uzwojenia, ok. 195 Ω z włożonymi KT88 albo podłączonym uzwojeniem 6,3 V (obie nóżki zwarte przez żarnik / uzwojenie, R132 ∥ R133). Żarzenie 6SN7 (J104, nóżki 7 / 8 podstawki) jest podniesione: do masy kilkadziesiąt kΩ (R130/R131 + R137 68k), nie 0 Ω.
 
 ## 9.6 Przekaźniki i sekwencja
 

@@ -61,7 +61,7 @@ Przewody od strony płytki zasilacza prowadź z dala od styków 230 V i anod. Ko
 1. Przeróbki z listy wyżej: R136/R137 w lewym kanale, R123/R124/R223/R224 10 Ω 1 % (albo zmierzone), zworki B101–B104, RL 100 Ω / 2 W na 4 Ω–COM.
 2. **P101/P102/P201/P202 na maksimum ujemnego napięcia.**
 3. Elektrolity anodowe (pary 120 µF / 400 V szeregowo): kierunek, rezystory wyrównujące przy każdej parze.
-4. Omomierzem: środek R132/R133 do masy ok. 0 Ω, J105 do masy ok. 195 Ω (docs/09, 9.5); Ua-L i Ua-P do masy: odczyt rośnie (ładują się kondensatory), bez zwarcia; Bias do masy bez zwarcia.
+4. Omomierzem: środek R132/R133 do masy ok. 0 Ω, nóżka 2 lub 7 podstawki KT88 (J105) do masy ok. 390 Ω bez lamp (195 Ω z lampami), nóżka 7 lub 8 podstawki 6SN7 do masy kilkadziesiąt kΩ (docs/09, 9.5); Ua-L i Ua-P do masy: odczyt rośnie (ładują się kondensatory), bez zwarcia; Bias do masy bez zwarcia.
 5. PE: bolec PE gniazda do każdej części obudowy < 0,1 Ω (obudowa/CZYTAJ_MNIE.txt, UZIEMIENIE OCHRONNE).
 6. Płytki selektora, UL, głośników i sterowania mogą być już zamontowane, ale **sterowanie J2 odłączone** od J16/J17. Przełącznik kolumn bez zasilania łączy kolumny z Marantzem, a płytka UL zostawia tryb UL, więc obie są w bezpiecznym stanie.
 
